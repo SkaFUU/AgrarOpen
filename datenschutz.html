@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgrarOpen – Datenschutzerklärung</title>
+<link rel="alternate" hreflang="en" href="privacy.html">
+<!-- Aufbau und Wortlaut nach der Datenschutzerklärung von Unforget (Stand 1. Dezember 2026).
+     Die Liste der Dienste ist am Code ermittelt (Belege mit Datei:Zeile im Bericht von Paket s, Teil 3).
+     Vor einer Veröffentlichung bzw. vor Google Play prüft der Nutzer den Text mit Rechtskenntnis. -->
+<style>
+  :root { --bg:#ffffff; --fg:#1d2024; --muted:#5b636d; --line:#dde1e6; --accent:#1f8a4c; --box:#f3f5f7; --warn:#fff4d6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1d2024; --fg:#e8eaed; --muted:#a6adb6; --line:#363b42; --accent:#4cc27e; --box:#262a30; --warn:#3a3220; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.7em; margin:0 0 4px; } h2 { font-size:1.2em; margin:32px 0 8px; }
+  .lang { float:right; font-size:.9em; } a { color:var(--accent); overflow-wrap:anywhere; }
+  .meta { color:var(--muted); margin:0 0 24px; }
+  .box { background:var(--box); border-radius:8px; padding:4px 16px; }
+  ul { padding-left:1.3em; } li { margin:4px 0; }
+  table { border-collapse:collapse; width:100%; font-size:.92em; } td, th { border-top:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; } .wrap { overflow-x:auto; }
+  /* Handy: jede Zeile als Block mit Beschriftung statt vier schmaler Spalten */
+  @media (max-width:600px) {
+    table, tbody, tr, td { display:block; } tr:first-child { display:none; }
+    tr { border-top:1px solid var(--line); padding:8px 0; } td { border:0; padding:2px 0; }
+    td:nth-child(1) { font-weight:600; }
+    td:nth-child(2)::before { content:'Dienst: '; color:var(--muted); }
+    td:nth-child(3)::before { content:'Übertragen: '; color:var(--muted); }
+    td:nth-child(4)::before { content:'Wann: '; color:var(--muted); }
+  }
+</style>
+</head>
+<body>
+<main>
+<a class="lang" href="privacy.html" lang="en">English</a>
+<p style="margin:0 0 8px"><a href="index.html">← AgrarOpen Startseite</a></p>
+<h1>Datenschutzerklärung für AgrarOpen</h1>
+<p class="meta">Gilt für AgrarOpen für Windows, Linux und Android und den AgrarOpen Hof-Server · Stand: 2. Dezember 2026</p>
+
+<div class="box">
+<p><b>Kurz gesagt:</b> AgrarOpen arbeitet auf den Geräten deines Hofs und auf deinem eigenen Hof-Server. Es gibt keine Konten bei uns, keine Werbung, keine Analyse und keinen Server von uns. Deine Betriebsdaten bekommen wir nicht. Für Karte, Wetter, Spritpreise, AMA-Daten, das Pflanzenschutzmittelregister und Updates verbindet sich AgrarOpen mit den unten genannten öffentlichen Diensten.</p>
+</div>
+
+<h2>1. Was AgrarOpen auf deinen Geräten verarbeitet</h2>
+<p>AgrarOpen speichert in einer Datenbank auf dem Gerät, was du einträgst oder importierst, zum Beispiel:</p>
+<ul>
+  <li>Schläge mit Grenzen, Kulturen und Fruchtfolge (auch aus eAMA- oder KML-Dateien, die nur auf dem Gerät gelesen werden),</li>
+  <li>Arbeiten, Düngung, Pflanzenschutz, Ernte, Lager, Maschinen, Bodenproben und Tiere,</li>
+  <li>Fotos zu Schlägen, mit dem Standort, an dem sie aufgenommen wurden (wenn das Gerät ihn kennt),</li>
+  <li>die Namen der Personen und Geräte, die du auf deinen Hof-Server einlädst.</li>
+</ul>
+<p>Diese Daten bleiben auf deinen Geräten und auf deinem Hof-Server. Wir (die Entwickler) bekommen sie nie zu sehen. Wenn du AgrarOpen deinstallierst bzw. die Website-Daten im Browser löschst, wird die Datenbank auf diesem Gerät gelöscht. Was auf dem Hof-Server liegt, bleibt dort, bis du es dort löschst.</p>
+
+<h2>2. Hof-Server und Abgleich</h2>
+<p>Der Hof-Server läuft auf deinem eigenen Rechner (Windows-PC, Linux, Proxmox, Raspberry Pi oder Docker). Über ihn gleichen die Geräte deines Hofs ihre Daten ab. Die Verbindung läuft direkt zwischen deinen Geräten und deinem Hof-Server – nicht über einen Server von uns – und ist verschlüsselt (https; das Gerät merkt sich den Fingerabdruck des Hof-Servers). Auf dem Hof-Server liegen die Daten des Hofs, die eingeladenen Geräte und ihre Rollen – verwaltet von dir bzw. der Person, die den Hof-Server betreibt. Wir haben darauf keinen Zugriff und erhalten nichts davon.</p>
+<p>Zum Finden des Hof-Servers sucht das Desktop-Programm im eigenen Netz (Rundruf im lokalen Netz). Diese Suche verlässt dein Netz nicht.</p>
+
+<h2>3. Berechtigungen (Android)</h2>
+<ul>
+  <li><b>Kamera</b>: um den QR-Code des Hof-Servers zu scannen und Fotos zu Schlägen aufzunehmen.</li>
+  <li><b>Standort</b>: um auf der Karte zu zeigen, wo du gerade stehst, um Fotos mit dem Aufnahmeort zu speichern und – nur wenn du „bei mir (GPS)“ wählst – um Tankstellen in deiner Nähe zu suchen (siehe Punkt 4). Der Standort wird sonst nicht übertragen.</li>
+  <li><b>Internet / Netzwerk</b>: für den Abgleich mit deinem Hof-Server und für die Online-Dienste aus Punkt 4.</li>
+</ul>
+
+<h2>4. Online-Dienste</h2>
+<p>Für die folgenden Funktionen verbindet sich AgrarOpen mit öffentlichen Diensten. Dabei sieht der jeweilige Dienst technisch bedingt deine IP-Adresse; es gelten dessen Datenschutzbestimmungen. Es werden keine Namen, keine Betriebsdaten und keine Feldgrenzen gesendet – nur das, was in der Tabelle steht.</p>
+<div class="wrap"><table>
+  <tr><th>Funktion</th><th>Dienst</th><th>Was übertragen wird</th><th>Wann</th></tr>
+  <tr><td>Kartenhintergrund (Luftbild, Grundkarte grau)</td><td>basemap.at (Kacheln von mapsneu.wien.gv.at)</td><td>IP-Adresse; welcher Kartenausschnitt angezeigt wird</td><td>immer, wenn eine Karte angezeigt wird (z. B. Karte, Startseite „Meine Schläge“ – diese ist unter <i>Einrichten → Betrieb</i> abschaltbar; Grundkarte grau nur beim Regenradar)</td></tr>
+  <tr><td>Wetter, Regen der nächsten Stunden, gefallener Regen</td><td>GeoSphere Austria (dataset.api.hub.geosphere.at)</td><td>IP-Adresse; eine Koordinate (Mitte deiner Schläge oder der gewählten Schläge, auf etwa 10 m gerundet)</td><td>von selbst auf <i>Heute</i> und auf der Wetter-Seite, sobald es Schläge mit Grenzen gibt; höchstens alle 10–30 Minuten</td></tr>
+  <tr><td>Regenradar (Karte)</td><td>GeoSphere Austria (dataset.api.hub.geosphere.at)</td><td>IP-Adresse; ein Gebiet von einigen Kilometern um diese Koordinate</td><td>nur nach Tippen auf „Regenradar zeigen“</td></tr>
+  <tr><td>Wetter Tage 3–9</td><td>MET Norway (api.met.no)</td><td>IP-Adresse; dieselbe Koordinate, auf etwa 100 m gerundet</td><td>zusammen mit dem Wetter, höchstens jede Stunde</td></tr>
+  <tr><td>Spritpreise</td><td>E-Control Austria (api.e-control.at)</td><td>IP-Adresse; die Koordinate, um die gesucht wird (Mitte deiner Schläge, gewählte Tankstellen oder – bei „bei mir (GPS)“ – dein Standort), und die Treibstoffart</td><td>nur wenn du Tankstellen gewählt hast oder suchst; der Hof-Server fragt die gewählten Tankstellen dann alle 30 Minuten ab</td></tr>
+  <tr><td>Fruchtfolge aus offenen AMA-Daten</td><td>INVEKOS-Schläge der AMA (gis.lfrz.gv.at)</td><td>IP-Adresse; ein Gebiet rund um deine Schläge</td><td>nur nach Tippen auf „Fruchtfolge aus offenen AMA-Daten“</td></tr>
+  <tr><td>Pflanzenschutzmittel suchen und laden</td><td>Pflanzenschutzmittelregister des BAES (psmregister.baes.gv.at)</td><td>IP-Adresse; Suchbegriff bzw. Registernummer</td><td>nur beim Suchen, Holen oder Aktualisieren eines Mittels</td></tr>
+  <tr><td>Updates</td><td>GitHub (github.com, api.github.com)</td><td>IP-Adresse; welche Datei geladen wird (Update-Beschreibung, Paket); Kennung „AgrarOpen-Hof-Server“ bzw. „AgrarOpen-Programm“</td><td>Hof-Server: von selbst kurz nach dem Start und dann alle 6 Stunden; Desktop-Programm: beim Start. Installiert wird nur nach Rückfrage in der App. Handy: Download nur nach Tippen auf das Update</td></tr>
+  <tr><td>QR-Code scannen</td><td>Google Play-Dienste (Code-Scanner, nur Android)</td><td>Das Kamerabild wird auf dem Gerät ausgewertet. Google Play-Dienste können dabei technische Diagnosedaten (z. B. Gerätemodell, Version, Fehlercodes) an Google senden.</td><td>nur beim Scannen. Statt zu scannen, kannst du den Hof-Code auch eintippen.</td></tr>
+</table></div>
+<p>Links in der App (z. B. zu Rechtsvorschriften im RIS, zu Merkblättern der AMA oder zum Register) öffnen sich erst, wenn du sie antippst, in deinem Browser.</p>
+<p>Datenschutz der Dienste: basemap.at (Serviceprovider: <a href="https://www.wien.gv.at/info/datenschutz/index.html">Stadt Wien</a>), <a href="https://www.geosphere.at/de/datenschutz">GeoSphere Austria</a>, <a href="https://www.met.no/en/About-us/privacy">MET Norway</a>, <a href="https://www.e-control.at/datenschutz">E-Control</a>, <a href="https://www.ama.at/allgemein/datenschutzerklaerung">AMA</a> und <a href="https://www.lfrz.gv.at/datenschutz">LFRZ</a>, <a href="https://www.baes.gv.at/datenschutz/">BAES</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://policies.google.com/privacy">Google</a>.</p>
+
+<h2>5. E-Mail an uns</h2>
+<p>Schreibst du uns per E-Mail, verarbeiten wir deine E-Mail-Adresse und den Inhalt der Nachricht, um dein Anliegen zu bearbeiten und zu beantworten (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an der Beantwortung von Anfragen und der Fehlerbehebung). Wir geben die Nachricht nicht weiter und löschen sie, sobald sie nicht mehr gebraucht wird, spätestens nach zwei Jahren, sofern keine gesetzliche Aufbewahrungspflicht besteht. AgrarOpen selbst sendet keine Protokolle oder Fehlerberichte an uns.</p>
+
+<h2>6. Downloads</h2>
+<p>Die Downloads (Windows, Linux, Android-APK, Proxmox) liegen bei GitHub (GitHub, Inc., USA). Beim Herunterladen verarbeitet GitHub technisch bedingt deine IP-Adresse und übliche Verbindungsdaten (z. B. Zeitpunkt, aufgerufene Seite, Browser) in Server-Protokollen; es gilt die <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>. Rechtsgrundlage ist unser berechtigtes Interesse, die Downloads bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO).</p>
+
+<h2>7. Was es nicht gibt</h2>
+<ul>
+  <li>keine Konten bei uns und keine Anmeldung bei uns (Einladungen und Rollen liegen nur auf deinem Hof-Server),</li>
+  <li>keine Werbung,</li>
+  <li>keine Analyse- oder Tracking-Werkzeuge, keine automatischen Absturzberichte an uns,</li>
+  <li>keine Weitergabe oder kein Verkauf von Daten,</li>
+  <li>keine Cloud – es gibt keinen Server von uns, auf dem deine Daten liegen.</li>
+</ul>
+
+<h2>8. Kinder</h2>
+<p>AgrarOpen richtet sich nicht an Kinder unter 13 Jahren.</p>
+
+<h2>9. Deine Rechte</h2>
+<p>Die Daten aus der App liegen allein auf deinen Geräten und deinem Hof-Server; du kannst sie dort jederzeit löschen. Wir erhalten sie nicht und können dazu deshalb auch keine Auskunft geben.</p>
+<p>Hast du uns geschrieben (Punkt 5), hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreib dazu einfach an die unten genannte Adresse. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, in Österreich bei der Datenschutzbehörde (<a href="https://www.dsb.gv.at">www.dsb.gv.at</a>). Für die Online-Dienste aus Punkt 4 wende dich bitte an den jeweiligen Anbieter.</p>
+
+<h2>10. Änderungen</h2>
+<p>Ändert sich etwas an dieser Erklärung, findest du die neue Fassung auf dieser Seite mit neuem Datum. Es gelten außerdem die <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>.</p>
+
+<h2>11. Verantwortlicher und Kontakt</h2>
+<p>MT-Automation, Inhaber Michael Thallmayer, Österreich (vollständige Angaben im <a href="https://skafuu.github.io/Unforget-Releases/impressum.html">Impressum</a>)<br>E-Mail: <a href="mailto:support@mt-automation.at">support@mt-automation.at</a></p>
+</main>
+</body>
+</html>

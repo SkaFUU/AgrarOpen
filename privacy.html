@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgrarOpen – Privacy Policy</title>
+<link rel="alternate" hreflang="de" href="datenschutz.html">
+<!-- Structure and wording follow the Unforget privacy policy (1 December 2026).
+     The list of services was taken from the code (file:line evidence in the report for Paket s, part 3).
+     Before publication or Google Play, the user has the text checked by someone with legal knowledge. -->
+<style>
+  :root { --bg:#ffffff; --fg:#1d2024; --muted:#5b636d; --line:#dde1e6; --accent:#1f8a4c; --box:#f3f5f7; --warn:#fff4d6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1d2024; --fg:#e8eaed; --muted:#a6adb6; --line:#363b42; --accent:#4cc27e; --box:#262a30; --warn:#3a3220; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.7em; margin:0 0 4px; } h2 { font-size:1.2em; margin:32px 0 8px; }
+  .lang { float:right; font-size:.9em; } a { color:var(--accent); overflow-wrap:anywhere; }
+  .meta { color:var(--muted); margin:0 0 24px; }
+  .box { background:var(--box); border-radius:8px; padding:4px 16px; }
+  ul { padding-left:1.3em; } li { margin:4px 0; }
+  table { border-collapse:collapse; width:100%; font-size:.92em; } td, th { border-top:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; } .wrap { overflow-x:auto; }
+  /* Phone: each row as a block with labels instead of four narrow columns */
+  @media (max-width:600px) {
+    table, tbody, tr, td { display:block; } tr:first-child { display:none; }
+    tr { border-top:1px solid var(--line); padding:8px 0; } td { border:0; padding:2px 0; }
+    td:nth-child(1) { font-weight:600; }
+    td:nth-child(2)::before { content:'Service: '; color:var(--muted); }
+    td:nth-child(3)::before { content:'Sent: '; color:var(--muted); }
+    td:nth-child(4)::before { content:'When: '; color:var(--muted); }
+  }
+</style>
+</head>
+<body>
+<main>
+<a class="lang" href="datenschutz.html" lang="de">Deutsch</a>
+<p style="margin:0 0 8px"><a href="index.html#en">← AgrarOpen home</a></p>
+<h1>Privacy Policy for AgrarOpen</h1>
+<p class="meta">Applies to AgrarOpen for Windows, Linux and Android and the AgrarOpen farm server (Hof-Server) · Last updated: 2 December 2026 · The German version is legally binding.</p>
+
+<div class="box">
+<p><b>In short:</b> AgrarOpen works on your farm's devices and on your own farm server. There are no accounts with us, no ads, no analytics and no server of ours. We do not receive your farm data. For the map, weather, fuel prices, AMA data, the plant protection product register and updates, AgrarOpen connects to the public services listed below.</p>
+</div>
+
+<h2>1. What AgrarOpen processes on your devices</h2>
+<p>AgrarOpen stores in a database on the device what you enter or import, for example:</p>
+<ul>
+  <li>fields with boundaries, crops and crop rotation (also from eAMA or KML files, which are read only on the device),</li>
+  <li>work records, fertilising, plant protection, harvest, storage, machinery, soil samples and animals,</li>
+  <li>photos of fields, with the location where they were taken (if the device knows it),</li>
+  <li>the names of the people and devices you invite to your farm server.</li>
+</ul>
+<p>This data stays on your devices and on your farm server. We (the developers) never see it. When you uninstall AgrarOpen or clear the website data in your browser, the database on that device is deleted. What is on the farm server stays there until you delete it there.</p>
+
+<h2>2. Farm server and sync</h2>
+<p>The farm server runs on your own machine (Windows PC, Linux, Proxmox, Raspberry Pi or Docker). Your farm's devices sync their data through it. The connection runs directly between your devices and your farm server – not through a server of ours – and is encrypted (https; the device remembers the farm server's fingerprint). The farm server holds the farm's data, the invited devices and their roles – managed by you or whoever runs the farm server. We have no access to it and receive nothing from it.</p>
+<p>To find the farm server, the desktop program searches your own network (broadcast on the local network). This search does not leave your network.</p>
+
+<h2>3. Permissions (Android)</h2>
+<ul>
+  <li><b>Camera</b>: to scan the farm server's QR code and to take photos of fields.</li>
+  <li><b>Location</b>: to show on the map where you are, to store photos with the place they were taken and – only if you choose “bei mir (GPS)” (near me) – to search for fuel stations nearby (see section 4). Otherwise the location is not transferred.</li>
+  <li><b>Internet / network</b>: for syncing with your farm server and for the online services in section 4.</li>
+</ul>
+
+<h2>4. Online services</h2>
+<p>For the following features AgrarOpen connects to public services. For technical reasons the service sees your IP address; its own privacy policy applies. No names, no farm data and no field boundaries are sent – only what is listed in the table.</p>
+<div class="wrap"><table>
+  <tr><th>Feature</th><th>Service</th><th>What is sent</th><th>When</th></tr>
+  <tr><td>Map background (aerial photo, grey base map)</td><td>basemap.at (tiles from mapsneu.wien.gv.at)</td><td>IP address; which part of the map is shown</td><td>whenever a map is shown (e.g. map, home page “Meine Schläge” – which can be switched off under <i>Einrichten → Betrieb</i>; grey base map only with the rain radar)</td></tr>
+  <tr><td>Weather, rain in the next hours, past rain</td><td>GeoSphere Austria (dataset.api.hub.geosphere.at)</td><td>IP address; one coordinate (centre of your fields or of the selected fields, rounded to about 10 m)</td><td>automatically on <i>Heute</i> (today) and on the weather page as soon as there are fields with boundaries; at most every 10–30 minutes</td></tr>
+  <tr><td>Rain radar (map)</td><td>GeoSphere Austria (dataset.api.hub.geosphere.at)</td><td>IP address; an area of a few kilometres around this coordinate</td><td>only after tapping “Regenradar zeigen” (show rain radar)</td></tr>
+  <tr><td>Weather days 3–9</td><td>MET Norway (api.met.no)</td><td>IP address; the same coordinate, rounded to about 100 m</td><td>together with the weather, at most every hour</td></tr>
+  <tr><td>Fuel prices</td><td>E-Control Austria (api.e-control.at)</td><td>IP address; the coordinate searched around (centre of your fields, selected stations or – with “bei mir (GPS)” – your location) and the fuel type</td><td>only if you have selected stations or search; the farm server then queries the selected stations every 30 minutes</td></tr>
+  <tr><td>Crop rotation from open AMA data</td><td>AMA IACS fields (gis.lfrz.gv.at)</td><td>IP address; an area around your fields</td><td>only after tapping “Fruchtfolge aus offenen AMA-Daten”</td></tr>
+  <tr><td>Search and load plant protection products</td><td>BAES plant protection product register (psmregister.baes.gv.at)</td><td>IP address; search term or registration number</td><td>only when searching, fetching or updating a product</td></tr>
+  <tr><td>Updates</td><td>GitHub (github.com, api.github.com)</td><td>IP address; which file is loaded (update description, package); identifier “AgrarOpen-Hof-Server” or “AgrarOpen-Programm”</td><td>farm server: automatically shortly after start and then every 6 hours; desktop program: at start. Installation only after confirming in the app. Phone: download only after tapping the update</td></tr>
+  <tr><td>Scan QR code</td><td>Google Play services (code scanner, Android only)</td><td>The camera image is analysed on the device. Google Play services may send technical diagnostic data (e.g. device model, version, error codes) to Google.</td><td>only when scanning. Instead of scanning, you can also type the farm code.</td></tr>
+</table></div>
+<p>Links in the app (e.g. to legislation in the RIS, to AMA leaflets or to the register) only open in your browser when you tap them.</p>
+<p>Privacy policies of the services: basemap.at (service provider: <a href="https://www.wien.gv.at/info/datenschutz/index.html">City of Vienna</a>), <a href="https://www.geosphere.at/de/datenschutz">GeoSphere Austria</a>, <a href="https://www.met.no/en/About-us/privacy">MET Norway</a>, <a href="https://www.e-control.at/datenschutz">E-Control</a>, <a href="https://www.ama.at/allgemein/datenschutzerklaerung">AMA</a> and <a href="https://www.lfrz.gv.at/datenschutz">LFRZ</a>, <a href="https://www.baes.gv.at/datenschutz/">BAES</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://policies.google.com/privacy">Google</a>.</p>
+
+<h2>5. Email to us</h2>
+<p>If you write to us by email, we process your email address and the content of the message to handle and answer your request (Art. 6(1)(f) GDPR, legitimate interest in answering requests and fixing errors). We do not pass the message on and delete it once it is no longer needed, at the latest after two years, unless there is a legal obligation to keep it. AgrarOpen itself sends no logs or error reports to us.</p>
+
+<h2>6. Downloads</h2>
+<p>The downloads (Windows, Linux, Android APK, Proxmox) are hosted on GitHub (GitHub, Inc., USA). When you download, GitHub processes your IP address and usual connection data (e.g. time, page requested, browser) in server logs for technical reasons; the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a> applies. The legal basis is our legitimate interest in providing the downloads (Art. 6(1)(f) GDPR).</p>
+
+<h2>7. What there is not</h2>
+<ul>
+  <li>no accounts with us and no sign-in with us (invitations and roles live only on your farm server),</li>
+  <li>no ads,</li>
+  <li>no analytics or tracking tools, no automatic crash reports to us,</li>
+  <li>no sharing or selling of data,</li>
+  <li>no cloud – there is no server of ours holding your data.</li>
+</ul>
+
+<h2>8. Children</h2>
+<p>AgrarOpen is not directed at children under 13.</p>
+
+<h2>9. Your rights</h2>
+<p>The data from the app lies only on your devices and your farm server; you can delete it there at any time. We do not receive it and therefore cannot provide information about it.</p>
+<p>If you have written to us (section 5), you have the right of access, rectification, erasure, restriction of processing, data portability and objection. Just write to the address below. You can also lodge a complaint with a data protection supervisory authority, in Austria the Datenschutzbehörde (<a href="https://www.dsb.gv.at">www.dsb.gv.at</a>). For the online services in section 4, please contact the respective provider.</p>
+
+<h2>10. Changes</h2>
+<p>If this policy changes, you will find the new version on this page with a new date. The <a href="terms.html">terms of use</a> apply as well.</p>
+
+<h2>11. Controller and contact</h2>
+<p>MT-Automation, owner Michael Thallmayer, Austria (full details in the <a href="https://skafuu.github.io/Unforget-Releases/imprint.html">imprint</a>)<br>Email: <a href="mailto:support@mt-automation.at">support@mt-automation.at</a></p>
+</main>
+</body>
+</html>
