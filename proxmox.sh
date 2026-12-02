@@ -125,6 +125,7 @@ if [ "$AO_IP" = dhcp ]; then
   echo "  ${Y}Adresse per DHCP:${N} im Router für MAC ${B}${MAC:-?}${N} eine feste Adresse vergeben, dann  pct reboot $AO_ID"
   echo "  – am besten bevor Handy und PC verbunden werden (sie merken sich die Adresse)."
 fi
-echo "  Später wieder anzeigen: in der Container-Konsole, oder hier:  pct exec $AO_ID -- agraropen"
-echo "  Updates kommen über die App (Einrichten → Betrieb und Daten → Hof-Server)."
+echo "  Später wieder anzeigen: in der Container-Konsole, oder hier:  pct exec $AO_ID -- /usr/local/bin/agraropen"
+echo "  Weitere Geräte: dort \"Zugang anfragen\" und an einem verbundenen Betriebsführer-Gerät bestätigen."
+echo "  Updates kommen über die App (Einrichten → Geräte & Hof-Server → Hof-Server)."
 echo
