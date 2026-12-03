@@ -2,7 +2,8 @@
 # AgrarOpen Hof-Server als Proxmox-Container anlegen. In der Shell des Proxmox-Hosts (Rechenzentrum → Knoten → Shell):
 #   bash -c "$(curl -fsSL https://raw.githubusercontent.com/SkaFUU/AgrarOpen-Releases/main/proxmox.sh)"
 # Legt einen schlanken Debian-Container an (offizielle Proxmox-Vorlage), holt die neueste AgrarOpen-Version,
-# prüft deren Signatur und richtet den Hof-Server ein. Zum Schluss stehen Adresse, Hof-Code und QR-Code da.
+# prüft deren Signatur und richtet den Hof-Server ein. Zum Schluss stehen Adresse und QR-Code da: im Browser öffnen und
+# den Hof einrichten (das erste Gerät wird Betriebsführer). Der Hof-Code steht nur noch als Notweg dabei.
 # Ohne Rückfragen: AO_YES=1, dazu wahlweise AO_ID AO_HOST AO_IP (dhcp oder 192.168.1.20/24) AO_GW AO_BRIDGE
 #   AO_STORAGE (Festplatte) AO_TSTORAGE (Vorlagen) AO_DISK (GB) AO_RAM (MB) AO_PW (root-Passwort)
 set -euo pipefail
@@ -119,6 +120,8 @@ for i in $(seq 1 30); do pct exec "$AO_ID" -- test -s /var/lib/agraropen/server.
 echo
 echo "${G}${B}Fertig.${N} Container $AO_ID ($AO_HOST) startet ab jetzt mit Proxmox."
 echo
+echo "  ${B}Nächster Schritt: Adresse im Browser öffnen und Hof einrichten${N} – das erste Gerät wird Betriebsführer, ohne Code."
+echo
 pct exec "$AO_ID" -- /usr/local/bin/agraropen || true
 if [ "$AO_IP" = dhcp ]; then
   MAC=$(pct config "$AO_ID" | sed -n 's/^net0:.*hwaddr=\([0-9A-Fa-f:]*\).*/\1/p')
@@ -126,6 +129,7 @@ if [ "$AO_IP" = dhcp ]; then
   echo "  – am besten bevor Handy und PC verbunden werden (sie merken sich die Adresse)."
 fi
 echo "  Später wieder anzeigen: in der Container-Konsole, oder hier:  pct exec $AO_ID -- /usr/local/bin/agraropen"
-echo "  Weitere Geräte: dort \"Zugang anfragen\" und an einem verbundenen Betriebsführer-Gerät bestätigen."
+echo "  Weitere Geräte: am Betriebsführer-Gerät Einrichten → Geräte & Hof-Server → \"Gerät hinzufügen\" (QR-Code oder Code),"
+echo "  oder am neuen Gerät \"Zugang anfragen\" und dort bestätigen. Der Hof-Code ist nur der Notweg."
 echo "  Updates kommen über die App (Einrichten → Geräte & Hof-Server → Hof-Server)."
 echo
