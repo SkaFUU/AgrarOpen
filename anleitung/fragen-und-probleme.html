@@ -45,9 +45,11 @@
 <h3 id="der-browser-warnt-vor-dem-zertifikat">Der Browser warnt vor dem Zertifikat</h3>
 <p>Das ist beim eigenen Hof-Server normal. Er hat ein eigenes Zertifikat, keines aus dem Internet. Wähle <em>Erweitert</em> und <em>Weiter zu …</em>. Die Handy-App fragt nicht, wenn du mit dem QR-Code verbindest.</p>
 <h3 id="zugang-anfragen-das-geraet-verbindet-sich-nach-dem-zulassen-nicht">„Zugang anfragen“: das Gerät verbindet sich nach dem Zulassen nicht</h3>
-<p>Am neuen Gerät muss AgrarOpen offen bleiben, bis der Betriebsführer „Zulassen“ getippt hat. Wurde die App vorher geschlossen, frag einfach neu an. Die Anfrage gilt 10 Minuten.</p>
+<p>Öffne AgrarOpen am neuen Gerät. Es fragt beim Öffnen von selbst nach und verbindet sich, sobald der Betriebsführer „Zulassen“ getippt hat. Das geht auf jeder Seite, auch wenn schon der Musterhof am Gerät ist. Solange die Anfrage offen ist, steht auf <em>Heute</em> „Warte auf Bestätigung am Betriebsführer-Gerät“ mit der Prüfzahl. Steht „Die Anfrage ist abgelaufen“ oder „abgelehnt“, frag neu an. Die Anfrage gilt 10 Minuten.</p>
 <h3 id="die-adresse-des-hof-servers-hat-sich-geaendert">Die Adresse des Hof-Servers hat sich geändert</h3>
-<p>Das passiert, wenn der Router dem Hof-Server eine neue Adresse gibt. Die Geräte finden ihn dann nicht mehr. Am einfachsten: Gib dem Hof-Server im Router wieder seine alte Adresse und richte eine feste Zuweisung (DHCP-Reservierung) ein. Dann bleibt sie auch nach einem Neustart gleich.</p>
+<p>Das passiert, wenn der Router dem Hof-Server eine neue Adresse gibt oder du seinen Port änderst.</p>
+<ul><li><strong>Handy-App und PC-Programm</strong> suchen ihn dann von selbst im WLAN. Finden sie denselben Hof-Server unter einer neuen Adresse, übernehmen sie sie und sagen „Hof-Server unter neuer Adresse gefunden.“ Ein anderer Hof-Server wird nie übernommen.</li><li><strong>Von Hand</strong> (auch im Browser): <em>Einrichten → Geräte &amp; Hof-Server</em> → „Adresse ändern“, neue Adresse eintragen, „Übernehmen“. Die App prüft, ob dort derselbe Hof-Server läuft. Sonst steht „Das ist ein anderer Hof-Server.“ Daten und Verbindung bleiben. Das macht jedes Gerät für sich.</li></ul>
+<p>Damit es gar nicht erst passiert: Richte im Router eine feste Zuweisung (DHCP-Reservierung) für den Hof-Server ein.</p>
 <h3 id="kein-betriebsfuehrer-geraet-mehr-da">Kein Betriebsführer-Gerät mehr da</h3>
 <p>Nimm den Hof-Code (Notweg). Siehe <a href="geraete-verbinden.html#hof-code-der-notweg">Hof-Code: der Notweg</a>.</p>
 <h3 id="ein-handy-ist-verloren-gegangen">Ein Handy ist verloren gegangen</h3>
@@ -69,9 +71,9 @@
 <h3 id="vom-musterhof-zum-eigenen-betrieb">Vom Musterhof zum eigenen Betrieb</h3>
 <p><em>Einrichten → Sicherung → Erweitert</em>, dann bei „Neu beginnen“ „Leer beginnen“. Achtung: Das löscht alle Daten auf diesem Gerät. Mit Hof-Server: Verbinde das Gerät stattdessen mit dem Hof-Server. Der Musterhof wird dabei durch die Daten des Hofs ersetzt.</p>
 <h3 id="wo-melde-ich-einen-fehler">Wo melde ich einen Fehler?</h3>
-<p>Beschreib, was du gemacht hast und was passiert ist, und schick es an die Adresse im <a href="https://skafuu.github.io/Unforget-Releases/impressum.html" rel="noopener">Impressum</a>.</p>
+<p>Beschreib, was du gemacht hast und was passiert ist, und schick es an die Adresse im <a href="https://www.mt-automation.at/impressum.html" rel="noopener">Impressum</a>.</p>
 <nav class="blaettern" aria-label="Blättern"><a class="zurueck" href="sicherung-und-update.html"><small>zurück</small>Sicherung und Update</a><a class="weiter" href="datenschutz.html"><small>weiter</small>Datenschutz</a></nav>
-<footer>Anleitung für AgrarOpen 0.1.27 · <a href="../index.html">Startseite</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="https://skafuu.github.io/Unforget-Releases/impressum.html">Impressum</a></footer>
+<footer>Anleitung für AgrarOpen 0.1.28 · <a href="../index.html">Startseite</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="https://www.mt-automation.at/impressum.html">Impressum</a></footer>
 </main>
 </div>
 <script src="suche.js"></script>

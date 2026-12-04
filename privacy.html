@@ -36,7 +36,7 @@
 <a class="lang" href="datenschutz.html" lang="de">Deutsch</a>
 <p style="margin:0 0 8px"><a href="index.html#en">← AgrarOpen home</a></p>
 <h1>Privacy Policy for AgrarOpen</h1>
-<p class="meta">Applies to AgrarOpen for Windows, Linux and Android and the AgrarOpen farm server (Hof-Server) · Last updated: 3 December 2026 · The German version is legally binding.</p>
+<p class="meta">Applies to AgrarOpen for Windows, Linux and Android and the AgrarOpen farm server (Hof-Server) · Last updated: 4 December 2026 · The German version is legally binding.</p>
 
 <div class="box">
 <p><b>In short:</b> AgrarOpen works on your farm's devices and on your own farm server. There are no accounts with us, no ads, no analytics and no server of ours. We do not receive your farm data. For the map, weather, fuel prices, satellite images, AMA data, the plant protection product register and updates, AgrarOpen connects to the public services listed below.</p>
@@ -54,7 +54,7 @@
 
 <h2>2. Farm server and sync</h2>
 <p>The farm server runs on your own machine (Windows PC, Linux, Proxmox, Raspberry Pi or Docker). Your farm's devices sync their data through it. The connection runs directly between your devices and your farm server – not through a server of ours – and is encrypted (https; the device remembers the farm server's fingerprint). The farm server holds the farm's data, the invited devices and their roles – managed by you or whoever runs the farm server. We have no access to it and receive nothing from it.</p>
-<p>To find the farm server, the desktop program searches your own network (broadcast on the local network). This search does not leave your network.</p>
+<p>To find the farm server, the Android app and the desktop program search your own network (broadcast on the local network): when connecting and – if the connected farm server cannot be reached – at most once a minute, to find it again at a new address. The search contains no data about you or the farm, and only the same farm server is accepted (same ID and same fingerprint). This search does not leave your network.</p>
 
 <h2>3. Permissions (Android)</h2>
 <ul>
@@ -79,7 +79,7 @@
   <tr><td>Updates</td><td>GitHub (github.com, api.github.com)</td><td>IP address; which file is loaded (update description, package); identifier “AgrarOpen-Hof-Server” or “AgrarOpen-Programm”</td><td>farm server: automatically shortly after start and then every 6 hours; desktop program: at start. Installation only after confirming in the app. Phone: download only after tapping the update</td></tr>
   <tr><td>Scan QR code</td><td>Google Play services (code scanner, Android only)</td><td>The camera image is analysed on the device. Google Play services may send technical diagnostic data (e.g. device model, version, error codes) to Google.</td><td>only when scanning. Instead of scanning, you can also type the farm code.</td></tr>
 </table></div>
-<p>Links in the app (e.g. to legislation in the RIS, to AMA leaflets or to the register) only open in your browser when you tap them.</p>
+<p>Links in the app (e.g. to legislation in the RIS, to AMA leaflets, to the register or to the online manual) only open in your browser when you tap them. The manual is hosted on GitHub Pages; when you open it, GitHub processes your IP address and usual connection data as with the downloads (section 6).</p>
 <p>Privacy policies of the services: basemap.at (service provider: <a href="https://www.wien.gv.at/info/datenschutz/index.html">City of Vienna</a>), <a href="https://www.geosphere.at/de/datenschutz">GeoSphere Austria</a>, <a href="https://www.met.no/en/About-us/privacy">MET Norway</a>, <a href="https://www.e-control.at/datenschutz">E-Control</a>, <a href="https://www.ama.at/allgemein/datenschutzerklaerung">AMA</a> and <a href="https://www.lfrz.gv.at/datenschutz">LFRZ</a>, <a href="https://www.baes.gv.at/datenschutz/">BAES</a>, <a href="https://element84.com/privacy/">Element 84</a>, <a href="https://aws.amazon.com/privacy/">Amazon Web Services</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://policies.google.com/privacy">Google</a>.</p>
 
 <h2>5. Email to us</h2>
@@ -108,7 +108,7 @@
 <p>If this policy changes, you will find the new version on this page with a new date. The <a href="terms.html">terms of use</a> apply as well.</p>
 
 <h2>11. Controller and contact</h2>
-<p>MT-Automation, owner Michael Thallmayer, Austria (full details in the <a href="https://skafuu.github.io/Unforget-Releases/imprint.html">imprint</a>)<br>Email: <a href="mailto:support@mt-automation.at">support@mt-automation.at</a></p>
+<p>MT-Automation, owner Michael Thallmayer, Austria (full details in the <a href="https://www.mt-automation.at/impressum.html">imprint, in German</a>)<br>Email: <a href="mailto:support@mt-automation.at">support@mt-automation.at</a></p>
 </main>
 </body>
 </html>
