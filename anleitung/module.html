@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module – AgrarOpen Anleitung</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="anleitung.css">
+<!-- gebaut mit tools/anleitung.mjs aus docs/anleitung – hier nichts von Hand ändern -->
+</head>
+<body>
+<header class="kopf">
+<button class="menueknopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+<a class="marke" href="index.html">AgrarOpen <span>Anleitung</span></a>
+<div class="suche" role="search"><input id="suche" type="search" placeholder="Suchen …" aria-label="In der Anleitung suchen" autocomplete="off"><div id="treffer" hidden></div></div>
+</header>
+<div class="rahmen">
+<nav id="menue" class="menue" aria-label="Kapitel">
+<ol>
+<li><a href="index.html">Anleitung</a></li>
+<li><a href="was-ist-agraropen.html"><span class="nr">1</span>Was ist AgrarOpen</a></li>
+<li><a href="installieren.html"><span class="nr">2</span>Installieren</a></li>
+<li><a href="erste-schritte.html"><span class="nr">3</span>Erste Schritte</a></li>
+<li><a href="geraete-verbinden.html"><span class="nr">4</span>Weitere Geräte verbinden</a></li>
+<li><a href="heute.html"><span class="nr">5</span>Heute</a></li>
+<li><a href="schlaege-und-karte.html"><span class="nr">6</span>Schläge und Karte</a></li>
+<li><a href="arbeiten-eintragen.html"><span class="nr">7</span>Arbeiten eintragen</a></li>
+<li><a href="feld-modus.html"><span class="nr">8</span>Feld-Modus am Handy</a></li>
+<li><a href="berichte.html"><span class="nr">9</span>Berichte und Aufzeichnungen</a></li>
+<li class="an"><a href="module.html" aria-current="page"><span class="nr">10</span>Module</a><ul><li><a href="#bio">Bio</a></li><li><a href="#tiere">Tiere</a></li><li><a href="#pacht">Pacht</a></li><li><a href="#wetter">Wetter</a></li><li><a href="#spritpreise">Spritpreise</a></li><li><a href="#satellit">Satellit</a></li><li><a href="#belege-als-foto-oder-pdf">Belege als Foto oder PDF</a></li></ul></li>
+<li><a href="sicherung-und-update.html"><span class="nr">11</span>Sicherung und Update</a></li>
+<li><a href="fragen-und-probleme.html"><span class="nr">12</span>Häufige Fragen und Probleme</a></li>
+<li><a href="datenschutz.html"><span class="nr">13</span>Datenschutz</a></li>
+</ol>
+<p class="zuseite"><a href="../index.html">Zur Startseite und zum Download</a></p>
+</nav>
+<main>
+<h1>Module</h1>
+<p>AgrarOpen beginnt als reiner Ackerbau-Betrieb. Was du zusätzlich brauchst, schaltest du als Modul dazu:</p>
+<ol><li><em>Einrichten → Betrieb</em> öffnen.</li><li>Bei „Module“ das Modul auf „ein“ stellen.</li></ol>
+<div class="bilder"><figure><img src="bilder/10-module@2x.webp" alt="Module unter Einrichten → Betrieb" width="360" height="760" loading="lazy"><figcaption>Module unter Einrichten → Betrieb</figcaption></figure></div>
+<p>Nur ein Betriebsführer darf Module schalten. Die Einstellung gilt für alle Geräte des Hofs. Ausschalten blendet nur aus, es wird nichts gelöscht.</p>
+<p>Düngung, Stickstoff-Bilanz, die 170-kg-Grenze und Pflanzenschutz sind immer da. Dafür brauchst du kein Modul.</p>
+<h2 id="bio">Bio</h2>
+<p><strong>Wofür:</strong> Bio-Betriebe und Betriebe in Umstellung.</p>
+<ul><li>Unter <em>Einrichten → Betrieb</em> bei „Wirtschaftsweise“ wählst du „Alles konventionell“, „Alles Bio“ oder „Gemischt“ und je Schlag Bio, Umstellung oder konventionell. Stufe und Bio-Datum rechnet die App.</li><li>Bei Mitteln gibt es Bio-Angaben: „Für Bio zugelassen“ mit Quelle (z. B. Betriebsmittelkatalog) und die Herkunft von Wirtschaftsdünger. Das trägst du selbst ein – die App prüft keine Listen.</li><li>Beim Eintragen auf Bio-Schlägen weist die App auf Mittel hin, die nicht als „Für Bio zugelassen“ eingetragen sind.</li><li>Unter <em>Einrichten → Betrieb</em> trägst du die Bio-Kontrollstelle ein. Unter <em>Berichte</em> gibt es die „Bio-Aufzeichnung“.</li></ul>
+<h2 id="tiere">Tiere</h2>
+<p><strong>Wofür:</strong> Betriebe mit Tierhaltung.</p>
+<ul><li>Tierbestand, Wirtschaftsdünger-Anfall, Lager (z. B. Güllegrube, Mistplatte) und Abgabe.</li><li>Der Stickstoff aus dem eigenen Tierbestand zählt zur 170-kg-Grenze.</li><li>Nach dem Einschalten gibt es <em>Einrichten → Tiere</em>.</li></ul>
+<p>Wirtschaftsdünger von einem anderen Betrieb übernehmen geht auch ohne dieses Modul.</p>
+<h2 id="pacht">Pacht</h2>
+<p><strong>Wofür:</strong> Pachtflächen verwalten.</p>
+<ul><li>Pachtverträge mit Fläche, Pachtzins und Laufzeit unter <em>Einrichten → Pacht</em>.</li><li>Erinnerung auf <em>Heute</em>, wenn ein Vertrag ausläuft (mit der eingetragenen Kündigungsfrist).</li><li>Bericht „Pacht“ unter <em>Berichte</em>.</li></ul>
+<p>Pachtdaten sieht <strong>nur ein Betriebsführer</strong>. Andere Geräte bekommen sie gar nicht.</p>
+<h2 id="wetter">Wetter</h2>
+<p><strong>Wofür:</strong> Wetter für deine Schläge und die Spritz-Ampel.</p>
+<ul><li>Auf <em>Heute</em> die Kachel „Wetter“ mit Temperatur und Ampel fürs Spritzen oder Düngerstreuen.</li><li>Antippen zeigt die Vorschau für 9 Tage, den Regen und das Regenradar.</li><li>Beim Pflanzenschutz-Eintrag wird das Spritzwetter mit der Arbeit gespeichert.</li><li>Die Grenzen der Spritz-Ampel stellst du unter <em>Einrichten → Betrieb</em> ein.</li></ul>
+<p><strong>Braucht:</strong> Internet am Gerät. Die Daten kommen von GeoSphere Austria und MET Norway.</p>
+<h2 id="spritpreise">Spritpreise</h2>
+<p><strong>Wofür:</strong> Diesel günstig tanken.</p>
+<ul><li>Auf <em>Heute</em> eine Zeile mit dem günstigsten Preis der gewählten Tankstellen.</li><li>Die App merkt sich den Verlauf und zeigt, zu welcher Uhrzeit und an welchem Wochentag Tanken am günstigsten ist.</li><li>Arbeiten rechnen mit dem Dieselpreis vom Tag der Arbeit.</li><li>Tankstellen wählst du unter <em>Einrichten → Betrieb</em> bei „Spritpreise: Tankstellen wählen“.</li></ul>
+<p><strong>Braucht:</strong> Internet. Die Preise kommen von der E-Control.</p>
+<h2 id="satellit">Satellit</h2>
+<p><strong>Wofür:</strong> sehen, wo der Bestand schwächer oder stärker steht.</p>
+<ul><li>Der Hof-Server holt einmal am Tag wolkenfreie Satellitenbilder (Sentinel-2) deiner Schläge.</li><li>Auf der <em>Karte</em> zeigt die Ebene „Bestand“, wo ein Schlag im Vergleich zu Schlägen derselben Kultur schwächer oder stärker steht.</li><li>Nach dem Einschalten kommt die erste Aufnahme nach etwa 30 Minuten. Mit „Jetzt nachsehen“ geht es sofort (30 Tage zurück).</li></ul>
+<p><strong>Braucht:</strong> einen Hof-Server mit Internet und Schläge mit Feldgrenzen. Im Musterhof gibt es das Modul nicht.</p>
+<h2 id="belege-als-foto-oder-pdf">Belege als Foto oder PDF</h2>
+<p>Belege sind kein Modul, sie sind immer da. An mehreren Stellen kannst du ein Foto machen oder ein PDF anhängen, zum Beispiel:</p>
+<ul><li>beim Zukauf von Dünger, Saatgut oder Pflanzenschutzmittel (Lieferschein, Rechnung)</li><li>bei der Ernte unter „Wiegeschein / Beleg (optional)“</li><li>bei der Abgabe von Wirtschaftsdünger (Modul Tiere)</li></ul>
+<p>Die Büroklammer zeigt, wie viele Belege angehängt sind. Antippen zeigt sie an.</p>
+<nav class="blaettern" aria-label="Blättern"><a class="zurueck" href="berichte.html"><small>zurück</small>Berichte und Aufzeichnungen</a><a class="weiter" href="sicherung-und-update.html"><small>weiter</small>Sicherung und Update</a></nav>
+<footer>Anleitung für AgrarOpen 0.1.27 · <a href="../index.html">Startseite</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="https://skafuu.github.io/Unforget-Releases/impressum.html">Impressum</a></footer>
+</main>
+</div>
+<script src="suche.js"></script>
+<script src="anleitung.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sicherung und Update – AgrarOpen Anleitung</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="anleitung.css">
+<!-- gebaut mit tools/anleitung.mjs aus docs/anleitung – hier nichts von Hand ändern -->
+</head>
+<body>
+<header class="kopf">
+<button class="menueknopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+<a class="marke" href="index.html">AgrarOpen <span>Anleitung</span></a>
+<div class="suche" role="search"><input id="suche" type="search" placeholder="Suchen …" aria-label="In der Anleitung suchen" autocomplete="off"><div id="treffer" hidden></div></div>
+</header>
+<div class="rahmen">
+<nav id="menue" class="menue" aria-label="Kapitel">
+<ol>
+<li><a href="index.html">Anleitung</a></li>
+<li><a href="was-ist-agraropen.html"><span class="nr">1</span>Was ist AgrarOpen</a></li>
+<li><a href="installieren.html"><span class="nr">2</span>Installieren</a></li>
+<li><a href="erste-schritte.html"><span class="nr">3</span>Erste Schritte</a></li>
+<li><a href="geraete-verbinden.html"><span class="nr">4</span>Weitere Geräte verbinden</a></li>
+<li><a href="heute.html"><span class="nr">5</span>Heute</a></li>
+<li><a href="schlaege-und-karte.html"><span class="nr">6</span>Schläge und Karte</a></li>
+<li><a href="arbeiten-eintragen.html"><span class="nr">7</span>Arbeiten eintragen</a></li>
+<li><a href="feld-modus.html"><span class="nr">8</span>Feld-Modus am Handy</a></li>
+<li><a href="berichte.html"><span class="nr">9</span>Berichte und Aufzeichnungen</a></li>
+<li><a href="module.html"><span class="nr">10</span>Module</a></li>
+<li class="an"><a href="sicherung-und-update.html" aria-current="page"><span class="nr">11</span>Sicherung und Update</a><ul><li><a href="#sicherung">Sicherung</a></li><li><a href="#update-die-richtige-reihenfolge">Update: die richtige Reihenfolge</a></li><li><a href="#hinweis-hof-server-ist-aelter-als-diese-app">Hinweis „Hof-Server ist älter als diese App“</a></li></ul></li>
+<li><a href="fragen-und-probleme.html"><span class="nr">12</span>Häufige Fragen und Probleme</a></li>
+<li><a href="datenschutz.html"><span class="nr">13</span>Datenschutz</a></li>
+</ol>
+<p class="zuseite"><a href="../index.html">Zur Startseite und zum Download</a></p>
+</nav>
+<main>
+<h1>Sicherung und Update</h1>
+<h2 id="sicherung">Sicherung</h2>
+<p>Unter <em>Einrichten → Sicherung</em> siehst du, was auf diesem Gerät gespeichert ist, und machst eine Sicherung.</p>
+<div class="bilder"><figure><img src="bilder/11-sicherung@2x.webp" alt="Daten und Sicherung" width="360" height="760" loading="lazy"><figcaption>Daten und Sicherung</figcaption></figure></div>
+<ul><li><strong>„Sicherung herunterladen“</strong>: speichert alle Daten dieses Geräts als eine Datei. Heb sie an einem zweiten Ort auf, z. B. auf einem USB-Stick oder einem anderen PC.</li><li><strong>„Sicherung wiederherstellen“</strong>: holt eine solche Datei zurück. Das darf nur ein Betriebsführer. Der Stand auf dem Gerät wird dabei durch die Sicherung ersetzt.</li></ul>
+<p>Wie oft?</p>
+<ul><li><strong>Ohne Hof-Server</strong>: ab und zu, mindestens einmal im Monat und vor jedem Update. Ohne Sicherung sind die Daten weg, wenn das Gerät kaputt geht.</li><li><strong>Mit Hof-Server</strong>: Der Hof-Server hat ohnehin alles. Eine Sicherung zusätzlich schadet nie – vor allem vor einem Update.</li></ul>
+<div class="hinweis"><p><strong>Tipp:</strong> Läuft der Hof-Server auf Proxmox, sichere den Container zusätzlich mit der Sicherung von Proxmox.</p></div>
+<h2 id="update-die-richtige-reihenfolge">Update: die richtige Reihenfolge</h2>
+<ol><li><strong>Sicherung herunterladen</strong> (siehe oben).</li><li><strong>Hof-Server aktualisieren.</strong></li><li><strong>Danach die Geräte</strong>: Handys, PCs, Tablets. Zuerst die, die am Feld eintragen.</li></ol>
+<p>Warum diese Reihenfolge? Eine neue App kann Dinge speichern, die ein alter Hof-Server noch nicht kennt. Darum kommt immer zuerst der Hof-Server.</p>
+<h3 id="hof-server-aktualisieren">Hof-Server aktualisieren</h3>
+<p>Der Hof-Server sieht alle paar Stunden selbst nach, ob es eine neue Version gibt.</p>
+<ol><li>An einem Betriebsführer-Gerät <em>Einrichten → Geräte &amp; Hof-Server</em> öffnen.</li><li>Unten bei „Version des Hof-Servers“ auf „Nach Updates suchen“ tippen.</li><li>Gibt es eine neue Version, steht „Neue Version …“ mit den Neuigkeiten da. „Jetzt aktualisieren“ tippen.</li></ol>
+<p>Der Hof-Server lädt das Update, prüft die Signatur und startet neu. Er ist dabei etwa eine Minute nicht erreichbar. Die Daten bleiben erhalten. Danach lädt sich die App von selbst neu.</p>
+<p>Angenommen werden nur Updates mit gültiger Signatur.</p>
+<h3 id="handy-app-aktualisieren">Handy-App aktualisieren</h3>
+<p>Gibt es eine neue Handy-App, zeigt die App beim Start einen Hinweis. Unter <em>Einrichten → Geräte &amp; Hof-Server</em> steht dann „Neue Handy-App …“.</p>
+<ol><li>„Handy-App herunterladen“ tippen. Das öffnet den Download im Browser.</li><li>Die Datei öffnen. Android fragt „Aktualisieren?“ – bestätigen.</li></ol>
+<p>Die Daten auf dem Handy bleiben. Dafür braucht das Handy Internet.</p>
+<h3 id="windows-und-linux-programm-aktualisieren">Windows- und Linux-Programm aktualisieren</h3>
+<p>Unter <em>Einrichten → Geräte &amp; Hof-Server</em> bei „Programm“ auf „Nach Updates suchen“ und dann „Programm aktualisieren“ tippen. Deine Daten bleiben erhalten. Das geht auch ohne Hof-Server.</p>
+<h3 id="im-browser">Im Browser</h3>
+<p>Öffnest du AgrarOpen im Browser über die Adresse des Hof-Servers, kommt die neue Version mit dem Hof-Server. Lade die Seite nach dem Update einmal neu.</p>
+<h2 id="hinweis-hof-server-ist-aelter-als-diese-app">Hinweis „Hof-Server ist älter als diese App“</h2>
+<p>Hast du ein Gerät vor dem Hof-Server aktualisiert, steht unter <em>Einrichten → Geräte &amp; Hof-Server</em>:</p>
+<div class="hinweis"><p>Hof-Server ist älter als diese App – bitte zuerst den Hof-Server aktualisieren.</p></div>
+<p>Das ist nicht schlimm. Bis der Hof-Server aktualisiert ist, sind neuere Funktionen gesperrt. Was das Gerät einträgt, bleibt auf dem Gerät gespeichert und wird danach nachgeholt. Aktualisiere einfach den Hof-Server wie oben beschrieben.</p>
+<nav class="blaettern" aria-label="Blättern"><a class="zurueck" href="module.html"><small>zurück</small>Module</a><a class="weiter" href="fragen-und-probleme.html"><small>weiter</small>Häufige Fragen und Probleme</a></nav>
+<footer>Anleitung für AgrarOpen 0.1.27 · <a href="../index.html">Startseite</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="https://skafuu.github.io/Unforget-Releases/impressum.html">Impressum</a></footer>
+</main>
+</div>
+<script src="suche.js"></script>
+<script src="anleitung.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was ist AgrarOpen – AgrarOpen Anleitung</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="anleitung.css">
+<!-- gebaut mit tools/anleitung.mjs aus docs/anleitung – hier nichts von Hand ändern -->
+</head>
+<body>
+<header class="kopf">
+<button class="menueknopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+<a class="marke" href="index.html">AgrarOpen <span>Anleitung</span></a>
+<div class="suche" role="search"><input id="suche" type="search" placeholder="Suchen …" aria-label="In der Anleitung suchen" autocomplete="off"><div id="treffer" hidden></div></div>
+</header>
+<div class="rahmen">
+<nav id="menue" class="menue" aria-label="Kapitel">
+<ol>
+<li><a href="index.html">Anleitung</a></li>
+<li class="an"><a href="was-ist-agraropen.html" aria-current="page"><span class="nr">1</span>Was ist AgrarOpen</a><ul><li><a href="#zwei-arten-agraropen-zu-nutzen">Zwei Arten, AgrarOpen zu nutzen</a></li><li><a href="#was-ist-der-hof-server">Was ist der Hof-Server?</a></li><li><a href="#deine-daten-bleiben-am-hof">Deine Daten bleiben am Hof</a></li><li><a href="#wie-ist-die-app-aufgebaut">Wie ist die App aufgebaut?</a></li></ul></li>
+<li><a href="installieren.html"><span class="nr">2</span>Installieren</a></li>
+<li><a href="erste-schritte.html"><span class="nr">3</span>Erste Schritte</a></li>
+<li><a href="geraete-verbinden.html"><span class="nr">4</span>Weitere Geräte verbinden</a></li>
+<li><a href="heute.html"><span class="nr">5</span>Heute</a></li>
+<li><a href="schlaege-und-karte.html"><span class="nr">6</span>Schläge und Karte</a></li>
+<li><a href="arbeiten-eintragen.html"><span class="nr">7</span>Arbeiten eintragen</a></li>
+<li><a href="feld-modus.html"><span class="nr">8</span>Feld-Modus am Handy</a></li>
+<li><a href="berichte.html"><span class="nr">9</span>Berichte und Aufzeichnungen</a></li>
+<li><a href="module.html"><span class="nr">10</span>Module</a></li>
+<li><a href="sicherung-und-update.html"><span class="nr">11</span>Sicherung und Update</a></li>
+<li><a href="fragen-und-probleme.html"><span class="nr">12</span>Häufige Fragen und Probleme</a></li>
+<li><a href="datenschutz.html"><span class="nr">13</span>Datenschutz</a></li>
+</ol>
+<p class="zuseite"><a href="../index.html">Zur Startseite und zum Download</a></p>
+</nav>
+<main>
+<h1>Was ist AgrarOpen</h1>
+<p>AgrarOpen ist ein Hofbuch für deinen Betrieb. Du trägst ein, was du am Feld machst: düngen, spritzen, säen, ernten. Daraus macht die App die Aufzeichnungen, das Lager und die Kosten.</p>
+<p>Die Idee: <strong>am PC einrichten, am Handy nur antippen.</strong> Schläge, Maschinen, Mittel und Vorlagen legst du einmal an. Danach reicht am Handy: Vorlage wählen, Schlag antippen, speichern.</p>
+<p>AgrarOpen ist kostenlos. Es läuft auf Android-Handys, auf Windows- und Linux-PCs und im Browser. Die Vorgaben (Kulturen, Düngerecht, ÖPUL) sind für Österreich.</p>
+<h2 id="zwei-arten-agraropen-zu-nutzen">Zwei Arten, AgrarOpen zu nutzen</h2>
+<div class="tabelle"><table><thead><tr><th></th><th>Alleine auf einem Gerät</th><th>Mit Hof-Server</th></tr></thead><tbody><tr><td>Wofür</td><td>Ausprobieren, oder du arbeitest nur an einem Gerät</td><td>Mehrere Geräte: PC im Büro, Handy am Traktor, Handys der Mitarbeiter</td></tr><tr><td>Daten</td><td>nur auf diesem Gerät</td><td>auf jedem Gerät eine Kopie, der Hof-Server gleicht ab</td></tr><tr><td>Sicherung</td><td>du lädst ab und zu eine Sicherung herunter</td><td>der Hof-Server hat alles, eine Sicherung zusätzlich schadet nie</td></tr><tr><td>Was du brauchst</td><td>nur die App</td><td>einen Rechner, der immer läuft (z. B. Proxmox, kleiner Linux-Rechner oder ein Windows-PC)</td></tr></tbody></table></div>
+<p>Fang ruhig alleine an. Wenn du später einen Hof-Server dazunimmst, schickst du deine Daten beim Verbinden einfach auf den Server (siehe <a href="geraete-verbinden.html">Weitere Geräte verbinden</a>).</p>
+<h2 id="was-ist-der-hof-server">Was ist der Hof-Server?</h2>
+<p>Der Hof-Server ist ein kleines Programm auf einem Rechner bei dir am Hof. Er hält den gemeinsamen Stand für alle Geräte. Jedes Gerät hat eine eigene Kopie der Daten und arbeitet auch ohne Netz, zum Beispiel am Feld. Sobald das Gerät den Hof-Server wieder erreicht, gleicht es von selbst ab.</p>
+<p>Der Hof-Server holt sich Updates selbst aus dem Internet und installiert sie auf Knopfdruck (siehe <a href="sicherung-und-update.html">Sicherung und Update</a>).</p>
+<h2 id="deine-daten-bleiben-am-hof">Deine Daten bleiben am Hof</h2>
+<ul><li>Es gibt kein Benutzerkonto und keine Cloud von uns.</li><li>Deine Daten liegen auf deinen Geräten und auf deinem Hof-Server.</li><li>Für Wetter, Karten, Spritpreise und Satellitenbilder holt die App Daten aus dem Internet. Dabei schickt sie nur, was für die Abfrage nötig ist (zum Beispiel einen Ort für das Wetter). Mehr dazu unter <a href="datenschutz.html">Datenschutz</a>.</li></ul>
+<h2 id="wie-ist-die-app-aufgebaut">Wie ist die App aufgebaut?</h2>
+<p>Unten (am PC links) sind fünf Bereiche:</p>
+<ul><li><strong>Heute</strong>: Was ist zu tun, was fehlt noch? Hier trägst du auch neue Arbeiten ein.</li><li><strong>Karte</strong>: deine Schläge auf dem Luftbild, mit Kultur-Farben.</li><li><strong>Kartei</strong>: die Schlagkartei, je Schlag alle Arbeiten, Fruchtfolge und Kosten.</li><li><strong>Berichte</strong>: Aufzeichnungen zum Drucken, Kosten und Prüfungen.</li><li><strong>Einrichten</strong>: Schläge, Maschinen, Mittel, Vorlagen, Module, Geräte und Sicherung.</li></ul>
+<p>Viele Seiten haben ein kleines <strong>?</strong>. Antippen zeigt eine kurze Erklärung.</p>
+<nav class="blaettern" aria-label="Blättern"><a class="zurueck" href="index.html"><small>zurück</small>Anleitung</a><a class="weiter" href="installieren.html"><small>weiter</small>Installieren</a></nav>
+<footer>Anleitung für AgrarOpen 0.1.27 · <a href="../index.html">Startseite</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="https://skafuu.github.io/Unforget-Releases/impressum.html">Impressum</a></footer>
+</main>
+</div>
+<script src="suche.js"></script>
+<script src="anleitung.js"></script>
+</body>
+</html>

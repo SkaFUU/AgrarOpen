@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berichte und Aufzeichnungen – AgrarOpen Anleitung</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="anleitung.css">
+<!-- gebaut mit tools/anleitung.mjs aus docs/anleitung – hier nichts von Hand ändern -->
+</head>
+<body>
+<header class="kopf">
+<button class="menueknopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+<a class="marke" href="index.html">AgrarOpen <span>Anleitung</span></a>
+<div class="suche" role="search"><input id="suche" type="search" placeholder="Suchen …" aria-label="In der Anleitung suchen" autocomplete="off"><div id="treffer" hidden></div></div>
+</header>
+<div class="rahmen">
+<nav id="menue" class="menue" aria-label="Kapitel">
+<ol>
+<li><a href="index.html">Anleitung</a></li>
+<li><a href="was-ist-agraropen.html"><span class="nr">1</span>Was ist AgrarOpen</a></li>
+<li><a href="installieren.html"><span class="nr">2</span>Installieren</a></li>
+<li><a href="erste-schritte.html"><span class="nr">3</span>Erste Schritte</a></li>
+<li><a href="geraete-verbinden.html"><span class="nr">4</span>Weitere Geräte verbinden</a></li>
+<li><a href="heute.html"><span class="nr">5</span>Heute</a></li>
+<li><a href="schlaege-und-karte.html"><span class="nr">6</span>Schläge und Karte</a></li>
+<li><a href="arbeiten-eintragen.html"><span class="nr">7</span>Arbeiten eintragen</a></li>
+<li><a href="feld-modus.html"><span class="nr">8</span>Feld-Modus am Handy</a></li>
+<li class="an"><a href="berichte.html" aria-current="page"><span class="nr">9</span>Berichte und Aufzeichnungen</a><ul><li><a href="#napv-stickstoff-bilanz-und-aufzeichnung">NAPV: Stickstoff-Bilanz und Aufzeichnung</a></li><li><a href="#drucken-und-als-pdf-speichern">Drucken und als PDF speichern</a></li></ul></li>
+<li><a href="module.html"><span class="nr">10</span>Module</a></li>
+<li><a href="sicherung-und-update.html"><span class="nr">11</span>Sicherung und Update</a></li>
+<li><a href="fragen-und-probleme.html"><span class="nr">12</span>Häufige Fragen und Probleme</a></li>
+<li><a href="datenschutz.html"><span class="nr">13</span>Datenschutz</a></li>
+</ol>
+<p class="zuseite"><a href="../index.html">Zur Startseite und zum Download</a></p>
+</nav>
+<main>
+<h1>Berichte und Aufzeichnungen</h1>
+<p>Unter <em>Berichte</em> findest du alles, was aus deinen Einträgen entsteht. Du musst nichts doppelt schreiben: Jede gespeicherte Arbeit landet von selbst in den passenden Aufzeichnungen.</p>
+<div class="bilder"><figure><img src="bilder/09-berichte@2x.webp" alt="Berichte" width="360" height="760" loading="lazy"><figcaption>Berichte</figcaption></figure></div>
+<p>Oben wählst du den Bericht, darunter das Jahr. Mit Modul Bio kannst du zusätzlich nach „Bio und Umstellung“ oder „Konventionell“ filtern.</p>
+<div class="tabelle"><table><thead><tr><th>Gruppe</th><th>Bericht</th><th>Inhalt</th></tr></thead><tbody><tr><td>Aufzeichnungen</td><td>„Düngung“</td><td>jede Düngung mit Schlag, Kultur, Menge und Nährstoffen; NAPV-Prüfungen</td></tr><tr><td></td><td>„Pflanzenschutz“</td><td>jede Anwendung mit Mittel, Reg.-Nr., Menge, BBCH</td></tr><tr><td></td><td>„Arbeitstagebuch“</td><td>alle Arbeiten nach Datum</td></tr><tr><td>Planung &amp; Auswertung</td><td>„Düngeplanung“</td><td>Düngebedarf je Schlag</td></tr><tr><td></td><td>„Kosten und DB“</td><td>Kosten und Deckungsbeitrag je Schlag und Kultur</td></tr><tr><td></td><td>„Pacht“</td><td>Pachtflächen und Pachtzins (Modul Pacht, nur Betriebsführer)</td></tr><tr><td>Prüfen</td><td>„ÖPUL / GLÖZ“</td><td>Anbaudiversifizierung, Biodiversitätsflächen, Bodenbedeckung</td></tr><tr><td></td><td>„Bio-Aufzeichnung“</td><td>Bio-Angaben (Modul Bio)</td></tr></tbody></table></div>
+<h2 id="napv-stickstoff-bilanz-und-aufzeichnung">NAPV: Stickstoff-Bilanz und Aufzeichnung</h2>
+<p>Im Bericht „Düngung“ prüft AgrarOpen nach der Nitrat-Aktionsprogramm-Verordnung (NAPV):</p>
+<ul><li><strong>Stickstoff aus Wirtschaftsdünger</strong>: kg N je ha und Jahr, verglichen mit der Grenze von 170 kg. Steht „passt“, ist alles in Ordnung.</li><li><strong>Verstöße</strong> gegen Verbotszeiträume und Gabenteilung, mit dem Paragrafen.</li><li><strong>Stickstoff-Aufzeichnung NAPV § 8</strong>: die jährliche Aufzeichnung. Die App zeigt, bis wann du sie abschließen musst und wie lange du sie aufbewahrst.</li></ul>
+<p>Ein <strong>ⓘ Warum?</strong> erklärt jede Regel. Nicht prüfen kann die App gefrorenen, schneebedeckten oder wassergesättigten Boden und die Abstände zu Gewässern. Alle Prüfungen sind ohne Gewähr.</p>
+<h2 id="drucken-und-als-pdf-speichern">Drucken und als PDF speichern</h2>
+<p>Oben im Bericht gibt es drei Knöpfe:</p>
+<ul><li><strong>„Drucken / PDF“</strong>: druckt den gewählten Bericht. Im Druckfenster kannst du statt eines Druckers „Als PDF speichern“ wählen.</li><li><strong>„CSV für Excel“</strong>: lädt den Bericht als Tabelle herunter, zum Öffnen in Excel oder LibreOffice.</li><li><strong>„Kontrollmappe“</strong> mit Jahr: druckt Düngung, Pflanzenschutz, die Düngerecht-Hinweise und die ÖPUL-Prüfung hintereinander, je Teil eine Seite, mit Deckblatt. Praktisch für eine Kontrolle.</li></ul>
+<div class="hinweis"><p><strong>Tipp:</strong> Drucken geht am PC am bequemsten. Am Handy klappt „Als PDF speichern“ je nach Gerät unterschiedlich.</p></div>
+<nav class="blaettern" aria-label="Blättern"><a class="zurueck" href="feld-modus.html"><small>zurück</small>Feld-Modus am Handy</a><a class="weiter" href="module.html"><small>weiter</small>Module</a></nav>
+<footer>Anleitung für AgrarOpen 0.1.27 · <a href="../index.html">Startseite</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="https://skafuu.github.io/Unforget-Releases/impressum.html">Impressum</a></footer>
+</main>
+</div>
+<script src="suche.js"></script>
+<script src="anleitung.js"></script>
+</body>
+</html>

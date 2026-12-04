@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installieren – AgrarOpen Anleitung</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="anleitung.css">
+<!-- gebaut mit tools/anleitung.mjs aus docs/anleitung – hier nichts von Hand ändern -->
+</head>
+<body>
+<header class="kopf">
+<button class="menueknopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+<a class="marke" href="index.html">AgrarOpen <span>Anleitung</span></a>
+<div class="suche" role="search"><input id="suche" type="search" placeholder="Suchen …" aria-label="In der Anleitung suchen" autocomplete="off"><div id="treffer" hidden></div></div>
+</header>
+<div class="rahmen">
+<nav id="menue" class="menue" aria-label="Kapitel">
+<ol>
+<li><a href="index.html">Anleitung</a></li>
+<li><a href="was-ist-agraropen.html"><span class="nr">1</span>Was ist AgrarOpen</a></li>
+<li class="an"><a href="installieren.html" aria-current="page"><span class="nr">2</span>Installieren</a><ul><li><a href="#handy-android">Handy (Android)</a></li><li><a href="#windows-pc">Windows-PC</a></li><li><a href="#linux-pc">Linux-PC</a></li><li><a href="#hof-server">Hof-Server</a></li><li><a href="#nach-der-installation-des-hof-servers">Nach der Installation des Hof-Servers</a></li></ul></li>
+<li><a href="erste-schritte.html"><span class="nr">3</span>Erste Schritte</a></li>
+<li><a href="geraete-verbinden.html"><span class="nr">4</span>Weitere Geräte verbinden</a></li>
+<li><a href="heute.html"><span class="nr">5</span>Heute</a></li>
+<li><a href="schlaege-und-karte.html"><span class="nr">6</span>Schläge und Karte</a></li>
+<li><a href="arbeiten-eintragen.html"><span class="nr">7</span>Arbeiten eintragen</a></li>
+<li><a href="feld-modus.html"><span class="nr">8</span>Feld-Modus am Handy</a></li>
+<li><a href="berichte.html"><span class="nr">9</span>Berichte und Aufzeichnungen</a></li>
+<li><a href="module.html"><span class="nr">10</span>Module</a></li>
+<li><a href="sicherung-und-update.html"><span class="nr">11</span>Sicherung und Update</a></li>
+<li><a href="fragen-und-probleme.html"><span class="nr">12</span>Häufige Fragen und Probleme</a></li>
+<li><a href="datenschutz.html"><span class="nr">13</span>Datenschutz</a></li>
+</ol>
+<p class="zuseite"><a href="../index.html">Zur Startseite und zum Download</a></p>
+</nav>
+<main>
+<h1>Installieren</h1>
+<p>Alle Dateien gibt es bei den <a href="https://github.com/SkaFUU/AgrarOpen-Releases/releases/latest" rel="noopener">Releases auf GitHub</a>. Dort steht bei jeder Version, welche Datei wofür ist. Wähle immer die neueste Version.</p>
+<div class="tabelle"><table><thead><tr><th>Gerät</th><th>Datei</th></tr></thead><tbody><tr><td>Android-Handy oder -Tablet</td><td><code>AgrarOpen-&lt;Version&gt;.apk</code></td></tr><tr><td>Windows-PC</td><td><code>AgrarOpen-&lt;Version&gt;-Setup.exe</code></td></tr><tr><td>Linux-PC (Ubuntu 24.04, Debian 13 oder neuer)</td><td><code>AgrarOpen-&lt;Version&gt;-amd64.deb</code></td></tr><tr><td>Nur Hof-Server auf Linux oder Raspberry Pi</td><td><code>agraropen-&lt;Version&gt;-linux-x64.tar.gz</code> bzw. <code>-linux-arm64.tar.gz</code></td></tr><tr><td>Nur Hof-Server auf Proxmox</td><td>ein Befehl, siehe unten</td></tr></tbody></table></div>
+<p>Die Datei <code>AgrarOpen-Altprogramm-&lt;Version&gt;.exe</code> brauchst du nicht. Sie ist nur für alte Windows-Installationen da.</p>
+<h2 id="handy-android">Handy (Android)</h2>
+<ol><li>Am Handy die <a href="https://github.com/SkaFUU/AgrarOpen-Releases/releases/latest" rel="noopener">Release-Seite</a> öffnen und die Datei <code>AgrarOpen-&lt;Version&gt;.apk</code> tippen. Das Handy lädt sie herunter.</li><li>Die heruntergeladene Datei öffnen.</li><li>Beim ersten Mal fragt Android, ob der Browser (bzw. der Datei-Manager) Apps installieren darf. Das heißt je nach Handy „Unbekannte Apps installieren“ oder „Aus dieser Quelle installieren“. Einmal erlauben und zurück.</li><li>„Installieren“ tippen. Danach „Öffnen“.</li></ol>
+<p>Die App ist nicht im Play Store. Darum fragt Android so genau nach. Die App-Dateien stecken in der APK, die App läuft also auch ohne Internet.</p>
+<div class="hinweis"><p><strong>Tipp:</strong> Hast du schon einen Hof-Server? Dann tippst du in der App „Mit dem Hof-Server verbinden“ und danach „QR-Code scannen“. Wie das geht, steht unter <a href="geraete-verbinden.html">Weitere Geräte verbinden</a>.</p></div>
+<h2 id="windows-pc">Windows-PC</h2>
+<ol><li><code>AgrarOpen-&lt;Version&gt;-Setup.exe</code> herunterladen und doppelklicken.</li><li>Windows (SmartScreen) warnt eventuell vor einer unbekannten App („Der Computer wurde durch Windows geschützt“). Dann „Weitere Informationen“ und „Trotzdem ausführen“ wählen.</li><li>Dem Installationsprogramm folgen. Danach steht AgrarOpen im Startmenü.</li></ol>
+<p>Das Programm hat eine eigene Kopie der Daten und arbeitet auch ohne Netz. Beim ersten Start wählst du: Musterhof ansehen, eigenen Betrieb beginnen, mit einem Hof-Server verbinden – oder <strong>„Diesen PC zum Hof-Server machen“</strong> (siehe unten).</p>
+<h2 id="linux-pc">Linux-PC</h2>
+<ol><li><code>AgrarOpen-&lt;Version&gt;-amd64.deb</code> herunterladen.</li><li>Im Terminal im Download-Ordner installieren:</li></ol>
+<pre><code>sudo apt install ./AgrarOpen-*-amd64.deb</code></pre>
+<p>Danach steht AgrarOpen im Anwendungsmenü. Es läuft wie das Windows-Programm, auch „Diesen PC zum Hof-Server machen“ gibt es hier.</p>
+<h2 id="hof-server">Hof-Server</h2>
+<p>Der Hof-Server soll auf einem Rechner laufen, der immer an ist und im Heimnetz hängt. Es gibt mehrere Wege. Wähle den, der zu deinem Hof passt.</p>
+<h3 id="proxmox-ein-befehl">Proxmox (ein Befehl)</h3>
+<p>In Proxmox links den Knoten wählen, dann <em>Shell</em> öffnen und diesen Befehl einfügen:</p>
+<pre><code>bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/SkaFUU/AgrarOpen-Releases/main/proxmox.sh)&quot;</code></pre>
+<p>Das Skript stellt ein paar Fragen. Enter nimmt jeweils den Vorschlag in eckigen Klammern:</p>
+<div class="tabelle"><table><thead><tr><th>Frage</th><th>Vorschlag</th></tr></thead><tbody><tr><td>Container-Nummer</td><td>die nächste freie Nummer</td></tr><tr><td>Name</td><td><code>agraropen</code></td></tr><tr><td>Speicher für den Container</td><td><code>local-lvm</code> (sonst der erste vorhandene)</td></tr><tr><td>Festplatte in GB</td><td><code>4</code></td></tr><tr><td>Arbeitsspeicher in MB</td><td><code>512</code></td></tr><tr><td>Netzwerk-Brücke</td><td><code>vmbr0</code></td></tr><tr><td>Adresse</td><td><code>dhcp</code> oder fest, z. B. <code>192.168.1.20/24</code></td></tr><tr><td>Gateway (Router)</td><td>nur bei fester Adresse, z. B. <code>192.168.1.1</code></td></tr><tr><td>root-Passwort für die Konsole</td><td>leer = Konsole nur über <code>pct enter &lt;Nummer&gt;</code></td></tr></tbody></table></div>
+<p>Danach holt es die neueste Version, prüft die Signatur und richtet alles ein. Am Ende zeigt es die Adresse des Hof-Servers, zum Beispiel <code>https://192.168.1.20:8443</code>.</p>
+<div class="hinweis"><p><strong>Tipp:</strong> Gib dem Container im Router eine feste Adresse (DHCP-Reservierung). Sonst finden die Geräte den Hof-Server nach einem Neustart vielleicht nicht mehr.</p></div>
+<h3 id="linux-rechner-oder-raspberry-pi">Linux-Rechner oder Raspberry Pi</h3>
+<p>Die passende Datei herunterladen (<code>linux-x64</code> für normale PCs, <code>linux-arm64</code> für den Raspberry Pi) und im Terminal:</p>
+<pre><code>tar xzf agraropen-*-linux-*.tar.gz &amp;&amp; cd agraropen &amp;&amp; sudo sh install.sh
+sudo agraropen</code></pre>
+<p>Der Hof-Server läuft dann als Dienst und startet mit dem Rechner. <code>sudo agraropen</code> zeigt die Adresse.</p>
+<h3 id="windows-pc-als-hof-server">Windows-PC als Hof-Server</h3>
+<p>Im Windows-Programm beim ersten Start „Diesen PC zum Hof-Server machen“ tippen, einen Namen für den PC eintragen und bestätigen. Windows fragt einmal nach Administrator-Rechten. Der Hof-Server läuft danach als Dienst im Hintergrund und startet mit dem PC, auch wenn das Fenster zu ist.</p>
+<p>Der PC muss dafür eingeschaltet bleiben. Unter <em>Einrichten → Geräte &amp; Hof-Server</em> bei „Einstellungen …“ kannst du „PC nicht einschlafen lassen“ einschalten.</p>
+<h2 id="nach-der-installation-des-hof-servers">Nach der Installation des Hof-Servers</h2>
+<p>Öffne die Adresse des Hof-Servers im Browser, zum Beispiel <code>https://192.168.1.20:8443</code>. Beim ersten Mal warnt der Browser vor dem Zertifikat. Das ist normal: Der Hof-Server hat ein eigenes Zertifikat. Wähle <em>Erweitert</em> und <em>Weiter zu …</em>.</p>
+<p>Danach richtest du den Hof ein. Das steht im nächsten Kapitel.</p>
+<nav class="blaettern" aria-label="Blättern"><a class="zurueck" href="was-ist-agraropen.html"><small>zurück</small>Was ist AgrarOpen</a><a class="weiter" href="erste-schritte.html"><small>weiter</small>Erste Schritte</a></nav>
+<footer>Anleitung für AgrarOpen 0.1.27 · <a href="../index.html">Startseite</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="https://skafuu.github.io/Unforget-Releases/impressum.html">Impressum</a></footer>
+</main>
+</div>
+<script src="suche.js"></script>
+<script src="anleitung.js"></script>
+</body>
+</html>

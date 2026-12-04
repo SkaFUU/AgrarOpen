@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weitere Geräte verbinden – AgrarOpen Anleitung</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="anleitung.css">
+<!-- gebaut mit tools/anleitung.mjs aus docs/anleitung – hier nichts von Hand ändern -->
+</head>
+<body>
+<header class="kopf">
+<button class="menueknopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+<a class="marke" href="index.html">AgrarOpen <span>Anleitung</span></a>
+<div class="suche" role="search"><input id="suche" type="search" placeholder="Suchen …" aria-label="In der Anleitung suchen" autocomplete="off"><div id="treffer" hidden></div></div>
+</header>
+<div class="rahmen">
+<nav id="menue" class="menue" aria-label="Kapitel">
+<ol>
+<li><a href="index.html">Anleitung</a></li>
+<li><a href="was-ist-agraropen.html"><span class="nr">1</span>Was ist AgrarOpen</a></li>
+<li><a href="installieren.html"><span class="nr">2</span>Installieren</a></li>
+<li><a href="erste-schritte.html"><span class="nr">3</span>Erste Schritte</a></li>
+<li class="an"><a href="geraete-verbinden.html" aria-current="page"><span class="nr">4</span>Weitere Geräte verbinden</a><ul><li><a href="#rollen">Rollen</a></li><li><a href="#weg-1-mit-einladung">Weg 1: mit Einladung</a></li><li><a href="#weg-2-zugang-anfragen">Weg 2: Zugang anfragen</a></li><li><a href="#geraete-verwalten">Geräte verwalten</a></li><li><a href="#hof-code-der-notweg">Hof-Code: der Notweg</a></li></ul></li>
+<li><a href="heute.html"><span class="nr">5</span>Heute</a></li>
+<li><a href="schlaege-und-karte.html"><span class="nr">6</span>Schläge und Karte</a></li>
+<li><a href="arbeiten-eintragen.html"><span class="nr">7</span>Arbeiten eintragen</a></li>
+<li><a href="feld-modus.html"><span class="nr">8</span>Feld-Modus am Handy</a></li>
+<li><a href="berichte.html"><span class="nr">9</span>Berichte und Aufzeichnungen</a></li>
+<li><a href="module.html"><span class="nr">10</span>Module</a></li>
+<li><a href="sicherung-und-update.html"><span class="nr">11</span>Sicherung und Update</a></li>
+<li><a href="fragen-und-probleme.html"><span class="nr">12</span>Häufige Fragen und Probleme</a></li>
+<li><a href="datenschutz.html"><span class="nr">13</span>Datenschutz</a></li>
+</ol>
+<p class="zuseite"><a href="../index.html">Zur Startseite und zum Download</a></p>
+</nav>
+<main>
+<h1>Weitere Geräte verbinden</h1>
+<p>Jedes Gerät am Hof – PC, Handy, Tablet – verbindet sich einmal mit dem Hof-Server. Danach gleicht es von selbst ab. Es gibt kein Passwort und keine Benutzerkonten: Jedes Gerät bekommt einen eigenen Schlüssel und eine Rolle.</p>
+<p>Es gibt zwei Wege:</p>
+<ul><li><strong>Einladung</strong> (empfohlen): Der Betriebsführer erstellt einen QR-Code mit Rolle. Das neue Gerät scannt ihn oder tippt den Code ein.</li><li><strong>Zugang anfragen</strong>: Das neue Gerät fragt an, der Betriebsführer bestätigt mit einer Prüfzahl.</li></ul>
+<h2 id="rollen">Rollen</h2>
+<div class="tabelle"><table><thead><tr><th>Rolle</th><th>Was das Gerät darf</th></tr></thead><tbody><tr><td>Betriebsführer</td><td>darf alles, auch Einrichten und Geräte verwalten</td></tr><tr><td>Mitarbeiter</td><td>trägt Arbeiten und Fotos ein, sieht alles, ändert nichts unter Einrichten</td></tr><tr><td>Nur ansehen</td><td>sieht alles, trägt nichts ein</td></tr></tbody></table></div>
+<p>Ein Mitarbeiter darf am Handy auch „Arbeit starten“ (siehe <a href="feld-modus.html">Feld-Modus</a>). Eigene Arbeiten darf er ändern und löschen, fremde nicht. Pachtverträge sieht nur ein Betriebsführer.</p>
+<h2 id="weg-1-mit-einladung">Weg 1: mit Einladung</h2>
+<h3 id="am-geraet-des-betriebsfuehrers">Am Gerät des Betriebsführers</h3>
+<ol><li><em>Einrichten → Geräte &amp; Hof-Server</em> öffnen.</li><li>Bei „Geräte und Personen“ auf „Gerät hinzufügen“ tippen.</li><li>Einen Namen eintragen, z. B. „Sepp Handy“, und die Rolle wählen.</li><li>„QR-Code erstellen“ tippen.</li></ol>
+<div class="bilder"><figure><img src="bilder/04-einladung-erstellen@2x.webp" alt="Einladung erstellen: Name und Rolle" width="360" height="760" loading="lazy"><figcaption>Einladung erstellen: Name und Rolle</figcaption></figure><figure><img src="bilder/04-einladung-qr@2x.webp" alt="QR-Code und Code zum Eintippen" width="360" height="760" loading="lazy"><figcaption>QR-Code und Code zum Eintippen</figcaption></figure></div>
+<p>Die Einladung gilt <strong>einmal und 15 Minuten</strong>. Ist sie abgelaufen, tippst du „Neu erstellen“ – gleicher Name, gleiche Rolle. Eine offene Einladung kannst du mit „Zurückziehen“ wieder löschen.</p>
+<h3 id="am-neuen-handy-app">Am neuen Handy (App)</h3>
+<ol><li>AgrarOpen installieren (siehe <a href="installieren.html">Installieren</a>) und öffnen.</li><li>„Mit dem Hof-Server verbinden“ tippen, dann „QR-Code scannen“.</li><li>Den QR-Code am Bildschirm des Betriebsführers scannen.</li><li>Meist verbindet sich die App danach von selbst. Sonst „Mit Code verbinden“ tippen. Fertig.</li></ol>
+<p>Die App merkt sich dabei den Hof-Server genau. Eine Zertifikatswarnung kommt in der App nicht.</p>
+<h3 id="am-neuen-pc-oder-im-browser">Am neuen PC oder im Browser</h3>
+<ol><li>AgrarOpen öffnen. Im Browser genügt die Adresse des Hof-Servers, z. B. <code>https://192.168.1.20:8443</code>. Beim ersten Mal die Zertifikatswarnung bestätigen (<em>Erweitert → Weiter zu …</em>).</li><li>Im Programm: „Mit dem Hof-Server verbinden“ tippen und die Adresse eintragen, dann „Hof-Server suchen“. Kommt die Seite direkt vom Hof-Server, steht die Adresse schon da.</li><li>Bei „Wer benutzt dieses Gerät?“ einen Namen eintragen.</li><li>Bei „Code“ den Code aus der Einladung eintippen, z. B. <code>8A3F-XUL5</code>.</li><li>„Mit Code verbinden“ tippen.</li></ol>
+<div class="bilder"><figure><img src="bilder/04-code-eingetippt@2x.webp" alt="Am neuen Gerät: Name und Code aus der Einladung" width="360" height="760" loading="lazy"><figcaption>Am neuen Gerät: Name und Code aus der Einladung</figcaption></figure></div>
+<div class="hinweis"><p><strong>Hast du auf diesem Gerät schon Daten?</strong> Ist der Hof-Server noch leer, heißt der Knopf „Meine Daten auf den Hof-Server“. So nimmst du einen Betrieb mit, den du alleine begonnen hast. Hat der Hof-Server schon Daten, ersetzt sein Stand das, was auf dem Gerät ist. Vorher bei Bedarf eine Sicherung herunterladen.</p></div>
+<h2 id="weg-2-zugang-anfragen">Weg 2: Zugang anfragen</h2>
+<p>Ohne Einladung geht es auch so:</p>
+<ol><li>Am neuen Gerät wie oben bis zum Namen gehen.</li><li>Weiter unten bei „Oder: Zugang anfragen“ auf „Zugang anfragen“ tippen.</li><li>Das Gerät zeigt eine dreistellige <strong>Prüfzahl</strong>.</li><li>Am Gerät des Betriebsführers unter <em>Einrichten → Geräte &amp; Hof-Server</em> erscheint bei „Anfragen“ dieselbe Zahl. Auf <em>Heute</em> steht ebenfalls ein Hinweis.</li><li>Nur wenn die Zahl gleich ist: Rolle wählen und „Zulassen“ tippen. Sonst „Ablehnen“.</li></ol>
+<div class="bilder"><figure><img src="bilder/04-pruefzahl@2x.webp" alt="Am neuen Gerät: die Prüfzahl" width="360" height="760" loading="lazy"><figcaption>Am neuen Gerät: die Prüfzahl</figcaption></figure><figure><img src="bilder/04-anfrage@2x.webp" alt="Beim Betriebsführer: Anfrage mit derselben Zahl" width="360" height="760" loading="lazy"><figcaption>Beim Betriebsführer: Anfrage mit derselben Zahl</figcaption></figure></div>
+<p>Die Anfrage gilt 10 Minuten. <strong>Lass AgrarOpen am neuen Gerät offen, bis der Betriebsführer zugelassen hat.</strong> Wird die App am neuen Gerät vorher geschlossen, verbindet es sich nicht. Dann einfach neu anfragen.</p>
+<p>Bei „Ersetzt ein bestehendes Gerät?“ kannst du ein altes Gerät wählen, z. B. wenn ein Handy getauscht wurde. Das neue Gerät übernimmt dann dessen Eintrag und Rechte und darf dessen Arbeiten weiter ändern.</p>
+<h2 id="geraete-verwalten">Geräte verwalten</h2>
+<p>Unter <em>Einrichten → Geräte &amp; Hof-Server → Geräte und Personen</em> siehst du alle Geräte mit Rolle und wann sie zuletzt abgeglichen haben.</p>
+<div class="bilder"><figure><img src="bilder/04-geraete-liste@2x.webp" alt="Liste der Geräte" width="360" height="760" loading="lazy"><figcaption>Liste der Geräte</figcaption></figure></div>
+<ul><li>„Umbenennen“: anderer Name für das Gerät.</li><li>„Rolle“: Rolle ändern.</li><li>„Sperren“: für ein verlorenes Handy oder wenn ein Mitarbeiter geht. Das Gerät gleicht dann nicht mehr ab. Was es schon eingetragen hat, bleibt.</li><li>„Entfernen“: Ein gesperrtes Gerät kannst du danach ganz entfernen. Seine Arbeiten bleiben.</li></ul>
+<h2 id="hof-code-der-notweg">Hof-Code: der Notweg</h2>
+<p>Der Hof-Code ist nur für den Notfall: wenn <strong>kein Betriebsführer-Gerät mehr da ist</strong> (zum Beispiel PC kaputt, Handy verloren). Mit ihm meldet sich ein Gerät als Betriebsführer an.</p>
+<ul><li>Den Hof-Code zeigt nur der Hof-Server selbst: unter Linux mit <code>sudo agraropen</code>, auf Proxmox in der Konsole des Containers.</li><li>In der App klappst du beim Verbinden „Kein Betriebsführer-Gerät mehr da? (Notweg)“ auf und trägst den Hof-Code im Feld „Code“ ein.</li><li>Läuft der Hof-Server auf einem Windows-PC („Diesen PC zum Hof-Server machen“), brauchst du den Code nicht abzutippen: Öffne AgrarOpen an diesem PC. Dort steht „Auf diesem PC läuft schon ein Hof-Server“. Mit „Daten vom Hof-Server übernehmen“ ist das Programm wieder Betriebsführer.</li><li>Gib den Hof-Code nicht weiter. Wer ihn hat, sieht alle Daten des Betriebs.</li><li>Unter <em>Geräte &amp; Hof-Server</em> kann ein Betriebsführer mit „Hof-Code (Notweg) neu erzeugen“ einen neuen machen. Der alte gilt dann nicht mehr, verbundene Geräte bleiben verbunden.</li></ul>
+<nav class="blaettern" aria-label="Blättern"><a class="zurueck" href="erste-schritte.html"><small>zurück</small>Erste Schritte</a><a class="weiter" href="heute.html"><small>weiter</small>Heute</a></nav>
+<footer>Anleitung für AgrarOpen 0.1.27 · <a href="../index.html">Startseite</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="https://skafuu.github.io/Unforget-Releases/impressum.html">Impressum</a></footer>
+</main>
+</div>
+<script src="suche.js"></script>
+<script src="anleitung.js"></script>
+</body>
+</html>

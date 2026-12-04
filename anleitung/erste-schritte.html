@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erste Schritte – AgrarOpen Anleitung</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="anleitung.css">
+<!-- gebaut mit tools/anleitung.mjs aus docs/anleitung – hier nichts von Hand ändern -->
+</head>
+<body>
+<header class="kopf">
+<button class="menueknopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+<a class="marke" href="index.html">AgrarOpen <span>Anleitung</span></a>
+<div class="suche" role="search"><input id="suche" type="search" placeholder="Suchen …" aria-label="In der Anleitung suchen" autocomplete="off"><div id="treffer" hidden></div></div>
+</header>
+<div class="rahmen">
+<nav id="menue" class="menue" aria-label="Kapitel">
+<ol>
+<li><a href="index.html">Anleitung</a></li>
+<li><a href="was-ist-agraropen.html"><span class="nr">1</span>Was ist AgrarOpen</a></li>
+<li><a href="installieren.html"><span class="nr">2</span>Installieren</a></li>
+<li class="an"><a href="erste-schritte.html" aria-current="page"><span class="nr">3</span>Erste Schritte</a><ul><li><a href="#den-musterhof-ansehen">Den Musterhof ansehen</a></li><li><a href="#hof-einrichten-mit-hof-server">Hof einrichten (mit Hof-Server)</a></li><li><a href="#den-betrieb-anlegen">Den Betrieb anlegen</a></li><li><a href="#module-ein-und-ausschalten">Module ein- und ausschalten</a></li></ul></li>
+<li><a href="geraete-verbinden.html"><span class="nr">4</span>Weitere Geräte verbinden</a></li>
+<li><a href="heute.html"><span class="nr">5</span>Heute</a></li>
+<li><a href="schlaege-und-karte.html"><span class="nr">6</span>Schläge und Karte</a></li>
+<li><a href="arbeiten-eintragen.html"><span class="nr">7</span>Arbeiten eintragen</a></li>
+<li><a href="feld-modus.html"><span class="nr">8</span>Feld-Modus am Handy</a></li>
+<li><a href="berichte.html"><span class="nr">9</span>Berichte und Aufzeichnungen</a></li>
+<li><a href="module.html"><span class="nr">10</span>Module</a></li>
+<li><a href="sicherung-und-update.html"><span class="nr">11</span>Sicherung und Update</a></li>
+<li><a href="fragen-und-probleme.html"><span class="nr">12</span>Häufige Fragen und Probleme</a></li>
+<li><a href="datenschutz.html"><span class="nr">13</span>Datenschutz</a></li>
+</ol>
+<p class="zuseite"><a href="../index.html">Zur Startseite und zum Download</a></p>
+</nav>
+<main>
+<h1>Erste Schritte</h1>
+<p>Beim ersten Start zeigt AgrarOpen die Seite „Willkommen bei AgrarOpen“. Dort wählst du, wie du beginnst.</p>
+<div class="bilder"><figure><img src="bilder/03-willkommen@2x.webp" alt="Willkommen: Musterhof laden, eigenen Betrieb beginnen oder mit dem Hof-Server verbinden" width="360" height="760" loading="lazy"><figcaption>Willkommen: Musterhof laden, eigenen Betrieb beginnen oder mit dem Hof-Server verbinden</figcaption></figure></div>
+<div class="tabelle"><table><thead><tr><th>Knopf</th><th>Was passiert</th></tr></thead><tbody><tr><td>„Musterhof laden“</td><td>Ein erfundener Ackerbau-Betrieb mit Schlägen, Maschinen und Aufzeichnungen. Zum Ausprobieren.</td></tr><tr><td>„Musterhof mit Tieren laden“</td><td>Dasselbe mit Milchvieh, Jungvieh und Mastschweinen.</td></tr><tr><td>„Eigenen Betrieb beginnen“</td><td>Leer starten, nur auf diesem Gerät. Kulturen und Einstellungen für Österreich sind schon drin.</td></tr><tr><td>„Mit dem Hof-Server verbinden“</td><td>Es gibt schon einen Hof-Server. Siehe <a href="geraete-verbinden.html">Weitere Geräte verbinden</a>.</td></tr></tbody></table></div>
+<h2 id="den-musterhof-ansehen">Den Musterhof ansehen</h2>
+<p>Mit dem Musterhof kannst du alles gefahrlos ausprobieren. Oben steht dann „Musterhof · Beispieldaten“. Alle Bilder in dieser Anleitung kommen aus dem Musterhof.</p>
+<p>Fertig mit Ausprobieren? Unter <em>Einrichten → Sicherung → Erweitert</em> bei „Neu beginnen“ startest du leer. Achtung: Dabei werden alle Daten auf diesem Gerät gelöscht.</p>
+<h2 id="hof-einrichten-mit-hof-server">Hof einrichten (mit Hof-Server)</h2>
+<p>Hast du einen neuen Hof-Server installiert, öffne seine Adresse im Browser (z. B. <code>https://192.168.1.20:8443</code>). Die Seite erkennt, dass der Hof-Server neu ist, und zeigt ganz oben „Hof einrichten“.</p>
+<div class="bilder"><figure><img src="bilder/04-hof-einrichten@2x.webp" alt="Neuer Hof-Server: Namen eintragen, dann „Hof einrichten“" width="360" height="760" loading="lazy"><figcaption>Neuer Hof-Server: Namen eintragen, dann „Hof einrichten“</figcaption></figure></div>
+<ol><li>Bei „Wer benutzt dieses Gerät?“ einen Namen eintragen, z. B. „Büro-PC“ oder „Andreas Handy“.</li><li>„Hof einrichten“ tippen.</li></ol>
+<p>Dieses Gerät ist jetzt <strong>Betriebsführer</strong> und darf alles. Das geht nur ein einziges Mal: Danach kommen weitere Geräte nur noch mit einer Einladung dazu (siehe <a href="geraete-verbinden.html">Weitere Geräte verbinden</a>).</p>
+<div class="hinweis"><p><strong>Tipp:</strong> Richte den Hof am besten mit dem Gerät ein, mit dem du auch einrichtest – meist der PC im Büro. Dein Handy holst du danach mit einer Einladung dazu.</p></div>
+<h2 id="den-betrieb-anlegen">Den Betrieb anlegen</h2>
+<p>Unter <em>Einrichten → Betrieb</em> trägst du ein:</p>
+<ul><li>„Name des Betriebs“ (steht oben neben AgrarOpen, sonst „Mein Betrieb“)</li><li>„Betriebsnummer (LFBIS)“ und „Adresse“, beides freiwillig</li><li>„Personen“: Namen, die beim Eintragen unter „Wer“ zur Auswahl stehen</li></ul>
+<p>Danach legst du unter <em>Einrichten</em> an, was du am Hof hast. Am PC geht das am bequemsten.</p>
+<ol><li><strong>Schläge</strong>: „Aus eAMA (Mehrfachantrag)“, „Aus KML-Datei“, „Ordner mit KML-Dateien“ oder „Schlag von Hand“. Beim eAMA-Weg exportierst du in eAMA unter <em>Flächen → INVEKOS-GIS → Extras → GIS-Datenexport</em> die beantragten Schläge als Shapefile und wählst die ZIP-Datei. Die Feldgrenzen werden nur auf deinem Gerät gelesen.</li><li><strong>Kulturen</strong>: sind für Österreich schon da. Hier kannst du Farben und Werte anpassen.</li><li><strong>Maschinen und Geräte</strong>: Traktoren und Geräte mit Kosten und Flächenleistung.</li><li><strong>Betriebsmittel</strong>: Dünger, Saatgut und Pflanzenschutzmittel mit Preis und Lager. Pflanzenschutzmittel holst du mit „Pflanzenschutzmittel aus dem Register“.</li><li><strong>Vorlagen</strong>: oft gemachte Arbeiten, z. B. „NAC streuen“ mit Traktor, Streuer, Dünger und Menge. Mit Vorlagen geht das Eintragen am Handy am schnellsten.</li></ol>
+<h2 id="module-ein-und-ausschalten">Module ein- und ausschalten</h2>
+<p>Ein neuer Betrieb startet als reiner Ackerbau-Betrieb. Weitere Teile schaltest du unter <em>Einrichten → Betrieb → Module</em> dazu. Das darf nur ein Betriebsführer, und es gilt für alle Geräte des Hofs.</p>
+<div class="bilder"><figure><img src="bilder/10-module@2x.webp" alt="Module unter Einrichten → Betrieb" width="360" height="760" loading="lazy"><figcaption>Module unter Einrichten → Betrieb</figcaption></figure></div>
+<p>Ausschalten blendet nur aus. Es wird nichts gelöscht. Was die einzelnen Module können, steht unter <a href="module.html">Module</a>.</p>
+<nav class="blaettern" aria-label="Blättern"><a class="zurueck" href="installieren.html"><small>zurück</small>Installieren</a><a class="weiter" href="geraete-verbinden.html"><small>weiter</small>Weitere Geräte verbinden</a></nav>
+<footer>Anleitung für AgrarOpen 0.1.27 · <a href="../index.html">Startseite</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="https://skafuu.github.io/Unforget-Releases/impressum.html">Impressum</a></footer>
+</main>
+</div>
+<script src="suche.js"></script>
+<script src="anleitung.js"></script>
+</body>
+</html>

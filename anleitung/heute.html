@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heute – AgrarOpen Anleitung</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="anleitung.css">
+<!-- gebaut mit tools/anleitung.mjs aus docs/anleitung – hier nichts von Hand ändern -->
+</head>
+<body>
+<header class="kopf">
+<button class="menueknopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+<a class="marke" href="index.html">AgrarOpen <span>Anleitung</span></a>
+<div class="suche" role="search"><input id="suche" type="search" placeholder="Suchen …" aria-label="In der Anleitung suchen" autocomplete="off"><div id="treffer" hidden></div></div>
+</header>
+<div class="rahmen">
+<nav id="menue" class="menue" aria-label="Kapitel">
+<ol>
+<li><a href="index.html">Anleitung</a></li>
+<li><a href="was-ist-agraropen.html"><span class="nr">1</span>Was ist AgrarOpen</a></li>
+<li><a href="installieren.html"><span class="nr">2</span>Installieren</a></li>
+<li><a href="erste-schritte.html"><span class="nr">3</span>Erste Schritte</a></li>
+<li><a href="geraete-verbinden.html"><span class="nr">4</span>Weitere Geräte verbinden</a></li>
+<li class="an"><a href="heute.html" aria-current="page"><span class="nr">5</span>Heute</a><ul><li><a href="#die-kacheln">Die Kacheln</a></li><li><a href="#heute-zu-tun">Heute zu tun</a></li><li><a href="#die-doku-ampel">Die Doku-Ampel</a></li><li><a href="#faellige-auftraege">Fällige Aufträge</a></li></ul></li>
+<li><a href="schlaege-und-karte.html"><span class="nr">6</span>Schläge und Karte</a></li>
+<li><a href="arbeiten-eintragen.html"><span class="nr">7</span>Arbeiten eintragen</a></li>
+<li><a href="feld-modus.html"><span class="nr">8</span>Feld-Modus am Handy</a></li>
+<li><a href="berichte.html"><span class="nr">9</span>Berichte und Aufzeichnungen</a></li>
+<li><a href="module.html"><span class="nr">10</span>Module</a></li>
+<li><a href="sicherung-und-update.html"><span class="nr">11</span>Sicherung und Update</a></li>
+<li><a href="fragen-und-probleme.html"><span class="nr">12</span>Häufige Fragen und Probleme</a></li>
+<li><a href="datenschutz.html"><span class="nr">13</span>Datenschutz</a></li>
+</ol>
+<p class="zuseite"><a href="../index.html">Zur Startseite und zum Download</a></p>
+</nav>
+<main>
+<h1>Heute</h1>
+<p><em>Heute</em> ist die Startseite. Sie beantwortet drei Fragen: Was trage ich ein? Was ist zu tun? Fehlt etwas in den Aufzeichnungen?</p>
+<div class="bilder"><figure><img src="bilder/05-heute@2x.webp" alt="Heute im Musterhof" width="360" height="760" loading="lazy"><figcaption>Heute im Musterhof</figcaption></figure></div>
+<p>Ganz oben stehen die zwei großen Knöpfe:</p>
+<ul><li>„Neue Arbeit eintragen“: eine erledigte Arbeit eintragen (siehe <a href="arbeiten-eintragen.html">Arbeiten eintragen</a>).</li><li>„Arbeit starten“: eine Arbeit über mehrere Schläge am Feld Schlag für Schlag abhaken (siehe <a href="feld-modus.html">Feld-Modus</a>).</li></ul>
+<h2 id="die-kacheln">Die Kacheln</h2>
+<p>Jede Kachel beantwortet eine Frage. Antippen öffnet die Details darunter.</p>
+<div class="tabelle"><table><thead><tr><th>Kachel</th><th>Zeigt</th></tr></thead><tbody><tr><td>Arbeiten</td><td>offene Aufträge und fehlende Einträge</td></tr><tr><td>Wetter</td><td>Temperatur und Spritz-Ampel (nur mit Modul Wetter)</td></tr><tr><td>Doku</td><td>die Doku-Ampel: fehlt eine Pflicht-Angabe?</td></tr><tr><td>Felder</td><td>je Schlag Kultur, letzte Arbeit und wie viel Stickstoff noch erlaubt ist</td></tr></tbody></table></div>
+<h2 id="heute-zu-tun">Heute zu tun</h2>
+<p>Darunter steht die Liste „Heute zu tun“. Sie ist in Gruppen geteilt, und es erscheint nur, was gerade zutrifft:</p>
+<ul><li><strong>Anfragen</strong>: ein neues Gerät möchte sich verbinden (siehe <a href="geraete-verbinden.html#weg-2-zugang-anfragen">Weitere Geräte verbinden</a>).</li><li><strong>Pflicht fehlt</strong>: rote Punkte der Doku-Ampel.</li><li><strong>Fristen</strong>: z. B. Verbotszeiträume für Stickstoff, Begrünung, Pachtverträge.</li><li><strong>Fällige Aufträge</strong>: geplante Arbeiten mit „Erledigen“ und „Am Feld“.</li><li><strong>Zukauf und Abgabe</strong>: „Zukauf eintragen“, z. B. wenn Dünger geliefert wurde.</li><li><strong>Hinweise</strong>: z. B. Fruchtfolge, Schlag ohne Kultur, Lager leer oder knapp.</li></ul>
+<p>Ganz unten steht eingeklappt „Zuletzt eingetragen“.</p>
+<div class="bilder"><figure><img src="bilder/05-heute-zu-tun@2x.webp" alt="Heute zu tun" width="360" height="760" loading="lazy"><figcaption>Heute zu tun</figcaption></figure></div>
+<p>Bei manchen Punkten steht ein <strong>ⓘ</strong>. Antippen erklärt, woher die Regel kommt.</p>
+<h2 id="die-doku-ampel">Die Doku-Ampel</h2>
+<p>Die Kachel „Doku“ zeigt, ob deine Aufzeichnungen vollständig sind.</p>
+<div class="tabelle"><table><thead><tr><th>Farbe</th><th>Bedeutung</th><th>Beispiele</th></tr></thead><tbody><tr><td>Rot</td><td>Pflicht-Angabe fehlt</td><td>Erntemenge fehlt; Erntemenge mit Wiegebeleg nötig; Stickstoff-Grenze überschritten; Pflanzenschutz ohne Mittel oder Menge; Registernummer fehlt</td></tr><tr><td>Gelb</td><td>Erinnerung</td><td>Frist in den nächsten Tagen; Pachtvertrag läuft aus; Lagerraum knapp</td></tr><tr><td>Grün</td><td>„alles da“</td><td>nichts offen</td></tr></tbody></table></div>
+<div class="bilder"><figure><img src="bilder/05-doku-ampel@2x.webp" alt="Doku-Ampel mit den offenen Punkten" width="360" height="760" loading="lazy"><figcaption>Doku-Ampel mit den offenen Punkten</figcaption></figure></div>
+<h3 id="so-behebst-du-einen-roten-punkt">So behebst du einen roten Punkt</h3>
+<p>Tippe den Punkt an. Die App springt dorthin, wo du die Angabe nachträgst:</p>
+<ul><li><strong>Erntemenge fehlt</strong>: Du hast die Ernte mit „Menge folgt“ eingetragen. Öffne die Arbeit und trag die Menge ein, sobald der Wiegeschein da ist.</li><li><strong>Erntemenge mit Wiegebeleg nötig</strong>: Auf diesem Schlag wurde über „mittel“ gedüngt. Dann verlangt die Nitrat-Aktionsprogramm-Verordnung (NAPV) die Erntemenge mit Wiegeschein oder Beleg. Bei der Ernte-Arbeit unter „Wiegeschein / Beleg“ eintragen, auch als Foto oder PDF.</li><li><strong>N-Grenze überschritten</strong>: Auf dem Schlag ist mehr Stickstoff gedüngt, als für die Kultur erlaubt ist. Prüf die Einträge in der Schlagkartei.</li><li><strong>Pflanzenschutz ohne Mittel oder Menge</strong>: die Arbeit öffnen und ergänzen.</li><li><strong>Registernummer fehlt</strong>: Das Mittel hat keine Reg.-Nr. Entweder die Nummer eintragen oder – wenn es gar kein Pflanzenschutzmittel ist – „kein Pflanzenschutzmittel“ wählen (siehe <a href="arbeiten-eintragen.html#pflanzenschutz-und-registernummer">Arbeiten eintragen</a>).</li></ul>
+<p>Gelbe Punkte musst du nicht beheben. Sie verschwinden, wenn die Frist vorbei ist oder du die Sache erledigt hast.</p>
+<h2 id="faellige-auftraege">Fällige Aufträge</h2>
+<p>Geplante Arbeiten (Aufträge) stehen unter „Fällige Aufträge“. Ist der Termin vorbei, steht „überfällig“ dabei.</p>
+<div class="bilder"><figure><img src="bilder/05-auftraege@2x.webp" alt="Fällige Aufträge mit „Erledigen“ und „Am Feld“" width="360" height="760" loading="lazy"><figcaption>Fällige Aufträge mit „Erledigen“ und „Am Feld“</figcaption></figure></div>
+<ul><li>„Erledigen“ öffnet den Assistenten mit allem aus dem Auftrag. Du prüfst und speicherst.</li><li>„Am Feld“ öffnet den <a href="feld-modus.html">Feld-Modus</a>: Schlag für Schlag abhaken.</li></ul>
+<nav class="blaettern" aria-label="Blättern"><a class="zurueck" href="geraete-verbinden.html"><small>zurück</small>Weitere Geräte verbinden</a><a class="weiter" href="schlaege-und-karte.html"><small>weiter</small>Schläge und Karte</a></nav>
+<footer>Anleitung für AgrarOpen 0.1.27 · <a href="../index.html">Startseite</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="https://skafuu.github.io/Unforget-Releases/impressum.html">Impressum</a></footer>
+</main>
+</div>
+<script src="suche.js"></script>
+<script src="anleitung.js"></script>
+</body>
+</html>

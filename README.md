@@ -1,6 +1,11 @@
 # AgrarOpen-Releases
 AgrarOpen – fertige, signierte Programmpakete (Windows, Linux, Proxmox). Downloads und Updates für AgrarOpen.
 
+## Anleitung
+
+Die Bedienungsanleitung ist online: https://skafuu.github.io/AgrarOpen-Releases/anleitung/
+(The manual is in German.)
+
 ## Lizenz
 
 Copyright (C) 2026 MT-Automation, Inhaber Michael Thallmayer. Alle Rechte vorbehalten.
