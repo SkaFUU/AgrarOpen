@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # AgrarOpen Hof-Server als Proxmox-Container anlegen. In der Shell des Proxmox-Hosts (Rechenzentrum → Knoten → Shell):
-#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/SkaFUU/AgrarOpen-Releases/main/proxmox.sh)"
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/SkaFUU/AgrarOpen/main/proxmox.sh)"
 # Legt einen schlanken Debian-Container an (offizielle Proxmox-Vorlage), holt die neueste AgrarOpen-Version,
 # prüft deren Signatur und richtet den Hof-Server ein. Zum Schluss stehen Adresse und QR-Code da: im Browser öffnen und
 # den Hof einrichten (das erste Gerät wird Betriebsführer). Der Hof-Code steht nur noch als Notweg dabei.
@@ -8,7 +8,7 @@
 #   AO_STORAGE (Festplatte) AO_TSTORAGE (Vorlagen) AO_DISK (GB) AO_RAM (MB) AO_PW (root-Passwort)
 set -euo pipefail
 
-REPO=SkaFUU/AgrarOpen-Releases
+REPO=SkaFUU/AgrarOpen
 # öffentlicher Schlüssel, mit dem jede AgrarOpen-Version signiert ist (wie im Hof-Server, server/update.ts)
 PUB='MCowBQYDK2VwAyEAMVK/Azf423Ams9M88BR/uSX5o4o61u9yyRhelX4teC0='
 

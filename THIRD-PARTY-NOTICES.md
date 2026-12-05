@@ -1,6 +1,6 @@
 # Lizenzen der verwendeten Bibliotheken
 
-AgrarOpen selbst: Copyright (C) 2026 Michael Thallmayer (MT-Automation). Alle Rechte vorbehalten, siehe `LICENSE`.
+AgrarOpen selbst: Copyright (C) 2026 Michael Thallmayer (MT-Automation). Freie Software unter der GNU Affero General Public License Version 3 (AGPL-3.0-only) mit Zusatzbedingungen nach § 7, siehe `LICENSE`.
 
 AgrarOpen enthält Bausteine anderer Urheber. Sie stehen unter ihren eigenen Lizenzen, die hier mit Copyright-Hinweisen und Lizenztexten wiedergegeben sind. Die Datei wird mit `node tools/notices.mjs` aus den tatsächlich mitgelieferten Bausteinen erzeugt.
 
