@@ -1,6 +1,6 @@
 # Lizenzen der verwendeten Bibliotheken
 
-AgrarOpen selbst: Copyright (C) 2026 MT-Automation, Inhaber Michael Thallmayer. Alle Rechte vorbehalten, siehe `LICENSE`.
+AgrarOpen selbst: Copyright (C) 2026 Michael Thallmayer (MT-Automation). Alle Rechte vorbehalten, siehe `LICENSE`.
 
 AgrarOpen enthält Bausteine anderer Urheber. Sie stehen unter ihren eigenen Lizenzen, die hier mit Copyright-Hinweisen und Lizenztexten wiedergegeben sind. Die Datei wird mit `node tools/notices.mjs` aus den tatsächlich mitgelieferten Bausteinen erzeugt.
 
@@ -8,10 +8,11 @@ AgrarOpen enthält Bausteine anderer Urheber. Sie stehen unter ihren eigenen Liz
 
 Diese Daten werden nicht mitgeliefert, sondern zur Laufzeit von den Diensten geladen. Namensnennungen stehen in der App an der jeweiligen Stelle (z. B. in der Karte).
 
-- **Karten (Luftbild, Grundkarte grau):** basemap.at, Verwaltungsgrundkarte von Österreich – Datenquelle: basemap.at, Lizenz CC BY 4.0 (https://basemap.at). Namensnennung „basemap.at“ in der Karte.
-- **Wetter, Regen, Radar:** GeoSphere Austria (Data Hub), CC BY 4.0 (https://data.hub.geosphere.at). **Wetter Tage 3–9:** MET Norway (api.met.no), CC BY 4.0 / NLOD.
-- **Spritpreise:** E-Control, Spritpreisrechner-Schnittstelle (https://www.e-control.at).
-- **INVEKOS-Schläge (Fruchtfolge früherer Jahre):** Agrarmarkt Austria, CC BY 4.0 (https://gis.lfrz.gv.at).
+- **Karten (Luftbild, Grundkarte grau):** basemap.at, Verwaltungsgrundkarte von Österreich, Lizenz CC BY 4.0. In der Karte: „Datenquelle: basemap.at“, „basemap.at“ als Link auf https://basemap.at.
+- **Wetter, Regen, Radar:** GeoSphere Austria (Data Hub), CC BY 4.0. In der App: „Datenquelle: GeoSphere Austria – https://data.hub.geosphere.at“.
+- **Wetter Tage 3–9:** MET Norway (api.met.no), CC BY 4.0 / NLOD 2.0. In der App: „MET Norway (CC BY 4.0)“.
+- **Satellitenbilder (Ebene „Bestand“):** Copernicus Sentinel-2, über Earth Search (Element 84). In der Karte: „Contains modified Copernicus Sentinel data <Jahr>“.
+- **INVEKOS-Schläge (Fruchtfolge früherer Jahre):** Agrarmarkt Austria, CC BY 4.0 (https://gis.lfrz.gv.at). In der App: „© Agrarmarkt Austria, CC BY 4.0“.
 - **Pflanzenschutzmittel-Register:** Bundesamt für Ernährungssicherheit (BAES), psmregister.baes.gv.at.
 - **Regeln und Richtwerte in der App** (eigene Umsetzung, Quellenangabe, ohne Gewähr): Nitrat-Aktionsprogramm-Verordnung (BGBl. II Nr. 495/2022 i. d. F. BGBl. II Nr. 198/2024; Rechtsvorschrift, freies Werk nach § 7 UrhG); Richtlinien für die sachgerechte Düngung, 8. Auflage (BML); AMA-Merkblätter ÖPUL 2023 und Konditionalität; ÖKL-Richtwerte (Berechnungsweise und Pauschalrichtwerte von oekl.at, nur einzelne Werte, die Maschinenliste des ÖKL ist nicht enthalten).
 - **Schriften und Symbole:** Die App verwendet die Systemschriften des Geräts; die Symbole sind eigene Zeichnungen von AgrarOpen.
@@ -19,7 +20,7 @@ Diese Daten werden nicht mitgeliefert, sondern zur Laufzeit von den Diensten gel
 ## Hinweise zu einzelnen Bausteinen
 
 - **SQLite** (in @sqlite.org/sqlite-wasm): Die Datenbank SQLite selbst ist gemeinfrei (Public Domain, https://sqlite.org/copyright.html); der WebAssembly-Rahmen steht unter Apache-2.0.
-- **Google ML Kit und Google Play Services** (Handy-App, nur für „QR-Code scannen“, kommen über @capacitor/barcode-scanner): Diese Bibliotheken sind nicht quelloffen und stehen unter den Bedingungen von Google (ML Kit Terms of Service, Android Software Development Kit License); siehe Links in der Übersicht.
+- **zxing-wasm** (QR-Code scannen in der Handy-App): MIT; enthält ZXing-C++ (https://github.com/zxing-cpp/zxing-cpp) als WebAssembly unter Apache-2.0. Die Kamera läuft über die Android-WebView, ohne Google-Dienste.
 
 ## Werkzeuge in den Installationsprogrammen
 
@@ -30,14 +31,22 @@ Diese Daten werden nicht mitgeliefert, sondern zur Laufzeit von den Diensten gel
 
 | Baustein | Version | Lizenz | steckt in |
 |---|---|---|---|
-| @capacitor/barcode-scanner | 3.1.3 | MIT | App (alle Pakete: Web-App am Hof-Server, Handy, Desktop) |
 | @capacitor/core | 8.6.0 | MIT | App (alle Pakete: Web-App am Hof-Server, Handy, Desktop) |
 | @sqlite.org/sqlite-wasm | 3.54.1-build1 | Apache-2.0 | App (alle Pakete: Web-App am Hof-Server, Handy, Desktop) |
 | clsx | 2.1.1 | MIT | App (alle Pakete: Web-App am Hof-Server, Handy, Desktop) |
-| html5-qrcode | 2.3.8 | Apache-2.0 | App (alle Pakete: Web-App am Hof-Server, Handy, Desktop) |
 | leaflet | 1.9.4 | BSD-2-Clause | App (alle Pakete: Web-App am Hof-Server, Handy, Desktop) |
 | svelte | 5.57.3 | MIT | App (alle Pakete: Web-App am Hof-Server, Handy, Desktop) |
 | uqr | 0.1.3 | MIT | App (alle Pakete: Web-App am Hof-Server, Handy, Desktop) |
+| ZXing-C++ (in zxing-wasm) | f66b8ab | Apache-2.0 | App (alle Pakete: Web-App am Hof-Server, Handy, Desktop) |
+| zxing-wasm | 3.1.8 | MIT | App (alle Pakete: Web-App am Hof-Server, Handy, Desktop) |
+| @petamoriken/float16 | 3.9.3 | MIT | Hof-Server (alle Pakete: Windows, Linux, Docker) |
+| @vitejs/plugin-basic-ssl | 2.3.0 | MIT | Hof-Server (alle Pakete: Windows, Linux, Docker) |
+| geotiff | 3.0.5 | MIT | Hof-Server (alle Pakete: Windows, Linux, Docker) |
+| lerc | 3.0.0 | Apache-2.0 | Hof-Server (alle Pakete: Windows, Linux, Docker) |
+| pako | 2.2.0 | (MIT AND Zlib) | Hof-Server (alle Pakete: Windows, Linux, Docker) |
+| quick-lru | 6.1.2 | MIT | Hof-Server (alle Pakete: Windows, Linux, Docker) |
+| xml-utils | 1.10.2 | CC0-1.0 | Hof-Server (alle Pakete: Windows, Linux, Docker) |
+| zstddec | 0.2.0 | MIT AND BSD-3-Clause | Hof-Server (alle Pakete: Windows, Linux, Docker) |
 | adler2 | 2.0.1 | 0BSD OR MIT OR Apache-2.0 | Desktop-Programm (Windows, Linux) |
 | aho-corasick | 1.1.5 | Unlicense OR MIT | Desktop-Programm (Windows, Linux) |
 | alloc-no-stdlib | 3.0.0 | BSD-3-Clause | Desktop-Programm (Windows, Linux) |
@@ -392,61 +401,17 @@ Diese Daten werden nicht mitgeliefert, sondern zur Laufzeit von den Diensten gel
 | zvariant_derive | 5.15.1 | MIT | Desktop-Programm (Windows, Linux) |
 | zvariant_utils | 4.2.0 | MIT | Desktop-Programm (Windows, Linux) |
 | @capacitor/android (Android-Teil) | 8.6.0 | MIT | Handy-App (APK) |
-| @capacitor/barcode-scanner (Android-Teil) | 3.1.3 | MIT | Handy-App (APK) |
 | androidx.activity:activity | 1.11.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.activity:activity-compose | 1.11.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.activity:activity-ktx | 1.11.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.annotation:annotation | 1.9.1 | Apache-2.0 | Handy-App (APK) |
+| androidx.annotation:annotation | 1.8.1 | Apache-2.0 | Handy-App (APK) |
 | androidx.annotation:annotation-experimental | 1.4.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.annotation:annotation-jvm | 1.9.1 | Apache-2.0 | Handy-App (APK) |
+| androidx.annotation:annotation-jvm | 1.8.1 | Apache-2.0 | Handy-App (APK) |
 | androidx.appcompat:appcompat | 1.7.1 | Apache-2.0 | Handy-App (APK) |
 | androidx.appcompat:appcompat-resources | 1.7.1 | Apache-2.0 | Handy-App (APK) |
 | androidx.arch.core:core-common | 2.2.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.arch.core:core-runtime | 2.2.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.autofill:autofill | 1.0.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.camera:camera-camera2 | 1.5.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.camera:camera-core | 1.5.1 | Apache-2.0 OR BSD-3-Clause | Handy-App (APK) |
-| androidx.camera:camera-lifecycle | 1.5.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.camera:camera-video | 1.5.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.camera:camera-view | 1.5.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.camera.featurecombinationquery:featurecombinationquery | 1.5.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.collection:collection | 1.5.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.collection:collection-jvm | 1.5.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.collection:collection-ktx | 1.5.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.animation:animation | 1.8.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.animation:animation-android | 1.8.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.animation:animation-core | 1.8.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.animation:animation-core-android | 1.8.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.foundation:foundation | 1.8.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.foundation:foundation-android | 1.8.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.foundation:foundation-layout | 1.8.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.foundation:foundation-layout-android | 1.8.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.material:material-ripple | 1.8.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.material:material-ripple-android | 1.8.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.material3:material3 | 1.4.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.material3:material3-android | 1.4.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.material3:material3-window-size-class | 1.4.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.material3:material3-window-size-class-android | 1.4.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.runtime:runtime | 1.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.runtime:runtime-android | 1.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.runtime:runtime-annotation | 1.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.runtime:runtime-annotation-android | 1.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.runtime:runtime-saveable | 1.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.runtime:runtime-saveable-android | 1.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.ui:ui | 1.8.2 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.ui:ui-android | 1.8.2 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.ui:ui-geometry | 1.8.2 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.ui:ui-geometry-android | 1.8.2 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.ui:ui-graphics | 1.8.2 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.ui:ui-graphics-android | 1.8.2 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.ui:ui-text | 1.8.2 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.ui:ui-text-android | 1.8.2 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.ui:ui-unit | 1.8.2 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.ui:ui-unit-android | 1.8.2 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.ui:ui-util | 1.8.2 | Apache-2.0 | Handy-App (APK) |
-| androidx.compose.ui:ui-util-android | 1.8.2 | Apache-2.0 | Handy-App (APK) |
+| androidx.collection:collection | 1.4.2 | Apache-2.0 | Handy-App (APK) |
+| androidx.collection:collection-jvm | 1.4.2 | Apache-2.0 | Handy-App (APK) |
 | androidx.concurrent:concurrent-futures | 1.1.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.concurrent:concurrent-futures-ktx | 1.1.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.coordinatorlayout:coordinatorlayout | 1.3.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.core:core | 1.17.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.core:core-ktx | 1.17.0 | Apache-2.0 | Handy-App (APK) |
@@ -454,94 +419,52 @@ Diese Daten werden nicht mitgeliefert, sondern zur Laufzeit von den Diensten gel
 | androidx.core:core-viewtree | 1.0.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.cursoradapter:cursoradapter | 1.0.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.customview:customview | 1.0.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.customview:customview-poolingcontainer | 1.0.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.drawerlayout:drawerlayout | 1.0.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.emoji2:emoji2 | 1.4.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.emoji2:emoji2-views-helper | 1.4.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.exifinterface:exifinterface | 1.3.2 | Apache-2.0 | Handy-App (APK) |
+| androidx.emoji2:emoji2 | 1.3.0 | Apache-2.0 | Handy-App (APK) |
+| androidx.emoji2:emoji2-views-helper | 1.3.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.fragment:fragment | 1.8.9 | Apache-2.0 | Handy-App (APK) |
-| androidx.graphics:graphics-path | 1.0.1 | Apache-2.0 | Handy-App (APK) |
 | androidx.interpolator:interpolator | 1.0.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-common | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-common-java8 | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-common-jvm | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-livedata | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-livedata-core | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-livedata-core-ktx | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-process | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-runtime | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-runtime-android | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-runtime-compose | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-runtime-compose-android | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-runtime-ktx | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-runtime-ktx-android | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-viewmodel | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-viewmodel-android | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-viewmodel-ktx | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-viewmodel-savedstate | 2.9.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.lifecycle:lifecycle-viewmodel-savedstate-android | 2.9.0 | Apache-2.0 | Handy-App (APK) |
+| androidx.lifecycle:lifecycle-common | 2.6.2 | Apache-2.0 | Handy-App (APK) |
+| androidx.lifecycle:lifecycle-livedata | 2.6.2 | Apache-2.0 | Handy-App (APK) |
+| androidx.lifecycle:lifecycle-livedata-core | 2.6.2 | Apache-2.0 | Handy-App (APK) |
+| androidx.lifecycle:lifecycle-process | 2.6.2 | Apache-2.0 | Handy-App (APK) |
+| androidx.lifecycle:lifecycle-runtime | 2.6.2 | Apache-2.0 | Handy-App (APK) |
+| androidx.lifecycle:lifecycle-viewmodel | 2.6.2 | Apache-2.0 | Handy-App (APK) |
+| androidx.lifecycle:lifecycle-viewmodel-savedstate | 2.6.2 | Apache-2.0 | Handy-App (APK) |
 | androidx.loader:loader | 1.0.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.profileinstaller:profileinstaller | 1.4.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.resourceinspection:resourceinspection-annotation | 1.0.1 | Apache-2.0 | Handy-App (APK) |
-| androidx.savedstate:savedstate | 1.3.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.savedstate:savedstate-android | 1.3.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.savedstate:savedstate-compose | 1.3.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.savedstate:savedstate-compose-android | 1.3.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.savedstate:savedstate-ktx | 1.3.0 | Apache-2.0 | Handy-App (APK) |
+| androidx.savedstate:savedstate | 1.2.1 | Apache-2.0 | Handy-App (APK) |
 | androidx.startup:startup-runtime | 1.1.1 | Apache-2.0 | Handy-App (APK) |
 | androidx.tracing:tracing | 1.2.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.tracing:tracing-ktx | 1.2.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.vectordrawable:vectordrawable | 1.1.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.vectordrawable:vectordrawable-animated | 1.1.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.versionedparcelable:versionedparcelable | 1.1.1 | Apache-2.0 | Handy-App (APK) |
 | androidx.viewpager:viewpager | 1.0.0 | Apache-2.0 | Handy-App (APK) |
 | androidx.webkit:webkit | 1.14.0 | Apache-2.0 | Handy-App (APK) |
-| androidx.window:window | 1.0.0 | Apache-2.0 | Handy-App (APK) |
-| com.google.android.datatransport:transport-api | 2.2.1 | Apache-2.0 | Handy-App (APK) |
-| com.google.android.datatransport:transport-backend-cct | 2.3.3 | Apache-2.0 | Handy-App (APK) |
-| com.google.android.datatransport:transport-runtime | 2.2.6 | Apache-2.0 | Handy-App (APK) |
-| com.google.android.gms:play-services-base | 18.5.0 | LicenseRef-Google-SDK-Terms | Handy-App (APK) |
-| com.google.android.gms:play-services-basement | 18.4.0 | LicenseRef-Google-SDK-Terms | Handy-App (APK) |
-| com.google.android.gms:play-services-mlkit-barcode-scanning | 18.3.1 | LicenseRef-Google-SDK-Terms | Handy-App (APK) |
-| com.google.android.gms:play-services-tasks | 18.2.0 | LicenseRef-Google-SDK-Terms | Handy-App (APK) |
-| com.google.android.odml:image | 1.0.0-beta1 | LicenseRef-Google-SDK-Terms | Handy-App (APK) |
-| com.google.auto.value:auto-value-annotations | 1.6.3 | Apache-2.0 | Handy-App (APK) |
-| com.google.firebase:firebase-annotations | 16.0.0 | Apache-2.0 | Handy-App (APK) |
-| com.google.firebase:firebase-components | 16.1.0 | Apache-2.0 | Handy-App (APK) |
-| com.google.firebase:firebase-encoders | 16.1.0 | Apache-2.0 | Handy-App (APK) |
-| com.google.firebase:firebase-encoders-json | 17.1.0 | Apache-2.0 | Handy-App (APK) |
 | com.google.guava:listenablefuture | 1.0 | Apache-2.0 | Handy-App (APK) |
-| com.google.mlkit:barcode-scanning | 17.3.0 | LicenseRef-Google-SDK-Terms | Handy-App (APK) |
-| com.google.mlkit:barcode-scanning-common | 17.0.0 | LicenseRef-Google-SDK-Terms | Handy-App (APK) |
-| com.google.mlkit:common | 18.11.0 | LicenseRef-Google-SDK-Terms | Handy-App (APK) |
-| com.google.mlkit:vision-common | 17.3.0 | LicenseRef-Google-SDK-Terms | Handy-App (APK) |
-| com.google.mlkit:vision-interfaces | 16.3.0 | LicenseRef-Google-SDK-Terms | Handy-App (APK) |
-| com.google.zxing:core | 3.5.3 | Apache-2.0 | Handy-App (APK) |
-| io.ionic.libs:ionbarcode-android | 2.1.1 | MIT | Handy-App (APK) |
-| javax.inject:javax.inject | 1 | Apache-2.0 | Handy-App (APK) |
 | org.apache.cordova:framework | 14.0.1 | Apache-2.0 | Handy-App (APK) |
 | org.jetbrains:annotations | 23.0.0 | Apache-2.0 | Handy-App (APK) |
-| org.jetbrains.kotlin:kotlin-stdlib | 2.2.20 | Apache-2.0 | Handy-App (APK) |
-| org.jetbrains.kotlin:kotlin-stdlib-common | 2.2.20 | Apache-2.0 | Handy-App (APK) |
-| org.jetbrains.kotlinx:kotlinx-coroutines-android | 1.10.2 | Apache-2.0 | Handy-App (APK) |
-| org.jetbrains.kotlinx:kotlinx-coroutines-bom | 1.10.2 | Apache-2.0 | Handy-App (APK) |
-| org.jetbrains.kotlinx:kotlinx-coroutines-core | 1.10.2 | Apache-2.0 | Handy-App (APK) |
-| org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm | 1.10.2 | Apache-2.0 | Handy-App (APK) |
-| org.jetbrains.kotlinx:kotlinx-serialization-bom | 1.7.3 | Apache-2.0 | Handy-App (APK) |
-| org.jetbrains.kotlinx:kotlinx-serialization-core | 1.7.3 | Apache-2.0 | Handy-App (APK) |
-| org.jetbrains.kotlinx:kotlinx-serialization-core-jvm | 1.7.3 | Apache-2.0 | Handy-App (APK) |
+| org.jetbrains.kotlin:kotlin-stdlib | 2.0.21 | Apache-2.0 | Handy-App (APK) |
+| org.jetbrains.kotlinx:kotlinx-coroutines-android | 1.8.1 | Apache-2.0 | Handy-App (APK) |
+| org.jetbrains.kotlinx:kotlinx-coroutines-bom | 1.8.1 | Apache-2.0 | Handy-App (APK) |
+| org.jetbrains.kotlinx:kotlinx-coroutines-core | 1.8.1 | Apache-2.0 | Handy-App (APK) |
+| org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm | 1.8.1 | Apache-2.0 | Handy-App (APK) |
 | org.jspecify:jspecify | 1.0.0 | Apache-2.0 | Handy-App (APK) |
 | Node.js | 24.14.0 | MIT | Hof-Server und Desktop-Programm (Windows, Linux) |
 
 ## Lizenztexte
 
-### 1. @capacitor/barcode-scanner 3.1.3, @capacitor/core 8.6.0, clsx 2.1.1, uqr 0.1.3, bs58 0.5.1, cfb 0.14.0, crc32fast 1.5.5, darling 0.24.1, darling_core 0.24.1, fdeflate 0.3.7, field-offset 0.3.6, ident_case 1.0.1, infer 0.22.0, json-patch 4.2.0, jsonptr 0.7.1, libappindicator 0.9.0, miniz_oxide 0.8.9, miniz_oxide 0.9.1, muda 0.20.0, precomputed-hash 0.1.1, proc-macro-error 1.0.4, proc-macro-error-attr 1.0.4, raw-window-handle 0.6.2, schemars 0.8.22, schemars 0.9.0, schemars 1.2.3, serialize-to-javascript 0.1.2, simd-adler32 0.3.10, tauri 2.12.5, tauri-plugin-single-instance 2.5.5, tauri-runtime 2.12.2, tauri-runtime-wry 2.12.3, tauri-utils 2.10.2, tokio 1.54.1, tray-icon 0.25.1, urlpattern 0.6.0, web-time 1.1.0, widestring 1.2.1, window-vibrancy 0.8.1, wry 0.57.2, @capacitor/android (Android-Teil) 8.6.0, @capacitor/barcode-scanner (Android-Teil) 3.1.3, io.ionic.libs:ionbarcode-android 2.1.1
+### 1. @capacitor/core 8.6.0, clsx 2.1.1, uqr 0.1.3, zxing-wasm 3.1.8, @petamoriken/float16 3.9.3, @vitejs/plugin-basic-ssl 2.3.0, quick-lru 6.1.2, bs58 0.5.1, cfb 0.14.0, crc32fast 1.5.5, darling 0.24.1, darling_core 0.24.1, fdeflate 0.3.7, field-offset 0.3.6, ident_case 1.0.1, infer 0.22.0, json-patch 4.2.0, jsonptr 0.7.1, libappindicator 0.9.0, miniz_oxide 0.8.9, miniz_oxide 0.9.1, muda 0.20.0, precomputed-hash 0.1.1, proc-macro-error 1.0.4, proc-macro-error-attr 1.0.4, raw-window-handle 0.6.2, schemars 0.8.22, schemars 0.9.0, schemars 1.2.3, serialize-to-javascript 0.1.2, simd-adler32 0.3.10, tauri 2.12.5, tauri-plugin-single-instance 2.5.5, tauri-runtime 2.12.2, tauri-runtime-wry 2.12.3, tauri-utils 2.10.2, tokio 1.54.1, tray-icon 0.25.1, urlpattern 0.6.0, web-time 1.1.0, widestring 1.2.1, window-vibrancy 0.8.1, wry 0.57.2, @capacitor/android (Android-Teil) 8.6.0
 
-    Copyright (c) 2024 OutSystems
     Copyright (c) 2017-present Drifty Co.
     Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
     Copyright (c) Project Nayuki
     Copyright (c) 2023 Anthony Fu <https://github.com/antfu>
+    Copyright (c) 2023 Ze-Zheng Wu
+    Copyright (c) 2017-2025 Kenta Moriuchi
+    Copyright (c) 2019-present, Yuxi (Evan) You and contributors
+    Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
     Copyright (c) 2016 The roaring-rs developers.
     Copyright (c) 2017 Matthew D. Steele
     Copyright (c) 2018 Sam Rijs, Alex Crichton and contributors
@@ -570,7 +493,6 @@ Diese Daten werden nicht mitgeliefert, sondern zur Laufzeit von den Diensten gel
     Copyright (c) 2023 dAxpeDDa
     Copyright (c) 2020-2022 Tauri Programme within The Commons Conservancy
     Copyright (c) 2020-2023 Ngo Iok Ui & Tauri Programme within The Commons Conservancy
-    Copyright (c) 2022 OutSystems
 
 ```
 MIT License
@@ -595,7 +517,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### 2. @sqlite.org/sqlite-wasm 3.54.1-build1, adler2 2.0.1, asn1-rs-impl 0.2.0, cargo-platform 0.1.9, libappindicator-sys 0.9.0, proc-macro-crate 2.0.2, proc-macro-crate 3.5.0, androidx.activity:activity 1.11.0, androidx.activity:activity-compose 1.11.0, androidx.activity:activity-ktx 1.11.0, androidx.annotation:annotation 1.9.1, androidx.annotation:annotation-experimental 1.4.1, androidx.annotation:annotation-jvm 1.9.1, androidx.appcompat:appcompat 1.7.1, androidx.appcompat:appcompat-resources 1.7.1, androidx.arch.core:core-common 2.2.0, androidx.arch.core:core-runtime 2.2.0, androidx.autofill:autofill 1.0.0, androidx.camera:camera-camera2 1.5.1, androidx.camera:camera-core 1.5.1, androidx.camera:camera-lifecycle 1.5.1, androidx.camera:camera-video 1.5.1, androidx.camera:camera-view 1.5.1, androidx.camera.featurecombinationquery:featurecombinationquery 1.5.1, androidx.collection:collection 1.5.0, androidx.collection:collection-jvm 1.5.0, androidx.collection:collection-ktx 1.5.0, androidx.compose.animation:animation 1.8.1, androidx.compose.animation:animation-android 1.8.1, androidx.compose.animation:animation-core 1.8.1, androidx.compose.animation:animation-core-android 1.8.1, androidx.compose.foundation:foundation 1.8.1, androidx.compose.foundation:foundation-android 1.8.1, androidx.compose.foundation:foundation-layout 1.8.1, androidx.compose.foundation:foundation-layout-android 1.8.1, androidx.compose.material:material-ripple 1.8.1, androidx.compose.material:material-ripple-android 1.8.1, androidx.compose.material3:material3 1.4.0, androidx.compose.material3:material3-android 1.4.0, androidx.compose.material3:material3-window-size-class 1.4.0, androidx.compose.material3:material3-window-size-class-android 1.4.0, androidx.compose.runtime:runtime 1.9.0, androidx.compose.runtime:runtime-android 1.9.0, androidx.compose.runtime:runtime-annotation 1.9.0, androidx.compose.runtime:runtime-annotation-android 1.9.0, androidx.compose.runtime:runtime-saveable 1.9.0, androidx.compose.runtime:runtime-saveable-android 1.9.0, androidx.compose.ui:ui 1.8.2, androidx.compose.ui:ui-android 1.8.2, androidx.compose.ui:ui-geometry 1.8.2, androidx.compose.ui:ui-geometry-android 1.8.2, androidx.compose.ui:ui-graphics 1.8.2, androidx.compose.ui:ui-graphics-android 1.8.2, androidx.compose.ui:ui-text 1.8.2, androidx.compose.ui:ui-text-android 1.8.2, androidx.compose.ui:ui-unit 1.8.2, androidx.compose.ui:ui-unit-android 1.8.2, androidx.compose.ui:ui-util 1.8.2, androidx.compose.ui:ui-util-android 1.8.2, androidx.concurrent:concurrent-futures 1.1.0, androidx.concurrent:concurrent-futures-ktx 1.1.0, androidx.coordinatorlayout:coordinatorlayout 1.3.0, androidx.core:core 1.17.0, androidx.core:core-ktx 1.17.0, androidx.core:core-splashscreen 1.2.0, androidx.core:core-viewtree 1.0.0, androidx.cursoradapter:cursoradapter 1.0.0, androidx.customview:customview 1.0.0, androidx.customview:customview-poolingcontainer 1.0.0, androidx.drawerlayout:drawerlayout 1.0.0, androidx.emoji2:emoji2 1.4.0, androidx.emoji2:emoji2-views-helper 1.4.0, androidx.exifinterface:exifinterface 1.3.2, androidx.fragment:fragment 1.8.9, androidx.graphics:graphics-path 1.0.1, androidx.interpolator:interpolator 1.0.0, androidx.lifecycle:lifecycle-common 2.9.0, androidx.lifecycle:lifecycle-common-java8 2.9.0, androidx.lifecycle:lifecycle-common-jvm 2.9.0, androidx.lifecycle:lifecycle-livedata 2.9.0, androidx.lifecycle:lifecycle-livedata-core 2.9.0, androidx.lifecycle:lifecycle-livedata-core-ktx 2.9.0, androidx.lifecycle:lifecycle-process 2.9.0, androidx.lifecycle:lifecycle-runtime 2.9.0, androidx.lifecycle:lifecycle-runtime-android 2.9.0, androidx.lifecycle:lifecycle-runtime-compose 2.9.0, androidx.lifecycle:lifecycle-runtime-compose-android 2.9.0, androidx.lifecycle:lifecycle-runtime-ktx 2.9.0, androidx.lifecycle:lifecycle-runtime-ktx-android 2.9.0, androidx.lifecycle:lifecycle-viewmodel 2.9.0, androidx.lifecycle:lifecycle-viewmodel-android 2.9.0, androidx.lifecycle:lifecycle-viewmodel-ktx 2.9.0, androidx.lifecycle:lifecycle-viewmodel-savedstate 2.9.0, androidx.lifecycle:lifecycle-viewmodel-savedstate-android 2.9.0, androidx.loader:loader 1.0.0, androidx.profileinstaller:profileinstaller 1.4.0, androidx.resourceinspection:resourceinspection-annotation 1.0.1, androidx.savedstate:savedstate 1.3.0, androidx.savedstate:savedstate-android 1.3.0, androidx.savedstate:savedstate-compose 1.3.0, androidx.savedstate:savedstate-compose-android 1.3.0, androidx.savedstate:savedstate-ktx 1.3.0, androidx.startup:startup-runtime 1.1.1, androidx.tracing:tracing 1.2.0, androidx.tracing:tracing-ktx 1.2.0, androidx.vectordrawable:vectordrawable 1.1.0, androidx.vectordrawable:vectordrawable-animated 1.1.0, androidx.versionedparcelable:versionedparcelable 1.1.1, androidx.viewpager:viewpager 1.0.0, androidx.webkit:webkit 1.14.0, androidx.window:window 1.0.0, com.google.android.datatransport:transport-api 2.2.1, com.google.android.datatransport:transport-backend-cct 2.3.3, com.google.android.datatransport:transport-runtime 2.2.6, com.google.auto.value:auto-value-annotations 1.6.3, com.google.firebase:firebase-annotations 16.0.0, com.google.firebase:firebase-components 16.1.0, com.google.firebase:firebase-encoders 16.1.0, com.google.firebase:firebase-encoders-json 17.1.0, com.google.guava:listenablefuture 1.0, com.google.zxing:core 3.5.3, javax.inject:javax.inject 1, org.apache.cordova:framework 14.0.1, org.jetbrains:annotations 23.0.0, org.jetbrains.kotlin:kotlin-stdlib 2.2.20, org.jetbrains.kotlin:kotlin-stdlib-common 2.2.20, org.jetbrains.kotlinx:kotlinx-coroutines-android 1.10.2, org.jetbrains.kotlinx:kotlinx-coroutines-bom 1.10.2, org.jetbrains.kotlinx:kotlinx-coroutines-core 1.10.2, org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.10.2, org.jetbrains.kotlinx:kotlinx-serialization-bom 1.7.3, org.jetbrains.kotlinx:kotlinx-serialization-core 1.7.3, org.jetbrains.kotlinx:kotlinx-serialization-core-jvm 1.7.3, org.jspecify:jspecify 1.0.0
+### 2. @sqlite.org/sqlite-wasm 3.54.1-build1, ZXing-C++ (in zxing-wasm) f66b8ab, lerc 3.0.0, adler2 2.0.1, asn1-rs-impl 0.2.0, cargo-platform 0.1.9, libappindicator-sys 0.9.0, proc-macro-crate 2.0.2, proc-macro-crate 3.5.0, androidx.activity:activity 1.11.0, androidx.annotation:annotation 1.8.1, androidx.annotation:annotation-experimental 1.4.1, androidx.annotation:annotation-jvm 1.8.1, androidx.appcompat:appcompat 1.7.1, androidx.appcompat:appcompat-resources 1.7.1, androidx.arch.core:core-common 2.2.0, androidx.arch.core:core-runtime 2.2.0, androidx.collection:collection 1.4.2, androidx.collection:collection-jvm 1.4.2, androidx.concurrent:concurrent-futures 1.1.0, androidx.coordinatorlayout:coordinatorlayout 1.3.0, androidx.core:core 1.17.0, androidx.core:core-ktx 1.17.0, androidx.core:core-splashscreen 1.2.0, androidx.core:core-viewtree 1.0.0, androidx.cursoradapter:cursoradapter 1.0.0, androidx.customview:customview 1.0.0, androidx.drawerlayout:drawerlayout 1.0.0, androidx.emoji2:emoji2 1.3.0, androidx.emoji2:emoji2-views-helper 1.3.0, androidx.fragment:fragment 1.8.9, androidx.interpolator:interpolator 1.0.0, androidx.lifecycle:lifecycle-common 2.6.2, androidx.lifecycle:lifecycle-livedata 2.6.2, androidx.lifecycle:lifecycle-livedata-core 2.6.2, androidx.lifecycle:lifecycle-process 2.6.2, androidx.lifecycle:lifecycle-runtime 2.6.2, androidx.lifecycle:lifecycle-viewmodel 2.6.2, androidx.lifecycle:lifecycle-viewmodel-savedstate 2.6.2, androidx.loader:loader 1.0.0, androidx.profileinstaller:profileinstaller 1.4.0, androidx.resourceinspection:resourceinspection-annotation 1.0.1, androidx.savedstate:savedstate 1.2.1, androidx.startup:startup-runtime 1.1.1, androidx.tracing:tracing 1.2.0, androidx.vectordrawable:vectordrawable 1.1.0, androidx.vectordrawable:vectordrawable-animated 1.1.0, androidx.versionedparcelable:versionedparcelable 1.1.1, androidx.viewpager:viewpager 1.0.0, androidx.webkit:webkit 1.14.0, com.google.guava:listenablefuture 1.0, org.apache.cordova:framework 14.0.1, org.jetbrains:annotations 23.0.0, org.jetbrains.kotlin:kotlin-stdlib 2.0.21, org.jetbrains.kotlinx:kotlinx-coroutines-android 1.8.1, org.jetbrains.kotlinx:kotlinx-coroutines-bom 1.8.1, org.jetbrains.kotlinx:kotlinx-coroutines-core 1.8.1, org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.8.1, org.jspecify:jspecify 1.0.0
 
     copyright notice that is included in or attached to the work
     copyright license to reproduce, prepare Derivative Works of,
@@ -802,232 +724,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 3. html5-qrcode 2.3.8, asn1-rs 0.6.2, async-channel 2.5.0, async-executor 1.14.1, async-io 2.6.0, async-lock 3.5.0, async-process 2.5.0, async-recursion 1.2.0, async-signal 0.2.14, async-task 4.7.1, atomic-waker 1.1.2, base64 0.22.1, base64 0.23.1, bit-set 0.8.0, bit-vec 0.8.0, bitflags 1.3.2, bitflags 2.13.2, block-buffer 0.10.4, blocking 1.7.0, bs58 0.5.1, camino 1.2.6, cfg-if 1.0.5, chacha20 0.10.2, concurrent-queue 2.5.0, cookie 0.18.2, cpufeatures 0.2.17, cpufeatures 0.3.1, crossbeam-channel 0.5.17, crossbeam-utils 0.8.23, crypto-common 0.1.7, der-parser 9.0.0, deranged 0.5.9, digest 0.10.7, displaydoc 0.2.7, equivalent 1.0.3, errno 0.3.14, event-listener 5.4.2, event-listener-strategy 0.5.4, fastrand 2.5.0, flate2 1.1.11, fnv 1.0.7, form_urlencoded 1.2.2, futures-channel 0.3.34, futures-core 0.3.34, futures-executor 0.3.34, futures-io 0.3.34, futures-lite 2.6.1, futures-sink 0.3.34, futures-task 0.3.34, futures-util 0.3.34, glob 0.3.4, hashbrown 0.12.3, hashbrown 0.17.1, heck 0.4.1, heck 0.5.0, html5ever 0.39.0, http 1.5.0, httparse 1.10.1, hyper-rustls 0.27.10, iana-time-zone 0.1.65, idna 1.1.0, idna_adapter 1.2.2, indexmap 1.9.3, indexmap 2.14.2, jsonptr 0.7.1, keyboard-types 0.8.3, lazy_static 1.5.1, libappindicator 0.9.0, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.35, lru-slab 0.1.3, markup5ever 0.39.0, mime 0.3.18, minimal-lexical 0.2.1, muda 0.20.0, num-bigint 0.4.8, num-integer 0.1.47, num-traits 0.2.19, oid-registry 0.7.1, once_cell 1.21.4, ordered-stream 0.2.0, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, piper 0.2.5, png 0.18.1, polling 3.11.0, powerfmt 0.2.1, proc-macro-error 1.0.4, proc-macro-error-attr 1.0.4, quinn 0.11.12, quinn-proto 0.11.19, quinn-udp 0.5.16, regex 1.13.1, regex-automata 0.4.18, regex-syntax 0.8.11, reqwest 0.12.28, rusticata-macros 4.1.0, rustix 1.1.6, rustls 0.23.46, rustls-pki-types 1.16.0, scopeguard 1.2.0, serde_with 3.24.0, serde_with_macros 3.24.0, serialize-to-javascript 0.1.2, servo_arc 0.4.3, sha2 0.10.9, signal-hook-registry 1.4.8, siphasher 1.0.4, smallvec 1.16.5, socket2 0.6.5, stable_deref_trait 1.2.1, string_cache 0.9.0, syn 1.0.109, tendril 0.5.1, tinyvec 1.13.3, tokio-rustls 0.26.6, toml_datetime 0.6.3, tray-icon 0.25.1, typenum 1.20.1, unicode-segmentation 1.13.3, url 2.5.8, utf_types 1.0.0, utf8_iter 1.1.0, uuid 1.29.2, web_atoms 0.2.6, web-time 1.1.0, window-vibrancy 0.8.1, windows 0.62.2, windows_x86_64_msvc 0.52.6, windows-collections 0.3.2, windows-core 0.62.2, windows-future 0.3.2, windows-link 0.2.1, windows-numerics 0.3.1, windows-result 0.4.1, windows-service 0.8.1, windows-strings 0.5.1, windows-sys 0.59.0, windows-sys 0.61.2, windows-targets 0.52.6, windows-threading 0.2.1, windows-version 0.1.7, wry 0.57.2, x509-parser 0.16.0, zeroize 1.9.1
-
-    copyright notice that is included in or attached to the work
-    copyright license to reproduce, prepare Derivative Works of,
-    (c) You must retain, in the Source form of any Derivative Works
-    Copyright [2020] [MINHAZ <minhazav@gmail.com>]
-    Copyright [yyyy] [name of copyright owner]
-    Copyright 2017 Sergio Benitez
-    Copyright 2014 Alex Chricton
-    Copyright 2024 Jacob Pratt et al.
-    Copyright (c) 2016 Alex Crichton
-    Copyright (c) 2017 The Tokio Authors
-    Copyright 2017 http-rs authors
-    Copyright 2020 Andrew Straw
-    Copyright 2024 Chance Dinkins
-    Copyright 2023 Jacob Pratt et al.
-    Copyright 2019-2020 CreepySkeleton <creepy-skeleton@yandex.ru>
-    Copyright 2016 Sean McArthur
-    Copyright 2023 Dirkjan Ochtman
-    Copyright 2017 quininer kel
-    Copyright 2014 Paho Lurie-Gregg
-    Copyright 2023 dAxpeDDa
-    Copyright (c) Microsoft Corporation.
-    Copyright 2018 Amagicom AB
-
-```
-Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
-
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-   1. Definitions.
-
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
-
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
-
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
-
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
-
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
-
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
-
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      (an example is provided in the Appendix below).
-
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
-
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
-
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
-
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
-
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
-
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
-
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
-
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
-
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
-
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
-
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
-
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
-
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
-
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
-
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
-
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
-
-   END OF TERMS AND CONDITIONS
-
-   APPENDIX: How to apply the Apache License to your work.
-
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
-
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
-```
-
-### 4. leaflet 1.9.4
+### 3. leaflet 1.9.4
 
     Copyright (c) 2010-2023, Volodymyr Agafonkin
     Copyright (c) 2010-2011, CloudMade
@@ -1059,7 +756,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### 5. svelte 5.57.3, adler2 2.0.1, anyhow 1.0.104, asn1-rs 0.6.2, async-channel 2.5.0, async-executor 1.14.1, async-io 2.6.0, async-lock 3.5.0, async-process 2.5.0, async-recursion 1.2.0, async-signal 0.2.14, async-task 4.7.1, async-trait 0.1.92, atk 0.18.2, atk-sys 0.18.2, atomic-waker 1.1.2, bit-set 0.8.0, bit-vec 0.8.0, bitflags 1.3.2, bitflags 2.13.2, block-buffer 0.10.4, blocking 1.7.0, brotli 9.1.1, bytes 1.12.1, cairo-rs 0.18.5, cairo-sys-rs 0.18.2, camino 1.2.6, cargo_metadata 0.19.2, cargo-platform 0.1.9, cfg-if 1.0.5, chacha20 0.10.2, concurrent-queue 2.5.0, cookie 0.18.2, cpufeatures 0.2.17, cpufeatures 0.3.1, crypto-common 0.1.7, ctor 1.0.13, dbus 0.9.12, der-parser 9.0.0, deranged 0.5.9, digest 0.10.7, dirs 7.0.0, dirs-sys 0.5.0, displaydoc 0.2.7, dtoa 1.0.11, dyn-clone 1.0.20, endi 1.1.1, enumflags2 0.7.12, equivalent 1.0.3, erased-serde 0.4.11, errno 0.3.14, event-listener 5.4.2, event-listener-strategy 0.5.4, fastrand 2.5.0, flate2 1.1.11, fnv 1.0.7, form_urlencoded 1.2.2, futures-channel 0.3.34, futures-core 0.3.34, futures-executor 0.3.34, futures-io 0.3.34, futures-lite 2.6.1, futures-sink 0.3.34, futures-task 0.3.34, futures-util 0.3.34, gdk 0.18.2, gdk-pixbuf 0.18.5, gdk-pixbuf-sys 0.18.0, gdk-sys 0.18.2, gdkwayland-sys 0.18.2, gdkx11 0.18.2, gdkx11-sys 0.18.2, getrandom 0.2.17, getrandom 0.3.4, getrandom 0.4.3, gio 0.18.4, gio-sys 0.18.1, glib 0.18.5, glib-macros 0.18.5, glib-sys 0.18.1, glob 0.3.4, gobject-sys 0.18.0, gtk 0.18.2, gtk-sys 0.18.2, hashbrown 0.12.3, hashbrown 0.17.1, heck 0.4.1, heck 0.5.0, hex 0.4.3, html5ever 0.39.0, http 1.5.0, http-body 1.1.0, http-body-util 0.1.5, httparse 1.10.1, hyper 1.12.0, hyper-rustls 0.27.10, hyper-util 0.1.21, iana-time-zone 0.1.65, idna 1.1.0, idna_adapter 1.2.2, if-addrs 0.13.4, indexmap 1.9.3, indexmap 2.14.2, ipnet 2.12.2, itoa 1.0.19, keyboard-types 0.8.3, lazy_static 1.5.1, libc 0.2.191, libdbus-sys 0.2.7, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.35, lru-slab 0.1.3, markup5ever 0.39.0, memoffset 0.9.1, mime 0.3.18, minimal-lexical 0.2.1, mio 1.2.4, new_debug_unreachable 1.0.6, nom 7.1.3, num-bigint 0.4.8, num-conv 0.2.2, num-integer 0.1.47, num-traits 0.2.19, oid-registry 0.7.1, once_cell 1.21.4, ordered-stream 0.2.0, pango 0.18.3, pango-sys 0.18.0, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, pin-project-lite 0.2.17, piper 0.2.5, plist 1.10.3, png 0.18.1, polling 3.11.0, powerfmt 0.2.1, proc-macro-crate 2.0.2, proc-macro-crate 3.5.0, proc-macro2 1.0.107, quinn 0.11.12, quinn-proto 0.11.19, quinn-udp 0.5.16, quote 1.0.47, rand 0.10.3, rand_core 0.10.1, rand_pcg 0.10.2, ref-cast 1.0.27, regex 1.13.1, regex-automata 0.4.18, regex-syntax 0.8.11, reqwest 0.12.28, rustc-hash 2.1.3, rusticata-macros 4.1.0, rustix 1.1.6, rustls 0.23.46, rustls-pki-types 1.16.0, scopeguard 1.2.0, semver 1.0.28, serde 1.0.229, serde_core 1.0.229, serde_json 1.0.154, serde_repr 0.1.21, serde_spanned 0.6.9, serde_spanned 1.1.3, serde_urlencoded 0.7.1, serde_with 3.24.0, serde_with_macros 3.24.0, serde-untagged 0.1.9, servo_arc 0.4.3, sha2 0.10.9, signal-hook-registry 1.4.8, siphasher 1.0.4, slab 0.4.12, smallvec 1.16.5, socket2 0.6.5, softbuffer 0.4.8, stable_deref_trait 1.2.1, string_cache 0.9.0, syn 1.0.109, syn 2.0.119, syn 3.0.10, synstructure 0.14.0, tendril 0.5.1, thiserror 1.0.69, thiserror 2.0.21, time 0.3.55, time-core 0.1.9, tinyvec 1.13.3, tokio-rustls 0.26.6, toml 1.2.1+spec-1.1.0, toml_datetime 0.6.3, toml_datetime 1.1.3+spec-1.1.0, toml_edit 0.20.2, toml_edit 0.25.19+spec-1.1.0, toml_parser 1.1.5+spec-1.1.0, toml_writer 1.2.0+spec-1.1.0, tower 0.5.3, tower-http 0.6.11, tower-layer 0.3.3, tower-service 0.3.3, tracing 0.1.44, tracing-attributes 0.1.31, tracing-core 0.1.36, try-lock 0.2.5, typeid 1.0.3, unicode-ident 1.0.27, unicode-segmentation 1.13.3, url 2.5.8, utf_types 1.0.0, utf8_iter 1.1.0, uuid 1.29.2, want 0.3.2, web_atoms 0.2.6, windows-service 0.8.1, winnow 0.5.40, winnow 1.0.5, x11 2.21.0, x11-dl 2.21.0, x509-parser 0.16.0, zbus 5.19.0, zbus_macros 5.19.0, zbus_names 4.3.5, zcheapstr 1.2.0, zeroize 1.9.1, zmij 1.0.23, zvariant 5.15.1, zvariant_derive 5.15.1, zvariant_utils 4.2.0
+### 4. svelte 5.57.3, adler2 2.0.1, anyhow 1.0.104, asn1-rs 0.6.2, async-channel 2.5.0, async-executor 1.14.1, async-io 2.6.0, async-lock 3.5.0, async-process 2.5.0, async-recursion 1.2.0, async-signal 0.2.14, async-task 4.7.1, async-trait 0.1.92, atk 0.18.2, atk-sys 0.18.2, atomic-waker 1.1.2, bit-set 0.8.0, bit-vec 0.8.0, bitflags 1.3.2, bitflags 2.13.2, block-buffer 0.10.4, blocking 1.7.0, brotli 9.1.1, bytes 1.12.1, cairo-rs 0.18.5, cairo-sys-rs 0.18.2, camino 1.2.6, cargo_metadata 0.19.2, cargo-platform 0.1.9, cfg-if 1.0.5, chacha20 0.10.2, concurrent-queue 2.5.0, cookie 0.18.2, cpufeatures 0.2.17, cpufeatures 0.3.1, crypto-common 0.1.7, ctor 1.0.13, dbus 0.9.12, der-parser 9.0.0, deranged 0.5.9, digest 0.10.7, dirs 7.0.0, dirs-sys 0.5.0, displaydoc 0.2.7, dtoa 1.0.11, dyn-clone 1.0.20, endi 1.1.1, enumflags2 0.7.12, equivalent 1.0.3, erased-serde 0.4.11, errno 0.3.14, event-listener 5.4.2, event-listener-strategy 0.5.4, fastrand 2.5.0, flate2 1.1.11, fnv 1.0.7, form_urlencoded 1.2.2, futures-channel 0.3.34, futures-core 0.3.34, futures-executor 0.3.34, futures-io 0.3.34, futures-lite 2.6.1, futures-sink 0.3.34, futures-task 0.3.34, futures-util 0.3.34, gdk 0.18.2, gdk-pixbuf 0.18.5, gdk-pixbuf-sys 0.18.0, gdk-sys 0.18.2, gdkwayland-sys 0.18.2, gdkx11 0.18.2, gdkx11-sys 0.18.2, getrandom 0.2.17, getrandom 0.3.4, getrandom 0.4.3, gio 0.18.4, gio-sys 0.18.1, glib 0.18.5, glib-macros 0.18.5, glib-sys 0.18.1, glob 0.3.4, gobject-sys 0.18.0, gtk 0.18.2, gtk-sys 0.18.2, hashbrown 0.12.3, hashbrown 0.17.1, heck 0.4.1, heck 0.5.0, hex 0.4.3, html5ever 0.39.0, http 1.5.0, http-body 1.1.0, http-body-util 0.1.5, httparse 1.10.1, hyper 1.12.0, hyper-rustls 0.27.10, hyper-util 0.1.21, iana-time-zone 0.1.65, idna 1.1.0, idna_adapter 1.2.2, if-addrs 0.13.4, indexmap 1.9.3, indexmap 2.14.2, ipnet 2.12.2, itoa 1.0.19, keyboard-types 0.8.3, lazy_static 1.5.1, libc 0.2.191, libdbus-sys 0.2.7, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.35, lru-slab 0.1.3, markup5ever 0.39.0, memoffset 0.9.1, mime 0.3.18, minimal-lexical 0.2.1, mio 1.2.4, new_debug_unreachable 1.0.6, nom 7.1.3, num-bigint 0.4.8, num-conv 0.2.2, num-integer 0.1.47, num-traits 0.2.19, oid-registry 0.7.1, once_cell 1.21.4, ordered-stream 0.2.0, pango 0.18.3, pango-sys 0.18.0, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, pin-project-lite 0.2.17, piper 0.2.5, plist 1.10.3, png 0.18.1, polling 3.11.0, powerfmt 0.2.1, proc-macro-crate 2.0.2, proc-macro-crate 3.5.0, proc-macro2 1.0.107, quinn 0.11.12, quinn-proto 0.11.19, quinn-udp 0.5.16, quote 1.0.47, rand 0.10.3, rand_core 0.10.1, rand_pcg 0.10.2, ref-cast 1.0.27, regex 1.13.1, regex-automata 0.4.18, regex-syntax 0.8.11, reqwest 0.12.28, rustc-hash 2.1.3, rusticata-macros 4.1.0, rustix 1.1.6, rustls 0.23.46, rustls-pki-types 1.16.0, scopeguard 1.2.0, semver 1.0.28, serde 1.0.229, serde_core 1.0.229, serde_json 1.0.154, serde_repr 0.1.21, serde_spanned 0.6.9, serde_spanned 1.1.3, serde_urlencoded 0.7.1, serde_with 3.24.0, serde_with_macros 3.24.0, serde-untagged 0.1.9, servo_arc 0.4.3, sha2 0.10.9, signal-hook-registry 1.4.8, siphasher 1.0.4, slab 0.4.12, smallvec 1.16.5, socket2 0.6.5, softbuffer 0.4.8, stable_deref_trait 1.2.1, string_cache 0.9.0, syn 1.0.109, syn 2.0.119, syn 3.0.10, synstructure 0.14.0, tendril 0.5.1, thiserror 1.0.69, thiserror 2.0.21, time 0.3.55, time-core 0.1.9, tinyvec 1.13.3, tokio-rustls 0.26.6, toml 1.2.1+spec-1.1.0, toml_datetime 0.6.3, toml_datetime 1.1.3+spec-1.1.0, toml_edit 0.20.2, toml_edit 0.25.19+spec-1.1.0, toml_parser 1.1.5+spec-1.1.0, toml_writer 1.2.0+spec-1.1.0, tower 0.5.3, tower-http 0.6.11, tower-layer 0.3.3, tower-service 0.3.3, tracing 0.1.44, tracing-attributes 0.1.31, tracing-core 0.1.36, try-lock 0.2.5, typeid 1.0.3, unicode-ident 1.0.27, unicode-segmentation 1.13.3, url 2.5.8, utf_types 1.0.0, utf8_iter 1.1.0, uuid 1.29.2, want 0.3.2, web_atoms 0.2.6, windows-service 0.8.1, winnow 0.5.40, winnow 1.0.5, x11 2.21.0, x11-dl 2.21.0, x509-parser 0.16.0, zbus 5.19.0, zbus_macros 5.19.0, zbus_names 4.3.5, zcheapstr 1.2.0, zeroize 1.9.1, zmij 1.0.23, zvariant 5.15.1, zvariant_derive 5.15.1, zvariant_utils 4.2.0
 
     Copyright (c) 2016-2025 [Svelte Contributors](https://github.com/sveltejs/svelte/graphs/contributors)
     Copyright (c) 2017 Pierre Chifflier
@@ -1163,33 +860,9 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### 6. adler2 2.0.1
+### 5. geotiff 3.0.5, aho-corasick 1.1.5, async-broadcast 0.7.2, base64 0.22.1, base64 0.23.1, crossbeam-channel 0.5.17, crossbeam-utils 0.8.23, data-encoding 2.11.1, derive_more 2.1.1, generic-array 0.14.7, javascriptcore-rs 1.1.2, javascriptcore-rs-sys 1.1.1, jiff 0.2.42, jiff-core 0.1.4, jiff-tzdb 0.1.9, jiff-tzdb-platform 0.1.3, memchr 2.8.3, quick-xml 0.42.0, same-file 1.0.6, soup3 0.5.0, soup3-sys 0.5.0, strsim 0.11.1, typenum 1.20.1, walkdir 2.5.0, winapi-util 0.1.11
 
-    Copyright (C) Jonas Schievink <jonasschievink@gmail.com>
-
-```
-Permission to use, copy, modify, and/or distribute this software for
-any purpose with or without fee is hereby granted.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN
-AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
-OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-```
-
-### 7. aho-corasick 1.1.5, jiff 0.2.42, jiff-core 0.1.4, jiff-tzdb 0.1.9, jiff-tzdb-platform 0.1.3, memchr 2.8.3, same-file 1.0.6, walkdir 2.5.0, winapi-util 0.1.11
-
-```
-This project is dual-licensed under the Unlicense and MIT licenses.
-
-You may use this code under the terms of either license.
-```
-
-### 8. aho-corasick 1.1.5, async-broadcast 0.7.2, base64 0.22.1, base64 0.23.1, crossbeam-channel 0.5.17, crossbeam-utils 0.8.23, data-encoding 2.11.1, derive_more 2.1.1, generic-array 0.14.7, javascriptcore-rs 1.1.2, javascriptcore-rs-sys 1.1.1, jiff 0.2.42, jiff-core 0.1.4, jiff-tzdb 0.1.9, jiff-tzdb-platform 0.1.3, memchr 2.8.3, quick-xml 0.42.0, same-file 1.0.6, soup3 0.5.0, soup3-sys 0.5.0, strsim 0.11.1, typenum 1.20.1, walkdir 2.5.0, winapi-util 0.1.11
-
+    Copyright (c) 2015 EOX IT Services GmbH
     Copyright (c) 2015 Andrew Gallant
     Copyright (c) 2020 Yoshua Wuyts
     Copyright (c) 2015 Alice Maz
@@ -1220,6 +893,33 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### 6. pako 2.2.0
+
+    Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
+
+```
+(The MIT License)
+
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
 The above copyright notice and this permission notice shall be included in
 all copies or substantial portions of the Software.
 
@@ -1232,7 +932,218 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### 9. aho-corasick 1.1.5, jiff 0.2.42, jiff-core 0.1.4, jiff-tzdb 0.1.9, jiff-tzdb-platform 0.1.3, memchr 2.8.3, same-file 1.0.6, walkdir 2.5.0, winapi-util 0.1.11
+### 7. xml-utils 1.10.2, dunce 1.0.5
+
+```
+Creative Commons Legal Code
+
+CC0 1.0 Universal
+
+    CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
+    LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN
+    ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
+    INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
+    REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS
+    PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
+    THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED
+    HEREUNDER.
+
+Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer
+exclusive Copyright and Related Rights (defined below) upon the creator
+and subsequent owner(s) (each and all, an "owner") of an original work of
+authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for
+the purpose of contributing to a commons of creative, cultural and
+scientific works ("Commons") that the public can reliably and without fear
+of later claims of infringement build upon, modify, incorporate in other
+works, reuse and redistribute as freely as possible in any form whatsoever
+and for any purposes, including without limitation commercial purposes.
+These owners may contribute to the Commons to promote the ideal of a free
+culture and the further production of creative, cultural and scientific
+works, or to gain reputation or greater distribution for their Work in
+part through the use and efforts of others.
+
+For these and/or other purposes and motivations, and without any
+expectation of additional consideration or compensation, the person
+associating CC0 with a Work (the "Affirmer"), to the extent that he or she
+is an owner of Copyright and Related Rights in the Work, voluntarily
+elects to apply CC0 to the Work and publicly distribute the Work under its
+terms, with knowledge of his or her Copyright and Related Rights in the
+Work and the meaning and intended legal effect of CC0 on those rights.
+
+1. Copyright and Related Rights. A Work made available under CC0 may be
+protected by copyright and related or neighboring rights ("Copyright and
+Related Rights"). Copyright and Related Rights include, but are not
+limited to, the following:
+
+  i. the right to reproduce, adapt, distribute, perform, display,
+     communicate, and translate a Work;
+ ii. moral rights retained by the original author(s) and/or performer(s);
+iii. publicity and privacy rights pertaining to a person's image or
+     likeness depicted in a Work;
+ iv. rights protecting against unfair competition in regards to a Work,
+     subject to the limitations in paragraph 4(a), below;
+  v. rights protecting the extraction, dissemination, use and reuse of data
+     in a Work;
+ vi. database rights (such as those arising under Directive 96/9/EC of the
+     European Parliament and of the Council of 11 March 1996 on the legal
+     protection of databases, and under any national implementation
+     thereof, including any amended or successor version of such
+     directive); and
+vii. other similar, equivalent or corresponding rights throughout the
+     world based on applicable law or treaty, and any national
+     implementations thereof.
+
+2. Waiver. To the greatest extent permitted by, but not in contravention
+of, applicable law, Affirmer hereby overtly, fully, permanently,
+irrevocably and unconditionally waives, abandons, and surrenders all of
+Affirmer's Copyright and Related Rights and associated claims and causes
+of action, whether now known or unknown (including existing as well as
+future claims and causes of action), in the Work (i) in all territories
+worldwide, (ii) for the maximum duration provided by applicable law or
+treaty (including future time extensions), (iii) in any current or future
+medium and for any number of copies, and (iv) for any purpose whatsoever,
+including without limitation commercial, advertising or promotional
+purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each
+member of the public at large and to the detriment of Affirmer's heirs and
+successors, fully intending that such Waiver shall not be subject to
+revocation, rescission, cancellation, termination, or any other legal or
+equitable action to disrupt the quiet enjoyment of the Work by the public
+as contemplated by Affirmer's express Statement of Purpose.
+
+3. Public License Fallback. Should any part of the Waiver for any reason
+be judged legally invalid or ineffective under applicable law, then the
+Waiver shall be preserved to the maximum extent permitted taking into
+account Affirmer's express Statement of Purpose. In addition, to the
+extent the Waiver is so judged Affirmer hereby grants to each affected
+person a royalty-free, non transferable, non sublicensable, non exclusive,
+irrevocable and unconditional license to exercise Affirmer's Copyright and
+Related Rights in the Work (i) in all territories worldwide, (ii) for the
+maximum duration provided by applicable law or treaty (including future
+time extensions), (iii) in any current or future medium and for any number
+of copies, and (iv) for any purpose whatsoever, including without
+limitation commercial, advertising or promotional purposes (the
+"License"). The License shall be deemed effective as of the date CC0 was
+applied by Affirmer to the Work. Should any part of the License for any
+reason be judged legally invalid or ineffective under applicable law, such
+partial invalidity or ineffectiveness shall not invalidate the remainder
+of the License, and in such case Affirmer hereby affirms that he or she
+will not (i) exercise any of his or her remaining Copyright and Related
+Rights in the Work or (ii) assert any associated claims and causes of
+action with respect to the Work, in either case contrary to Affirmer's
+express Statement of Purpose.
+
+4. Limitations and Disclaimers.
+
+ a. No trademark or patent rights held by Affirmer are waived, abandoned,
+    surrendered, licensed or otherwise affected by this document.
+ b. Affirmer offers the Work as-is and makes no representations or
+    warranties of any kind concerning the Work, express, implied,
+    statutory or otherwise, including without limitation warranties of
+    title, merchantability, fitness for a particular purpose, non
+    infringement, or the absence of latent or other defects, accuracy, or
+    the present or absence of errors, whether or not discoverable, all to
+    the greatest extent permissible under applicable law.
+ c. Affirmer disclaims responsibility for clearing rights of other persons
+    that may apply to the Work or any use thereof, including without
+    limitation any person's Copyright and Related Rights in the Work.
+    Further, Affirmer disclaims responsibility for obtaining any necessary
+    consents, permissions or other rights required for any use of the
+    Work.
+ d. Affirmer understands and acknowledges that Creative Commons is not a
+    party to this document and has no duty or obligation with respect to
+    this CC0 or use of the Work.
+```
+
+### 8. zstddec 0.2.0
+
+    Copyright (c) 2020 Don McCurdy
+    Copyright (c) 2016-present, Yann Collet, Facebook, Inc. All rights reserved.
+
+```
+The MIT License (MIT)
+
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+***
+
+BSD License
+
+For Zstandard software
+
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this
+ list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above copyright notice,
+ this list of conditions and the following disclaimer in the documentation
+ and/or other materials provided with the distribution.
+
+ * Neither the name Facebook nor the names of its contributors may be used to
+ endorse or promote products derived from this software without specific
+ prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+### 9. adler2 2.0.1
+
+    Copyright (C) Jonas Schievink <jonasschievink@gmail.com>
+
+```
+Permission to use, copy, modify, and/or distribute this software for
+any purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN
+AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
+OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+### 10. aho-corasick 1.1.5, jiff 0.2.42, jiff-core 0.1.4, jiff-tzdb 0.1.9, jiff-tzdb-platform 0.1.3, memchr 2.8.3, same-file 1.0.6, walkdir 2.5.0, winapi-util 0.1.11
+
+```
+This project is dual-licensed under the Unlicense and MIT licenses.
+
+You may use this code under the terms of either license.
+```
+
+### 11. aho-corasick 1.1.5, jiff 0.2.42, jiff-core 0.1.4, jiff-tzdb 0.1.9, jiff-tzdb-platform 0.1.3, memchr 2.8.3, same-file 1.0.6, walkdir 2.5.0, winapi-util 0.1.11
 
 ```
 This is free and unencumbered software released into the public domain.
@@ -1261,7 +1172,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org/>
 ```
 
-### 10. alloc-no-stdlib 3.0.0, brotli 9.1.1, brotli-decompressor 6.3.1
+### 12. alloc-no-stdlib 3.0.0, brotli 9.1.1, brotli-decompressor 6.3.1
 
     Copyright (c) 2016 Dropbox, Inc.
 
@@ -1279,7 +1190,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### 11. anyhow 1.0.104, async-trait 0.1.92, dtoa 1.0.11, dyn-clone 1.0.20, erased-serde 0.4.11, fdeflate 0.3.7, field-offset 0.3.6, itoa 1.0.19, libc 0.2.191, miniz_oxide 0.8.9, miniz_oxide 0.9.1, num-conv 0.2.2, pin-project-lite 0.2.17, proc-macro2 1.0.107, quote 1.0.47, raw-window-handle 0.6.2, ref-cast 1.0.27, rustc-hash 2.1.3, ryu 1.0.23, semver 1.0.28, serde 1.0.229, serde_core 1.0.229, serde_json 1.0.154, serde_repr 0.1.21, serde_urlencoded 0.7.1, serde-untagged 0.1.9, syn 2.0.119, syn 3.0.10, sync_wrapper 1.0.2, tauri 2.12.5, tauri-plugin-single-instance 2.5.5, tauri-runtime 2.12.2, tauri-runtime-wry 2.12.3, tauri-utils 2.10.2, thiserror 1.0.69, thiserror 2.0.21, time 0.3.55, time-core 0.1.9, typeid 1.0.3, unicode-ident 1.0.27, widestring 1.2.1
+### 13. anyhow 1.0.104, async-trait 0.1.92, dtoa 1.0.11, dyn-clone 1.0.20, erased-serde 0.4.11, fdeflate 0.3.7, field-offset 0.3.6, itoa 1.0.19, libc 0.2.191, miniz_oxide 0.8.9, miniz_oxide 0.9.1, num-conv 0.2.2, pin-project-lite 0.2.17, proc-macro2 1.0.107, quote 1.0.47, raw-window-handle 0.6.2, ref-cast 1.0.27, rustc-hash 2.1.3, ryu 1.0.23, semver 1.0.28, serde 1.0.229, serde_core 1.0.229, serde_json 1.0.154, serde_repr 0.1.21, serde_urlencoded 0.7.1, serde-untagged 0.1.9, syn 2.0.119, syn 3.0.10, sync_wrapper 1.0.2, tauri 2.12.5, tauri-plugin-single-instance 2.5.5, tauri-runtime 2.12.2, tauri-runtime-wry 2.12.3, tauri-utils 2.10.2, thiserror 1.0.69, thiserror 2.0.21, time 0.3.55, time-core 0.1.9, typeid 1.0.3, unicode-ident 1.0.27, widestring 1.2.1
 
     copyright notice that is included in or attached to the work
     copyright license to reproduce, prepare Derivative Works of,
@@ -1461,7 +1372,231 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ```
 
-### 12. async-broadcast 0.7.2
+### 14. asn1-rs 0.6.2, async-channel 2.5.0, async-executor 1.14.1, async-io 2.6.0, async-lock 3.5.0, async-process 2.5.0, async-recursion 1.2.0, async-signal 0.2.14, async-task 4.7.1, atomic-waker 1.1.2, base64 0.22.1, base64 0.23.1, bit-set 0.8.0, bit-vec 0.8.0, bitflags 1.3.2, bitflags 2.13.2, block-buffer 0.10.4, blocking 1.7.0, bs58 0.5.1, camino 1.2.6, cfg-if 1.0.5, chacha20 0.10.2, concurrent-queue 2.5.0, cookie 0.18.2, cpufeatures 0.2.17, cpufeatures 0.3.1, crossbeam-channel 0.5.17, crossbeam-utils 0.8.23, crypto-common 0.1.7, der-parser 9.0.0, deranged 0.5.9, digest 0.10.7, displaydoc 0.2.7, equivalent 1.0.3, errno 0.3.14, event-listener 5.4.2, event-listener-strategy 0.5.4, fastrand 2.5.0, flate2 1.1.11, fnv 1.0.7, form_urlencoded 1.2.2, futures-channel 0.3.34, futures-core 0.3.34, futures-executor 0.3.34, futures-io 0.3.34, futures-lite 2.6.1, futures-sink 0.3.34, futures-task 0.3.34, futures-util 0.3.34, glob 0.3.4, hashbrown 0.12.3, hashbrown 0.17.1, heck 0.4.1, heck 0.5.0, html5ever 0.39.0, http 1.5.0, httparse 1.10.1, hyper-rustls 0.27.10, iana-time-zone 0.1.65, idna 1.1.0, idna_adapter 1.2.2, indexmap 1.9.3, indexmap 2.14.2, jsonptr 0.7.1, keyboard-types 0.8.3, lazy_static 1.5.1, libappindicator 0.9.0, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.35, lru-slab 0.1.3, markup5ever 0.39.0, mime 0.3.18, minimal-lexical 0.2.1, muda 0.20.0, num-bigint 0.4.8, num-integer 0.1.47, num-traits 0.2.19, oid-registry 0.7.1, once_cell 1.21.4, ordered-stream 0.2.0, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, piper 0.2.5, png 0.18.1, polling 3.11.0, powerfmt 0.2.1, proc-macro-error 1.0.4, proc-macro-error-attr 1.0.4, quinn 0.11.12, quinn-proto 0.11.19, quinn-udp 0.5.16, regex 1.13.1, regex-automata 0.4.18, regex-syntax 0.8.11, reqwest 0.12.28, rusticata-macros 4.1.0, rustix 1.1.6, rustls 0.23.46, rustls-pki-types 1.16.0, scopeguard 1.2.0, serde_with 3.24.0, serde_with_macros 3.24.0, serialize-to-javascript 0.1.2, servo_arc 0.4.3, sha2 0.10.9, signal-hook-registry 1.4.8, siphasher 1.0.4, smallvec 1.16.5, socket2 0.6.5, stable_deref_trait 1.2.1, string_cache 0.9.0, syn 1.0.109, tendril 0.5.1, tinyvec 1.13.3, tokio-rustls 0.26.6, toml_datetime 0.6.3, tray-icon 0.25.1, typenum 1.20.1, unicode-segmentation 1.13.3, url 2.5.8, utf_types 1.0.0, utf8_iter 1.1.0, uuid 1.29.2, web_atoms 0.2.6, web-time 1.1.0, window-vibrancy 0.8.1, windows 0.62.2, windows_x86_64_msvc 0.52.6, windows-collections 0.3.2, windows-core 0.62.2, windows-future 0.3.2, windows-link 0.2.1, windows-numerics 0.3.1, windows-result 0.4.1, windows-service 0.8.1, windows-strings 0.5.1, windows-sys 0.59.0, windows-sys 0.61.2, windows-targets 0.52.6, windows-threading 0.2.1, windows-version 0.1.7, wry 0.57.2, x509-parser 0.16.0, zeroize 1.9.1
+
+    copyright notice that is included in or attached to the work
+    copyright license to reproduce, prepare Derivative Works of,
+    (c) You must retain, in the Source form of any Derivative Works
+    Copyright [yyyy] [name of copyright owner]
+    Copyright 2017 Sergio Benitez
+    Copyright 2014 Alex Chricton
+    Copyright 2024 Jacob Pratt et al.
+    Copyright (c) 2016 Alex Crichton
+    Copyright (c) 2017 The Tokio Authors
+    Copyright 2017 http-rs authors
+    Copyright 2020 Andrew Straw
+    Copyright 2024 Chance Dinkins
+    Copyright 2023 Jacob Pratt et al.
+    Copyright 2019-2020 CreepySkeleton <creepy-skeleton@yandex.ru>
+    Copyright 2016 Sean McArthur
+    Copyright 2023 Dirkjan Ochtman
+    Copyright 2017 quininer kel
+    Copyright 2014 Paho Lurie-Gregg
+    Copyright 2023 dAxpeDDa
+    Copyright (c) Microsoft Corporation.
+    Copyright 2018 Amagicom AB
+
+```
+Apache License
+                        Version 2.0, January 2004
+                     http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+   "License" shall mean the terms and conditions for use, reproduction,
+   and distribution as defined by Sections 1 through 9 of this document.
+
+   "Licensor" shall mean the copyright owner or entity authorized by
+   the copyright owner that is granting the License.
+
+   "Legal Entity" shall mean the union of the acting entity and all
+   other entities that control, are controlled by, or are under common
+   control with that entity. For the purposes of this definition,
+   "control" means (i) the power, direct or indirect, to cause the
+   direction or management of such entity, whether by contract or
+   otherwise, or (ii) ownership of fifty percent (50%) or more of the
+   outstanding shares, or (iii) beneficial ownership of such entity.
+
+   "You" (or "Your") shall mean an individual or Legal Entity
+   exercising permissions granted by this License.
+
+   "Source" form shall mean the preferred form for making modifications,
+   including but not limited to software source code, documentation
+   source, and configuration files.
+
+   "Object" form shall mean any form resulting from mechanical
+   transformation or translation of a Source form, including but
+   not limited to compiled object code, generated documentation,
+   and conversions to other media types.
+
+   "Work" shall mean the work of authorship, whether in Source or
+   Object form, made available under the License, as indicated by a
+   (an example is provided in the Appendix below).
+
+   "Derivative Works" shall mean any work, whether in Source or Object
+   form, that is based on (or derived from) the Work and for which the
+   editorial revisions, annotations, elaborations, or other modifications
+   represent, as a whole, an original work of authorship. For the purposes
+   of this License, Derivative Works shall not include works that remain
+   separable from, or merely link (or bind by name) to the interfaces of,
+   the Work and Derivative Works thereof.
+
+   "Contribution" shall mean any work of authorship, including
+   the original version of the Work and any modifications or additions
+   to that Work or Derivative Works thereof, that is intentionally
+   submitted to Licensor for inclusion in the Work by the copyright owner
+   or by an individual or Legal Entity authorized to submit on behalf of
+   the copyright owner. For the purposes of this definition, "submitted"
+   means any form of electronic, verbal, or written communication sent
+   to the Licensor or its representatives, including but not limited to
+   communication on electronic mailing lists, source code control systems,
+   and issue tracking systems that are managed by, or on behalf of, the
+   Licensor for the purpose of discussing and improving the Work, but
+   excluding communication that is conspicuously marked or otherwise
+   designated in writing by the copyright owner as "Not a Contribution."
+
+   "Contributor" shall mean Licensor and any individual or Legal Entity
+   on behalf of whom a Contribution has been received by Licensor and
+   subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   publicly display, publicly perform, sublicense, and distribute the
+   Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   (except as stated in this section) patent license to make, have made,
+   use, offer to sell, sell, import, and otherwise transfer the Work,
+   where such license applies only to those patent claims licensable
+   by such Contributor that are necessarily infringed by their
+   Contribution(s) alone or by combination of their Contribution(s)
+   with the Work to which such Contribution(s) was submitted. If You
+   institute patent litigation against any entity (including a
+   cross-claim or counterclaim in a lawsuit) alleging that the Work
+   or a Contribution incorporated within the Work constitutes direct
+   or contributory patent infringement, then any patent licenses
+   granted to You under this License for that Work shall terminate
+   as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the
+   Work or Derivative Works thereof in any medium, with or without
+   modifications, and in Source or Object form, provided that You
+   meet the following conditions:
+
+   (a) You must give any other recipients of the Work or
+       Derivative Works a copy of this License; and
+
+   (b) You must cause any modified files to carry prominent notices
+       stating that You changed the files; and
+
+       that You distribute, all copyright, patent, trademark, and
+       attribution notices from the Source form of the Work,
+       excluding those notices that do not pertain to any part of
+       the Derivative Works; and
+
+   (d) If the Work includes a "NOTICE" text file as part of its
+       distribution, then any Derivative Works that You distribute must
+       include a readable copy of the attribution notices contained
+       within such NOTICE file, excluding those notices that do not
+       pertain to any part of the Derivative Works, in at least one
+       of the following places: within a NOTICE text file distributed
+       as part of the Derivative Works; within the Source form or
+       documentation, if provided along with the Derivative Works; or,
+       within a display generated by the Derivative Works, if and
+       wherever such third-party notices normally appear. The contents
+       of the NOTICE file are for informational purposes only and
+       do not modify the License. You may add Your own attribution
+       notices within Derivative Works that You distribute, alongside
+       or as an addendum to the NOTICE text from the Work, provided
+       that such additional attribution notices cannot be construed
+       as modifying the License.
+
+   You may add Your own copyright statement to Your modifications and
+   may provide additional or different license terms and conditions
+   for use, reproduction, or distribution of Your modifications, or
+   for any such Derivative Works as a whole, provided Your use,
+   reproduction, and distribution of the Work otherwise complies with
+   the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise,
+   any Contribution intentionally submitted for inclusion in the Work
+   by You to the Licensor shall be under the terms and conditions of
+   this License, without any additional terms or conditions.
+   Notwithstanding the above, nothing herein shall supersede or modify
+   the terms of any separate license agreement you may have executed
+   with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade
+   names, trademarks, service marks, or product names of the Licensor,
+   except as required for reasonable and customary use in describing the
+   origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or
+   agreed to in writing, Licensor provides the Work (and each
+   Contributor provides its Contributions) on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+   implied, including, without limitation, any warranties or conditions
+   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+   PARTICULAR PURPOSE. You are solely responsible for determining the
+   appropriateness of using or redistributing the Work and assume any
+   risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory,
+   whether in tort (including negligence), contract, or otherwise,
+   unless required by applicable law (such as deliberate and grossly
+   negligent acts) or agreed to in writing, shall any Contributor be
+   liable to You for damages, including any direct, indirect, special,
+   incidental, or consequential damages of any character arising as a
+   result of this License or out of the use or inability to use the
+   Work (including but not limited to damages for loss of goodwill,
+   work stoppage, computer failure or malfunction, or any and all
+   other commercial damages or losses), even if such Contributor
+   has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing
+   the Work or Derivative Works thereof, You may choose to offer,
+   and charge a fee for, acceptance of support, warranty, indemnity,
+   or other liability obligations and/or rights consistent with this
+   License. However, in accepting such obligations, You may act only
+   on Your own behalf and on Your sole responsibility, not on behalf
+   of any other Contributor, and only if You agree to indemnify,
+   defend, and hold each Contributor harmless for any liability
+   incurred by, or claims asserted against, such Contributor by reason
+   of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+
+APPENDIX: How to apply the Apache License to your work.
+
+   To apply the Apache License to your work, attach the following
+   boilerplate notice, with the fields enclosed by brackets "[]"
+   replaced with your own identifying information. (Don't include
+   the brackets!)  The text should be enclosed in the appropriate
+   comment syntax for the file format. We also recommend that a
+   file or class name and description of purpose be included on the
+   same "printed page" as the copyright notice for easier
+   identification within third-party archives.
+
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+	http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
+
+### 15. async-broadcast 0.7.2
 
     copyright notice that is included in or attached to the work
     copyright license to reproduce, prepare Derivative Works of,
@@ -1657,7 +1792,7 @@ Apache License
    limitations under the License.
 ```
 
-### 13. atomic-waker 1.1.2, futures-lite 2.6.1
+### 16. atomic-waker 1.1.2, futures-lite 2.6.1
 
     Copyright (c) 2016 Alex Crichton
     Copyright (c) 2017 The Tokio Authors
@@ -1706,7 +1841,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 14. chrono 0.4.45
+### 17. chrono 0.4.45
 
     Copyright (c) 2014, Kang Seonghoon.
     copyright notice that is included in or attached to the work
@@ -1951,7 +2086,7 @@ limitations under the License.
 ~~~~
 ```
 
-### 15. crc32fast 1.5.5, ctor 1.0.13, dbus 0.9.12, dpi 0.1.2, hex 0.4.3, ipnet 2.12.2, json-patch 4.2.0, libdbus-sys 0.2.7, serde_spanned 0.6.9, serde_spanned 1.1.3, softbuffer 0.4.8, tao 0.37.2, toml 1.2.1+spec-1.1.0, toml_datetime 1.1.3+spec-1.1.0, toml_edit 0.20.2, toml_edit 0.25.19+spec-1.1.0, toml_parser 1.1.5+spec-1.1.0, toml_writer 1.2.0+spec-1.1.0
+### 18. crc32fast 1.5.5, ctor 1.0.13, dbus 0.9.12, dpi 0.1.2, hex 0.4.3, ipnet 2.12.2, json-patch 4.2.0, libdbus-sys 0.2.7, serde_spanned 0.6.9, serde_spanned 1.1.3, softbuffer 0.4.8, tao 0.37.2, toml 1.2.1+spec-1.1.0, toml_datetime 1.1.3+spec-1.1.0, toml_edit 0.20.2, toml_edit 0.25.19+spec-1.1.0, toml_parser 1.1.5+spec-1.1.0, toml_writer 1.2.0+spec-1.1.0
 
     copyright notice that is included in or attached to the work
     copyright license to reproduce, prepare Derivative Works of,
@@ -2162,7 +2297,7 @@ Apache License
    limitations under the License.
 ```
 
-### 16. crossbeam-channel 0.5.17
+### 19. crossbeam-channel 0.5.17
 
     COPYRIGHT AND/OR OTHER APPLICABLE LAW. ANY USE OF THE WORK OTHER THAN AS
     copyright protection under copyright law or other applicable laws.
@@ -2761,7 +2896,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 17. cssparser 0.37.0, dtoa-short 0.3.5
+### 20. cssparser 0.37.0, dtoa-short 0.3.5
 
     (c) under Patent Claims infringed by Covered Software in the absence of
 
@@ -3140,7 +3275,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 ```
 
-### 18. dirs 7.0.0, dirs-sys 0.5.0
+### 21. dirs 7.0.0, dirs-sys 0.5.0
 
     copyright notice that is included in or attached to the work
     copyright license to reproduce, prepare Derivative Works of,
@@ -3320,7 +3455,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
    of your accepting any such warranty or additional liability.
 ```
 
-### 19. dom_query 0.28.0
+### 22. dom_query 0.28.0
 
     Copyright (c) 2023 Mykola Humanov
 
@@ -3353,7 +3488,7 @@ derived from the "nipper" project (https://github.com/importcjj/nipper),
 developed by Chen Jiaju, licensed under the MIT License and the Apache License 2.0 (dual licensed).
 ```
 
-### 20. dpi 0.1.2
+### 23. dpi 0.1.2
 
     Copyright (c) 2018 Jorge Aparicio
     copyright:
@@ -3410,133 +3545,7 @@ have been licensed under extremely permissive terms.
 ------------------------------------------------------------------------------
 ```
 
-### 21. dunce 1.0.5
-
-```
-Creative Commons Legal Code
-
-CC0 1.0 Universal
-
-    CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
-    LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN
-    ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
-    INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
-    REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS
-    PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
-    THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED
-    HEREUNDER.
-
-Statement of Purpose
-
-The laws of most jurisdictions throughout the world automatically confer
-exclusive Copyright and Related Rights (defined below) upon the creator
-and subsequent owner(s) (each and all, an "owner") of an original work of
-authorship and/or a database (each, a "Work").
-
-Certain owners wish to permanently relinquish those rights to a Work for
-the purpose of contributing to a commons of creative, cultural and
-scientific works ("Commons") that the public can reliably and without fear
-of later claims of infringement build upon, modify, incorporate in other
-works, reuse and redistribute as freely as possible in any form whatsoever
-and for any purposes, including without limitation commercial purposes.
-These owners may contribute to the Commons to promote the ideal of a free
-culture and the further production of creative, cultural and scientific
-works, or to gain reputation or greater distribution for their Work in
-part through the use and efforts of others.
-
-For these and/or other purposes and motivations, and without any
-expectation of additional consideration or compensation, the person
-associating CC0 with a Work (the "Affirmer"), to the extent that he or she
-is an owner of Copyright and Related Rights in the Work, voluntarily
-elects to apply CC0 to the Work and publicly distribute the Work under its
-terms, with knowledge of his or her Copyright and Related Rights in the
-Work and the meaning and intended legal effect of CC0 on those rights.
-
-1. Copyright and Related Rights. A Work made available under CC0 may be
-protected by copyright and related or neighboring rights ("Copyright and
-Related Rights"). Copyright and Related Rights include, but are not
-limited to, the following:
-
-  i. the right to reproduce, adapt, distribute, perform, display,
-     communicate, and translate a Work;
- ii. moral rights retained by the original author(s) and/or performer(s);
-iii. publicity and privacy rights pertaining to a person's image or
-     likeness depicted in a Work;
- iv. rights protecting against unfair competition in regards to a Work,
-     subject to the limitations in paragraph 4(a), below;
-  v. rights protecting the extraction, dissemination, use and reuse of data
-     in a Work;
- vi. database rights (such as those arising under Directive 96/9/EC of the
-     European Parliament and of the Council of 11 March 1996 on the legal
-     protection of databases, and under any national implementation
-     thereof, including any amended or successor version of such
-     directive); and
-vii. other similar, equivalent or corresponding rights throughout the
-     world based on applicable law or treaty, and any national
-     implementations thereof.
-
-2. Waiver. To the greatest extent permitted by, but not in contravention
-of, applicable law, Affirmer hereby overtly, fully, permanently,
-irrevocably and unconditionally waives, abandons, and surrenders all of
-Affirmer's Copyright and Related Rights and associated claims and causes
-of action, whether now known or unknown (including existing as well as
-future claims and causes of action), in the Work (i) in all territories
-worldwide, (ii) for the maximum duration provided by applicable law or
-treaty (including future time extensions), (iii) in any current or future
-medium and for any number of copies, and (iv) for any purpose whatsoever,
-including without limitation commercial, advertising or promotional
-purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each
-member of the public at large and to the detriment of Affirmer's heirs and
-successors, fully intending that such Waiver shall not be subject to
-revocation, rescission, cancellation, termination, or any other legal or
-equitable action to disrupt the quiet enjoyment of the Work by the public
-as contemplated by Affirmer's express Statement of Purpose.
-
-3. Public License Fallback. Should any part of the Waiver for any reason
-be judged legally invalid or ineffective under applicable law, then the
-Waiver shall be preserved to the maximum extent permitted taking into
-account Affirmer's express Statement of Purpose. In addition, to the
-extent the Waiver is so judged Affirmer hereby grants to each affected
-person a royalty-free, non transferable, non sublicensable, non exclusive,
-irrevocable and unconditional license to exercise Affirmer's Copyright and
-Related Rights in the Work (i) in all territories worldwide, (ii) for the
-maximum duration provided by applicable law or treaty (including future
-time extensions), (iii) in any current or future medium and for any number
-of copies, and (iv) for any purpose whatsoever, including without
-limitation commercial, advertising or promotional purposes (the
-"License"). The License shall be deemed effective as of the date CC0 was
-applied by Affirmer to the Work. Should any part of the License for any
-reason be judged legally invalid or ineffective under applicable law, such
-partial invalidity or ineffectiveness shall not invalidate the remainder
-of the License, and in such case Affirmer hereby affirms that he or she
-will not (i) exercise any of his or her remaining Copyright and Related
-Rights in the Work or (ii) assert any associated claims and causes of
-action with respect to the Work, in either case contrary to Affirmer's
-express Statement of Purpose.
-
-4. Limitations and Disclaimers.
-
- a. No trademark or patent rights held by Affirmer are waived, abandoned,
-    surrendered, licensed or otherwise affected by this document.
- b. Affirmer offers the Work as-is and makes no representations or
-    warranties of any kind concerning the Work, express, implied,
-    statutory or otherwise, including without limitation warranties of
-    title, merchantability, fitness for a particular purpose, non
-    infringement, or the absence of latent or other defects, accuracy, or
-    the present or absence of errors, whether or not discoverable, all to
-    the greatest extent permissible under applicable law.
- c. Affirmer disclaims responsibility for clearing rights of other persons
-    that may apply to the Work or any use thereof, including without
-    limitation any person's Copyright and Related Rights in the Work.
-    Further, Affirmer disclaims responsibility for obtaining any necessary
-    consents, permissions or other rights required for any use of the
-    Work.
- d. Affirmer understands and acknowledges that Creative Commons is not a
-    party to this document and has no duty or obligation with respect to
-    this CC0 or use of the Work.
-```
-
-### 22. enumflags2 0.7.12
+### 24. enumflags2 0.7.12
 
     Copyright 2017-2023 Maik Klein, Maja Kądziołka
 
@@ -3610,7 +3619,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 23. foldhash 0.2.0, lru-slab 0.1.3, miniz_oxide 0.8.9, miniz_oxide 0.9.1, raw-window-handle 0.6.2, tinyvec 1.13.3, zlib-rs 0.6.8
+### 25. foldhash 0.2.0, lru-slab 0.1.3, miniz_oxide 0.8.9, miniz_oxide 0.9.1, raw-window-handle 0.6.2, tinyvec 1.13.3, zlib-rs 0.6.8
 
     Copyright (c) 2024 Orson Peters
     Copyright (c) 2024 The lru-slab Developers
@@ -3642,7 +3651,7 @@ the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### 24. getrandom 0.2.17, getrandom 0.3.4, getrandom 0.4.3
+### 26. getrandom 0.2.17, getrandom 0.3.4, getrandom 0.4.3
 
     copyright notice that is included in or attached to the work
     copyright license to reproduce, prepare Derivative Works of,
@@ -3849,7 +3858,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### 25. hyper-rustls 0.27.10, rustls 0.23.46
+### 27. hyper-rustls 0.27.10, rustls 0.23.46
 
     Copyright (c) 2016, Joseph Birr-Pixton <jpixton@gmail.com>
 
@@ -3870,7 +3879,7 @@ ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 ```
 
-### 26. icu_collections 2.4.0, icu_locale_core 2.4.0, icu_normalizer 2.4.0, icu_normalizer_data 2.4.0, icu_properties 2.4.0, icu_properties_data 2.4.0, icu_provider 2.4.0, litemap 0.8.3, potential_utf 0.1.6, tinystr 0.8.5, writeable 0.6.4, yoke 0.8.4, yoke-derive 0.8.4, zerofrom 0.1.8, zerofrom-derive 0.1.8, zerotrie 0.2.5, zerovec 0.11.9, zerovec-derive 0.11.7
+### 28. icu_collections 2.4.0, icu_locale_core 2.4.0, icu_normalizer 2.4.0, icu_normalizer_data 2.4.0, icu_properties 2.4.0, icu_properties_data 2.4.0, icu_provider 2.4.0, litemap 0.8.3, potential_utf 0.1.6, tinystr 0.8.5, writeable 0.6.4, yoke 0.8.4, yoke-derive 0.8.4, zerofrom 0.1.8, zerofrom-derive 0.1.8, zerotrie 0.2.5, zerovec 0.11.9, zerovec-derive 0.11.7
 
     COPYRIGHT AND PERMISSION NOTICE
     Copyright © 2020-2024 Unicode, Inc.
@@ -3922,7 +3931,7 @@ Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
 ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
 ```
 
-### 27. if-addrs 0.13.4, subtle 2.6.1
+### 29. if-addrs 0.13.4, subtle 2.6.1
 
     Copyright 2018 MaidSafe.net limited.
     Copyright 2020 messense
@@ -3941,7 +3950,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### 28. libloading 0.7.4
+### 30. libloading 0.7.4
 
     Copyright © 2015, Simonas Kazlauskas
 
@@ -3958,7 +3967,7 @@ NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE US
 THIS SOFTWARE.
 ```
 
-### 29. linux-raw-sys 0.12.1, rustix 1.1.6
+### 31. linux-raw-sys 0.12.1, rustix 1.1.6
 
     copyright notice that is included in or attached to the work
     copyright license to reproduce, prepare Derivative Works of,
@@ -4182,7 +4191,7 @@ the License, but only in their entirety and only with respect to the Combined
 Software.
 ```
 
-### 30. minimal-lexical 0.2.1
+### 32. minimal-lexical 0.2.1
 
     Copyright (c) 2009 The Go Authors. All rights reserved.
     copyright notice, this list of conditions and the following disclaimer
@@ -4225,7 +4234,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### 31. muda 0.20.0
+### 33. muda 0.20.0
 
 ```
 SPDXVersion: SPDX-2.1
@@ -4249,7 +4258,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/muda.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### 32. option-ext 0.2.0
+### 34. option-ext 0.2.0
 
     (c) under Patent Claims infringed by Covered Software in the absence of
 
@@ -4628,7 +4637,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 ```
 
-### 33. parking 2.2.1
+### 35. parking 2.2.1
 
     Copyright 2014-2020 The Rust Project Developers
 
@@ -4643,7 +4652,7 @@ option. All files in the project carrying such notice may not be
 copied, modified, or distributed except according to those terms.
 ```
 
-### 34. phf 0.13.1, phf_shared 0.13.1
+### 36. phf 0.13.1, phf_shared 0.13.1
 
     Copyright (c) 2014-2022 Steven Fackler, Yuki Okushi
     COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -4669,7 +4678,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### 35. rand 0.10.3
+### 37. rand 0.10.3
 
     copyright notice that is included in or attached to the work
     copyright license to reproduce, prepare Derivative Works of,
@@ -4851,7 +4860,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ```
 
-### 36. rand_core 0.10.1, rand_pcg 0.10.2
+### 38. rand_core 0.10.1, rand_pcg 0.10.2
 
     copyright notice that is included in or attached to the work
     copyright license to reproduce, prepare Derivative Works of,
@@ -5044,7 +5053,7 @@ APPENDIX: How to apply the Apache License to your work.
    identification within third-party archives.
 ```
 
-### 37. ring 0.17.14
+### 39. ring 0.17.14
 
 ```
 *ring* uses an "ISC" license, like BoringSSL used to use, for new code
@@ -5058,7 +5067,7 @@ See src/polyfill/once_cell/LICENSE-APACHE and src/polyfill/once_cell/LICENSE-MIT
 for the license to code that was sourced from the once_cell project.
 ```
 
-### 38. ring 0.17.14
+### 40. ring 0.17.14
 
     copyright notice that is included in or attached to the work
     copyright license to reproduce, prepare Derivative Works of,
@@ -5334,7 +5343,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### 39. ring 0.17.14
+### 41. ring 0.17.14
 
     Copyright 2015-2025 Brian Smith.
     copyright notice and this permission notice appear in all copies.
@@ -5352,7 +5361,7 @@ OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
 CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### 40. rustls-webpki 0.103.16
+### 42. rustls-webpki 0.103.16
 
     Copyright 2015 Brian Smith.
     copyright notice and this permission notice appear in all copies.
@@ -5377,7 +5386,7 @@ The files under third-party/chromium are licensed as described in
 third-party/chromium/LICENSE.
 ```
 
-### 41. ryu 1.0.23
+### 43. ryu 1.0.23
 
 ```
 Boost Software License - Version 1.0 - August 17th, 2003
@@ -5405,7 +5414,7 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### 42. siphasher 1.0.4
+### 44. siphasher 1.0.4
 
     Copyright 2012-2016 The Rust Project Developers.
     Copyright 2016-2026 Frank Denis.
@@ -5417,7 +5426,7 @@ http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
 option.
 ```
 
-### 43. tao 0.37.2
+### 45. tao 0.37.2
 
 ```
 SPDXVersion: SPDX-2.1
@@ -5440,7 +5449,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tao.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### 44. tauri-plugin-single-instance 2.5.5
+### 46. tauri-plugin-single-instance 2.5.5
 
 ```
 SPDXVersion: SPDX-2.1
@@ -5465,7 +5474,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tauri.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### 45. tray-icon 0.25.1
+### 47. tray-icon 0.25.1
 
 ```
 SPDXVersion: SPDX-2.1
@@ -5489,13 +5498,13 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tray-icon.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### 46. typenum 1.20.1
+### 48. typenum 1.20.1
 
 ```
 MIT OR Apache-2.0
 ```
 
-### 47. unicode-ident 1.0.27
+### 49. unicode-ident 1.0.27
 
     COPYRIGHT AND PERMISSION NOTICE
     Copyright © 1991-2023 Unicode, Inc.
@@ -5540,7 +5549,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 ```
 
-### 48. untrusted 0.9.0
+### 50. untrusted 0.9.0
 
 ```
 // Copyright 2015-2016 Brian Smith.
@@ -5558,7 +5567,7 @@ authorization of the copyright holder.
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### 49. webkit2gtk 2.0.2, webkit2gtk-sys 2.0.2
+### 51. webkit2gtk 2.0.2, webkit2gtk-sys 2.0.2
 
     Copyright (c) 2016 Boucher, Antoni <bouanto@zoho.com>
     Copyright (c) 2017-2021, The Gtk-rs Project Developers.
@@ -5583,7 +5592,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### 50. webpki-roots 1.0.12
+### 52. webpki-roots 1.0.12
 
 ```
 # Community Data License Agreement - Permissive - Version 2.0
@@ -5649,7 +5658,7 @@ of Data, including for example machine learning models and models'
 insights.
 ```
 
-### 51. window-vibrancy 0.8.1
+### 53. window-vibrancy 0.8.1
 
 ```
 SPDXVersion: SPDX-2.1
@@ -5673,7 +5682,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/window-vibrancy.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### 52. windows 0.62.2, windows_x86_64_msvc 0.52.6, windows-collections 0.3.2, windows-core 0.62.2, windows-future 0.3.2, windows-link 0.2.1, windows-numerics 0.3.1, windows-result 0.4.1, windows-strings 0.5.1, windows-sys 0.59.0, windows-sys 0.61.2, windows-targets 0.52.6, windows-threading 0.2.1, windows-version 0.1.7
+### 54. windows 0.62.2, windows_x86_64_msvc 0.52.6, windows-collections 0.3.2, windows-core 0.62.2, windows-future 0.3.2, windows-link 0.2.1, windows-numerics 0.3.1, windows-result 0.4.1, windows-strings 0.5.1, windows-sys 0.59.0, windows-sys 0.61.2, windows-targets 0.52.6, windows-threading 0.2.1, windows-version 0.1.7
 
     Copyright (c) Microsoft Corporation.
 
@@ -5700,7 +5709,7 @@ MIT License
     SOFTWARE
 ```
 
-### 53. wry 0.57.2
+### 55. wry 0.57.2
 
 ```
 SPDXVersion: SPDX-2.1
@@ -5734,15 +5743,5 @@ Für diese Bausteine liegt im Paket kein Lizenztext bei; maßgeblich ist die ang
 - selectors 0.38.0: MPL-2.0
 - webview2-com 0.39.1: MIT
 - webview2-com-sys 0.39.1: MIT
-- com.google.android.gms:play-services-base 18.5.0: LicenseRef-Google-SDK-Terms – https://developer.android.com/studio/terms.html
-- com.google.android.gms:play-services-basement 18.4.0: LicenseRef-Google-SDK-Terms – https://developer.android.com/studio/terms.html
-- com.google.android.gms:play-services-mlkit-barcode-scanning 18.3.1: LicenseRef-Google-SDK-Terms – https://developers.google.com/ml-kit/terms
-- com.google.android.gms:play-services-tasks 18.2.0: LicenseRef-Google-SDK-Terms – https://developer.android.com/studio/terms.html
-- com.google.android.odml:image 1.0.0-beta1: LicenseRef-Google-SDK-Terms – https://developer.android.com/studio/terms.html
-- com.google.mlkit:barcode-scanning 17.3.0: LicenseRef-Google-SDK-Terms – https://developers.google.com/ml-kit/terms
-- com.google.mlkit:barcode-scanning-common 17.0.0: LicenseRef-Google-SDK-Terms – https://developers.google.com/ml-kit/terms
-- com.google.mlkit:common 18.11.0: LicenseRef-Google-SDK-Terms – https://developers.google.com/ml-kit/terms
-- com.google.mlkit:vision-common 17.3.0: LicenseRef-Google-SDK-Terms – https://developers.google.com/ml-kit/terms
-- com.google.mlkit:vision-interfaces 16.3.0: LicenseRef-Google-SDK-Terms – https://developers.google.com/ml-kit/terms
 - Node.js 24.14.0: MIT
 
