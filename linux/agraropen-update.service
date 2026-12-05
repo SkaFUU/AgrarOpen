@@ -1,0 +1,11 @@
+[Unit]
+Description=AgrarOpen: Update holen, Signatur prüfen und installieren
+# Ausgelöst von agraropen-update.path. Läuft als root, weil /opt/agraropen ersetzt wird.
+# Vom Hof-Server kommt nur der Wunsch (eine leere Datei) – geholt und geprüft wird hier selbst.
+
+[Service]
+Type=oneshot
+Environment=AGRAROPEN_DATA=/var/lib/agraropen
+EnvironmentFile=-/etc/agraropen.conf
+ExecStart=/opt/agraropen/node --no-warnings /opt/agraropen/server.mjs --update
+TimeoutStartSec=30min

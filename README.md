@@ -1,18 +1,76 @@
-# AgrarOpen-Releases
-AgrarOpen – fertige, signierte Programmpakete (Windows, Linux, Proxmox). Downloads und Updates für AgrarOpen.
+# AgrarOpen
 
-## Anleitung
+Schlagkartei, Arbeitstagebuch und Aufzeichnungen für landwirtschaftliche Betriebe in Österreich –
+am Handy, am PC und mit einem eigenen Hof-Server im Betrieb. Deine Daten bleiben auf deinen Geräten.
 
-Die Bedienungsanleitung ist online: https://www.mt-automation.at/agraropen/anleitung/
-(The manual is in German.)
+**Open Source (AGPL-3.0)** · © 2026 Michael Thallmayer (MT-Automation)
+
+- **Herunterladen:** [Releases](https://github.com/SkaFUU/AgrarOpen/releases/latest) (Windows, Linux, Android, Hof-Server, Proxmox)
+- **Anleitung:** [www.mt-automation.at/agraropen/anleitung/](https://www.mt-automation.at/agraropen/anleitung/)
+- **Nutzungsbedingungen und Datenschutz:** [Nutzungsbedingungen](https://www.mt-automation.at/agraropen/nutzungsbedingungen) · [Datenschutz](https://www.mt-automation.at/agraropen/datenschutz)
+- **Fehler melden, Wünsche:** [Issues](https://github.com/SkaFUU/AgrarOpen/issues)
+
+## Installieren
+
+Kurz, Einzelheiten in der [Anleitung](https://www.mt-automation.at/agraropen/anleitung/installieren.html):
+
+- **Hof-Server auf Proxmox** (in der Shell des Proxmox-Hosts):
+  `bash -c "$(curl -fsSL https://raw.githubusercontent.com/SkaFUU/AgrarOpen/main/proxmox.sh)"`
+- **Windows:** `AgrarOpen-<Version>-Setup.exe` aus dem neuesten Release.
+- **Linux (Ubuntu 24.04, Debian 13):** `AgrarOpen-<Version>-amd64.deb`; nur Hof-Server: `agraropen-<Version>-linux-x64.tar.gz`.
+- **Android:** `AgrarOpen-<Version>.apk`.
+
+Updates sind signiert. Hof-Server und Programme prüfen die Signatur vor jedem Update.
 
 ## Lizenz
 
-Copyright (C) 2026 Michael Thallmayer (MT-Automation). Alle Rechte vorbehalten.
+AgrarOpen ist freie Software unter der **GNU Affero General Public License Version 3**, mit
+Zusatzbedingungen nach § 7: Namensnennung im Info-Bereich, eigener Name für geänderte Versionen,
+keine Rechte an Name und Logo. Den vollen Text findest du in [LICENSE](LICENSE), die
+Zusammenfassung in [NOTICE](NOTICE).
 
-AgrarOpen ist kostenlos und urheberrechtlich geschützt. Die Nutzung richtet sich nach den [Nutzungsbedingungen](https://www.mt-automation.at/agraropen/nutzungsbedingungen), siehe auch die [Datenschutzerklärung](https://www.mt-automation.at/agraropen/datenschutz). Vervielfältigung, Bearbeitung und Weitergabe des Programmcodes sind ohne schriftliche Zustimmung nicht erlaubt.
+Was das heißt:
 
-- Lizenzbedingungen: [`LICENSE`](LICENSE)
-- Lizenzen der verwendeten Bibliotheken, Daten und Dienste: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)
+- Du darfst AgrarOpen kostenlos nutzen, ansehen, ändern und weitergeben.
+- Gibst du eine geänderte Fassung weiter oder betreibst sie als Online-Dienst für andere, musst du
+  deren Quellcode unter derselben Lizenz offenlegen.
 
-Copyright (C) 2026 Michael Thallmayer (MT-Automation). All rights reserved. AgrarOpen is free of charge and protected by copyright; see [`LICENSE`](LICENSE), the [terms of use](https://www.mt-automation.at/agraropen/terms) and the [privacy policy](https://www.mt-automation.at/agraropen/privacy).
+**Name und Logo:** AgrarOpen sowie Name und Logo sind Produkte von Michael Thallmayer
+(MT-Automation). Die Lizenz gibt kein Recht, Name oder Logo zu verwenden. Geänderte Versionen
+müssen einen anderen Namen tragen und dürfen nicht den Eindruck erwecken, von ihm zu stammen.
+
+Versionen bis einschließlich 0.1.30 bleiben unter den damals beiliegenden Bedingungen.
+
+Bibliotheken anderer Urheber: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Daten anderer
+Anbieter (basemap.at, GeoSphere Austria, MET Norway, Copernicus, AMA, BAES): siehe [NOTICE](NOTICE).
+
+## Mitmachen
+
+Fehlerberichte und Wünsche sind willkommen – bitte als [Issue](https://github.com/SkaFUU/AgrarOpen/issues).
+Pull Requests nehmen wir vorerst nicht an, siehe [CONTRIBUTING.md](CONTRIBUTING.md).
+Sicherheitslücken bitte nicht öffentlich melden, siehe [SECURITY.md](SECURITY.md).
+
+## Selbst bauen
+
+Node.js 24, für das PC-Programm zusätzlich Rust (Tauri 2), für die Android-App Java 21 und das
+Android SDK.
+
+```sh
+cd app && npm ci && npm test && npm run check && npm run build
+node tools/build-linux.mjs      # Hof-Server für Linux
+node tools/build-desktop.mjs    # PC-Programm für Windows
+node tools/build-android.mjs    # Android-App (signiert mit eigenem Schlüssel)
+```
+
+Selbst gebaute Fassungen bekommen keine Updates von hier: Die Update-Prüfung nimmt nur Pakete an,
+die mit dem Schlüssel des Rechteinhabers signiert sind.
+
+---
+
+## English
+
+AgrarOpen is a field record and work diary app for farms in Austria (phone, Windows, Linux and an
+own farm server). **Open Source (AGPL-3.0)**, © 2026 Michael Thallmayer (MT-Automation), with
+additional terms under section 7 (attribution in the info area, different name for modified
+versions, no rights to name and logo) – see [LICENSE](LICENSE) and [NOTICE](NOTICE). Bug reports
+via Issues; pull requests are not accepted for now.

@@ -1,0 +1,7 @@
+{
+  "appId": "io.github.skafuu.agraropen",
+  "appName": "AgrarOpen",
+  "webDir": "dist",
+  "server": { "androidScheme": "https", "hostname": "localhost" },
+  "android": { "allowMixedContent": false }
+}

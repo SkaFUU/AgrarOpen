@@ -1,0 +1,61 @@
+AgrarOpen
+© 2026 Michael Thallmayer (MT-Automation)
+
+Rechteinhaber: Michael Thallmayer (MT-Automation), Österreich.
+Kontakt: support@mt-automation.at · Impressum: https://www.mt-automation.at/impressum.html
+
+AgrarOpen (App für Handy, Windows und Linux sowie der Hof-Server) ist Open Source unter der
+GNU Affero General Public License Version 3 (AGPL-3.0), mit den Zusatzbedingungen nach § 7 am
+Ende der Datei LICENSE. Diese Software wird OHNE JEDE GEWÄHR bereitgestellt, siehe LICENSE.
+
+Wer AgrarOpen verändert weitergibt oder als Online-Dienst für andere betreibt, muss den
+geänderten Quellcode unter der AGPL-3.0 offenlegen.
+
+
+Name und Logo
+-------------
+
+AgrarOpen sowie Name und Logo sind Produkte von Michael Thallmayer (MT-Automation). Die
+Lizenz gibt kein Recht, Name oder Logo zu verwenden. Geänderte Versionen müssen einen anderen
+Namen tragen und dürfen nicht den Eindruck erwecken, von ihm zu stammen.
+
+Das Logo und das App-Symbol sind urheberrechtlich geschützt und stehen nicht unter der
+Code-Lizenz (AGPL-3.0). Geänderte Versionen müssen sie ersetzen.
+
+
+Daten und Dienste anderer Anbieter
+----------------------------------
+
+AgrarOpen liefert diese Daten nicht mit; die App bzw. der Hof-Server holt sie zur Laufzeit. Die
+Namensnennung steht in der App an der jeweiligen Stelle.
+
+- Grundkarte und Luftbild: Datenquelle: basemap.at (https://basemap.at), Open Government Data
+  Österreich, CC BY 4.0.
+- Wetter, Regen, Radar: Datenquelle: GeoSphere Austria – https://data.hub.geosphere.at
+  (Nutzungsbedingungen der GeoSphere Austria Data Hub und der jeweiligen Datensätze).
+- Wetter ab Tag 3: Data from MET Norway (https://api.met.no), NLOD 2.0 und CC BY 4.0.
+- Satellitenbilder: Contains modified Copernicus Sentinel data [Jahr]; abgerufen über Earth Search
+  (Element 84) aus dem Sentinel-2-Bestand auf AWS.
+- INVEKOS-Schläge früherer Jahre: © Agrarmarkt Austria, CC BY 4.0
+  (gis.lfrz.gv.at, INSPIRE-Downloaddienst).
+- Pflanzenschutzmittelregister: Bundesamt für Ernährungssicherheit (BAES),
+  psmregister.baes.gv.at.
+- Regeln und Richtwerte (eigene Umsetzung, ohne Gewähr): Nitrat-Aktionsprogramm-Verordnung,
+  Richtlinien für die sachgerechte Düngung (BML), AMA-Merkblätter, ÖKL-Richtwerte – wie in
+  THIRD-PARTY-NOTICES.md.
+
+
+Bausteine anderer Urheber
+-------------------------
+
+Enthaltene Bibliotheken stehen unter ihren eigenen Lizenzen, siehe THIRD-PARTY-NOTICES.md bzw. in
+der App unter Einrichten → Über AgrarOpen → Lizenzen der verwendeten Bibliotheken.
+
+
+Frühere Versionen
+-----------------
+
+AgrarOpen bis einschließlich Version 0.1.30 wurde unter den damals beiliegenden Bedingungen
+(„Alle Rechte vorbehalten“, Nutzungsbedingungen:
+https://www.mt-automation.at/agraropen/nutzungsbedingungen) veröffentlicht; für diese Versionen
+bleibt es dabei.

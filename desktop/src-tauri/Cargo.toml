@@ -1,0 +1,39 @@
+[package]
+name = "agraropen"
+version = "0.1.30"
+description = "AgrarOpen – Hofbuch für den eigenen Betrieb"
+authors = ["Michael Thallmayer (MT-Automation)"]
+license = "AGPL-3.0-only"
+edition = "2021"
+
+[lib]
+name = "agraropen_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Verbindung zum Hof-Server: eigenes TLS, das dem selbst ausgestellten Zertifikat über den Fingerabdruck (SPKI-SHA-256) vertraut
+# (die mitgelieferten Stammzertifikate gelten nur für den Update-Download von GitHub)
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+# Signatur der Updates prüfen (update.rs)
+ring = "0.17"
+x509-parser = "0.16"
+sha2 = "0.10"
+base64 = "0.22"
+tokio = { version = "1", features = ["net", "time"] }
+parking_lot = "0.12"
+# eigene Netze für die Suche im Heimnetz (hof.rs)
+if-addrs = "0.13"
+
+tauri-plugin-single-instance = "2"
+
+[target.'cfg(windows)'.dependencies]
+# Hof-Server als Windows-Dienst (dienst.rs)
+windows-service = "0.8"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_System_Power", "Win32_System_Threading", "Win32_System_SystemInformation", "Win32_System_Registry", "Win32_System_JobObjects", "Win32_Security"] }

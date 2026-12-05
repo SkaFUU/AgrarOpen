@@ -1,2 +1,8 @@
-# Lizenztext unveraendert (Byte fuer Byte wie gnu.org)
+# Linux-Dateien immer mit LF, sonst laufen die Skripte nicht
+*.sh text eol=lf
+linux/* text eol=lf
+Dockerfile text eol=lf
+docker-compose.yml text eol=lf
+
+# Lizenztext unverändert (Byte für Byte wie gnu.org)
 LICENSE -text

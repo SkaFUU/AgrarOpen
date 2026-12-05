@@ -1,0 +1,12 @@
+[Unit]
+Description=AgrarOpen: Adresse und Hof-Code in der Konsole
+After=agraropen.service network-online.target
+Wants=agraropen.service
+Before=getty.target console-getty.service container-getty@1.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/agraropen-issue
+
+[Install]
+WantedBy=multi-user.target

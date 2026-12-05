@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Hauptfenster: nur die eigenen Befehle (Hof-Server-Verbindung, Suche im Heimnetz)",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

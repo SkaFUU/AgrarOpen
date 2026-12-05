@@ -1,0 +1,12 @@
+{
+  "name": "agraropen-server",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "author": "Michael Thallmayer (MT-Automation)",
+  "description": "AgrarOpen Hof-Server: gemeinsamer Datenstand und Abgleich für alle Geräte",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node main.ts"
+  }
+}

@@ -1,0 +1,35 @@
+#!/bin/sh
+# Schreibt /etc/issue (Text über der Anmeldung in der Proxmox-Konsole) mit Adresse und QR-Code (neu: „Hof einrichten“),
+# den Hof-Code nur als Notweg. Stand beim Start des Containers – „agraropen“ zeigt den aktuellen.
+# Wird von install.sh nur in Containern eingeschaltet (agraropen-issue.service).
+. /etc/agraropen.conf 2>/dev/null || true
+i=0; while { [ ! -s /var/lib/agraropen/server.json ] || [ ! -s /var/lib/agraropen/cert/_cert.pem ]; } && [ $i -lt 60 ]; do sleep 1; i=$((i+1)); done
+CODE=$(sed -n 's/.*"code": *"\([^"]*\)".*/\1/p' /var/lib/agraropen/server.json 2>/dev/null)
+PORT=${AGRAROPEN_PORT:-8443}
+# Adresse kommt evtl. erst etwas später (DHCP)
+i=0; while IP=$(hostname -I 2>/dev/null | tr ' ' '\n' | grep -v ':' | grep -v '^$' | head -n1); [ -z "$IP" ] && [ $i -lt 30 ]; do sleep 1; i=$((i+1)); done
+QR=""
+[ -n "$IP" ] && [ -n "$CODE" ] && QR=$(AGRAROPEN_DATA=/var/lib/agraropen AGRAROPEN_PORT=$PORT /opt/agraropen/node --no-warnings /opt/agraropen/server.mjs --qr "$IP" 2>/dev/null)
+if [ -n "$QR" ]; then
+cat > /etc/issue <<END
+
+  AgrarOpen Hof-Server $(cat /opt/agraropen/VERSION)
+
+$QR
+
+  Anmelden als root, dann:  agraropen  (aktueller Stand; Hilfe: agraropen log)
+
+END
+else
+cat > /etc/issue <<END
+
+  AgrarOpen Hof-Server $(cat /opt/agraropen/VERSION)
+
+  Am Handy oder PC im Browser öffnen:   https://\4:$PORT
+  Zertifikatswarnung bestätigen. Neuer Hof-Server: „Hof einrichten“ – dieses Gerät wird Betriebsführer.
+  Notweg (kein Betriebsführer-Gerät mehr da) – Hof-Code:   ${CODE:-(startet noch – gleich nochmal schauen)}
+
+  Anmelden als root, dann:  agraropen  (Hilfe: agraropen log)
+
+END
+fi

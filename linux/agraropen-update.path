@@ -1,0 +1,8 @@
+[Unit]
+Description=AgrarOpen: auf Update-Wunsch aus der App warten
+
+[Path]
+PathExists=/var/lib/agraropen/update/request
+
+[Install]
+WantedBy=multi-user.target

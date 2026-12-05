@@ -1,0 +1,16 @@
+{
+  "name": "agraropen-desktop",
+  "version": "0.1.30",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "author": "Michael Thallmayer (MT-Automation)",
+  "description": "AgrarOpen Desktop-Programm (Windows, Linux): Client mit eigener Kopie, Hof-Server zuschaltbar",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icons": "node ../tools/icon.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.4"
+  }
+}

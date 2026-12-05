@@ -1,0 +1,21 @@
+[Unit]
+Description=AgrarOpen Hof-Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=agraropen
+Environment=AGRAROPEN_DATA=/var/lib/agraropen AGRAROPEN_KIND=linux
+EnvironmentFile=-/etc/agraropen.conf
+ExecStart=/opt/agraropen/node --no-warnings /opt/agraropen/server.mjs
+Restart=always
+RestartSec=5
+# abschotten: darf nur in seinen Datenordner schreiben
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/agraropen
+
+[Install]
+WantedBy=multi-user.target

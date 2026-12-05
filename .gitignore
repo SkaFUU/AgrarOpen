@@ -1,0 +1,53 @@
+# .gitignore fuer das oeffentliche Repo SkaFUU/AgrarOpen (Wurzel)
+# Ergaenzt app/.gitignore, app/android/.gitignore, desktop/.gitignore.
+
+# Interne Regeln und Team-Unterlagen – nie öffentlich
+CLAUDE.local.md
+CLAUDE.md
+docs/team/
+**/bericht-*.md
+
+# Echte Betriebsdaten
+prototyp/meine-felder.js
+**/echte-daten/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.agraropen-sicherung
+*.zip
+
+# Schlüssel, Passwörter, Zugangsdaten
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.der
+android-passwort.txt
+release-key*
+.env
+.env.*
+local.properties
+key.properties
+
+# Gebautes und Werkzeuge
+build/
+dist/
+node_modules/
+target/
+*.apk
+*.aab
+*.exe
+*.deb
+*.tar.gz
+*.tar.zst
+
+# Logs und Abzüge
+*.log
+logs/
+*.hprof
+screenshots/

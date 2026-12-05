@@ -1,0 +1,68 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "io.github.skafuu.agraropen"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "io.github.skafuu.agraropen"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        // kommen aus tools/build-android.mjs (Version aus app/package.json)
+        versionCode Integer.parseInt(System.getenv("AGRAROPEN_VERSION_CODE") ?: "1")
+        versionName System.getenv("AGRAROPEN_VERSION") ?: "0.0.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Unterschrift: Schlüssel liegt NUR am Veröffentlichungs-PC (%APPDATA%\AgrarOpen-Signierung\android.jks), nie im Repo.
+    // Updates der App gehen nur mit demselben Schlüssel – unbedingt sichern.
+    signingConfigs {
+        release {
+            if (System.getenv("AGRAROPEN_KEYSTORE")) {
+                storeFile file(System.getenv("AGRAROPEN_KEYSTORE"))
+                storePassword System.getenv("AGRAROPEN_KEYSTORE_PASS")
+                keyAlias "agraropen"
+                keyPassword System.getenv("AGRAROPEN_KEYSTORE_PASS")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (System.getenv("AGRAROPEN_KEYSTORE")) signingConfig signingConfigs.release
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

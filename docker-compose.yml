@@ -1,0 +1,21 @@
+# AgrarOpen Hof-Server mit Docker:
+#   docker compose up -d --build
+#   docker logs agraropen            → Hof-Code (Notweg)
+# Dann am Handy oder PC https://<Adresse dieses Rechners>:8443 öffnen und den Hof einrichten (erstes Gerät = Betriebsführer).
+# Aktualisieren: neuen Stand holen (git pull), dann wieder  docker compose up -d --build  – die Daten bleiben im Volume.
+services:
+  agraropen:
+    build: .
+    image: agraropen
+    container_name: agraropen
+    restart: unless-stopped
+    ports:
+      - "8443:8443"          # links ändern, wenn der Port am Rechner schon belegt ist
+    volumes:
+      - agraropen-daten:/data
+    environment:
+      TZ: Europe/Vienna
+      # AGRAROPEN_NAMES: hof.local   # weitere Namen fürs Zertifikat
+
+volumes:
+  agraropen-daten:

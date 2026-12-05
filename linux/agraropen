@@ -1,0 +1,26 @@
+#!/bin/sh
+# Zeigt Adresse des AgrarOpen Hof-Servers (neu: „Hof einrichten“) und den Hof-Code als Notweg:  sudo agraropen
+# Weitere Befehle: sudo agraropen log | neustart | stopp | start
+case "$1" in
+  log) exec journalctl -u agraropen -n 100 -f ;;
+  neustart|restart) exec systemctl restart agraropen ;;
+  stopp|stop) exec systemctl stop agraropen ;;
+  start) exec systemctl start agraropen ;;
+esac
+[ -f /etc/agraropen.conf ] && . /etc/agraropen.conf
+PORT=${AGRAROPEN_PORT:-8443}
+if systemctl is-active --quiet agraropen; then echo "Hof-Server läuft."; else echo "Hof-Server läuft NICHT – Grund: sudo agraropen log"; fi
+if [ -r /var/lib/agraropen/server.json ]; then
+  echo
+  # neuer Server: QR-Code mit der Adresse und „Hof einrichten“; sonst „Gerät hinzufügen“ – Hof-Code (mit QR-Code) als Notweg
+  AGRAROPEN_DATA=/var/lib/agraropen AGRAROPEN_PORT=$PORT /opt/agraropen/node --no-warnings /opt/agraropen/server.mjs --qr
+  echo
+  OTHER=""
+  for ip in $(hostname -I 2>/dev/null); do
+    case "$ip" in *:*|127.*|172.1[7-9].*) ;; *) OTHER="$OTHER https://$ip:$PORT" ;; esac
+  done
+  echo "  Alle Adressen:$OTHER"
+  echo
+else
+  echo "Adresse und Hof-Code (Notweg) sieht nur root:  sudo agraropen"
+fi

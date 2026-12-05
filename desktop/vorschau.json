@@ -1,0 +1,9 @@
+{
+  "productName": "AgrarOpen Vorschau",
+  "identifier": "io.github.skafuu.agraropen.vorschau",
+  "mainBinaryName": "agraropen-vorschau",
+  "bundle": {
+    "resources": [],
+    "windows": { "nsis": { "installMode": "currentUser", "languages": ["German"], "installerHooks": null } }
+  }
+}
