@@ -1,7 +1,7 @@
 // Lizenz: GNU AGPL-3.0 mit Zusatzbedingungen nach § 7 – Angaben überall gleich (LICENSE, Manifeste, NOTICES, Info-Seite)
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { COPYRIGHT, NAMENSNENNUNG, LIZENZ_SPDX, RELEASE_LIZENZ_ZEILE, SEITEN, NUTZUNGSBEDINGUNGEN_URL, DATENSCHUTZ_URL, LIZENZ_URL, ANLEITUNG_URL } from './lizenz';
+import { COPYRIGHT, NAMENSNENNUNG, LIZENZ_SPDX, RELEASE_LIZENZ_ZEILE, SEITEN, NUTZUNGSBEDINGUNGEN_URL, DATENSCHUTZ_URL, LIZENZ_URL, ANLEITUNG_URL, QUELLCODE_URL } from './lizenz';
 
 const root = new URL('../../../', import.meta.url);
 const read = (f: string) => readFileSync(new URL(f, root));
@@ -50,12 +50,18 @@ describe('Lizenz: AGPL-3.0-only mit § 7-Zusätzen', () => {
   });
   it('A19: feste Adressen auf mt-automation.at, alle an einer Stelle', () => {
     expect(SEITEN).toBe('https://www.mt-automation.at/agraropen/');
-    expect([ANLEITUNG_URL, NUTZUNGSBEDINGUNGEN_URL, DATENSCHUTZ_URL, LIZENZ_URL]).toEqual([
+    expect([ANLEITUNG_URL, NUTZUNGSBEDINGUNGEN_URL, DATENSCHUTZ_URL, LIZENZ_URL, QUELLCODE_URL]).toEqual([
       'https://www.mt-automation.at/agraropen/anleitung/', 'https://www.mt-automation.at/agraropen/nutzungsbedingungen',
-      'https://www.mt-automation.at/agraropen/datenschutz', 'https://www.mt-automation.at/agraropen/lizenz']);
+      'https://www.mt-automation.at/agraropen/datenschutz', 'https://www.mt-automation.at/agraropen/lizenz',
+      'https://www.mt-automation.at/agraropen/quellcode']);
     const ueber = read('app/src/views/setup/Ueber.svelte').toString('utf8');
-    for (const k of ['ANLEITUNG_URL', 'NUTZUNGSBEDINGUNGEN_URL', 'DATENSCHUTZ_URL', 'LIZENZ_URL']) expect(ueber, k).toContain(`href={${k}}`);
+    for (const k of ['ANLEITUNG_URL', 'NUTZUNGSBEDINGUNGEN_URL', 'DATENSCHUTZ_URL', 'LIZENZ_URL', 'QUELLCODE_URL']) expect(ueber, k).toContain(`href={${k}}`);
     expect(ueber).not.toMatch(/href="https?:/);   // keine Adresse von Hand
+  });
+  it('A17 Teil 3: Quellcode-Link (AGPL § 13) auf der Info-Seite, kein Verweis auf interne Berichte', () => {
+    const ueber = read('app/src/views/setup/Ueber.svelte').toString('utf8');
+    expect(ueber).toMatch(/<span>Quellcode<\/span>/);
+    expect(read('app/src/lib/lizenz.ts').toString('utf8')).not.toMatch(/docs\/team|bericht-/);
   });
   it('THIRD-PARTY-NOTICES liegt bei und nennt die App-Bibliotheken', () => {
     const t = read('THIRD-PARTY-NOTICES.md').toString('utf8');

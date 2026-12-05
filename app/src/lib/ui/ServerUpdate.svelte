@@ -4,6 +4,7 @@
   import Erkl from './Erkl.svelte';
   import { sync, serverUpdate, serverInfo, can, type UpdateState } from '../sync/sync.svelte';
   import { isNative, APP_VERSION, apkUrl, openExternal, newerApk } from '../native';
+  import { DOCKER_UPDATE, dockerVorImage } from '../dockerUpdate';
 
   let st = $state<UpdateState | null>(null), err = $state(''), wait = $state<'' | 'check' | 'install' | 'done' | 'slow'>('');
   // Handy-App: die App-Dateien stecken in der APK – ein Update des Hof-Servers ändert sie nicht
@@ -33,6 +34,16 @@
       } catch { /* startet gerade neu */ }
       if (Date.now() - t0 > 4 * 60_000) wait = 'slow';
     }
+  }
+  let kopiert = $state(false);
+  async function kopieren() {
+    try { await navigator.clipboard.writeText(DOCKER_UPDATE); }
+    catch {   // ohne Zwischenablage-Schnittstelle (ältere Browser): über ein unsichtbares Textfeld
+      const t = Object.assign(document.createElement('textarea'), { value:DOCKER_UPDATE });
+      t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+      try { document.execCommand('copy'); } finally { t.remove(); }
+    }
+    kopiert = true; setTimeout(() => kopiert = false, 2500);
   }
   const when = (iso: string) => iso ? new Date(iso).toLocaleString('de-AT', { dateStyle:'short', timeStyle:'short' }) : 'noch nie';
 </script>
@@ -64,7 +75,13 @@
         <div class="btnrow"><button class="cta sm" onclick={install}><Icon name="import" /> Jetzt aktualisieren</button></div>
         <p class="muted" style="font-size:12.5px">Die Daten bleiben erhalten. Der Hof-Server ist dabei etwa eine Minute nicht erreichbar.{st.kind === 'windows' && !st.service ? ' Am Server-PC fragt Windows einmal nach (Administrator).' : ''}</p>
       {:else if st.kind === 'docker'}
-        <p class="muted" style="font-size:12.5px">Docker: am Server <code>git pull</code> und <code>docker compose up -d --build</code> – die Daten bleiben im Volume.</p>
+        <!-- Docker: nie die Datei im Container tauschen (canInstall ist dort immer false) – neues Image holen, Daten bleiben im Volume -->
+        {#if dockerVorImage(st.current)}
+          <!-- bis 0.1.30 gab es kein fertiges Image: die alte docker-compose.yml baut mit „build: .“, pull holt dann nichts -->
+          <p class="muted" style="font-size:12.5px"><b>Einmalig zuerst:</b> die neue <code>docker-compose.yml</code> aus dem Release {st.latest} herunterladen und die alte im <b>selben Ordner</b> damit ersetzen (der Ordner gehört zu den Daten). Ab dann reicht der Befehl unten.</p>
+        {/if}
+        <p class="muted" style="font-size:12.5px">Docker: am Server im Ordner mit der <code>docker-compose.yml</code> ausführen – die Daten bleiben im Volume:</p>
+        <div class="cmd"><code>{DOCKER_UPDATE}</code><button class="sm" onclick={kopieren}><Icon name="check" cls="s" /> {kopiert ? 'Kopiert' : 'Kopieren'}</button></div>
       {:else}
         <p class="muted" style="font-size:12.5px">Dieser Hof-Server läuft aus dem Quellcode (Entwicklung) und wird nicht über die App aktualisiert.</p>
       {/if}
@@ -78,3 +95,8 @@
 {:else if err}
   <p class="muted" style="font-size:12.5px">Update-Stand nicht abrufbar: {err}</p>
 {/if}
+
+<style>
+  .cmd { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .cmd code { font-size:12.5px; padding:6px 8px; border-radius:6px; background:var(--bg); border:1px solid var(--line); overflow-wrap:anywhere; }
+</style>

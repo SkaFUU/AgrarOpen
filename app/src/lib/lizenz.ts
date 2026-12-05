@@ -8,11 +8,13 @@ export const LIZENZ_SPDX = 'AGPL-3.0-only';
 export const NAMENSNENNUNG = `AgrarOpen – © 2026 ${RECHTEINHABER}`;
 /** Zeile im Text jedes GitHub-Release */
 export const RELEASE_LIZENZ_ZEILE = 'Lizenz: GNU AGPL-3.0 mit Zusatzbedingungen nach § 7 (siehe LICENSE). Fremdlizenzen: THIRD-PARTY-NOTICES.';
-/** Feste Adressen (A19): Die App verlinkt nur auf mt-automation.at, dort leiten die Seiten auf den jeweils aktuellen Ort weiter
- *  (heute GitHub Pages von AgrarOpen, Quelle docs/seiten). So bricht kein Link in installierten Apps, wenn die Seiten
- *  umziehen (Umbenennen des Repos). Alle Adressen stehen nur hier; Seitenliste für mt-automation.at: docs/team/bericht-A19.md. */
+/** Feste Adressen: Die App verlinkt nur auf mt-automation.at. Nutzungsbedingungen und Datenschutz liegen dort selbst
+ *  (Quelle docs/seiten), Anleitung, Lizenz und Quellcode leiten auf den jeweils aktuellen Ort weiter. So bricht kein Link
+ *  in installierten Apps, wenn Seiten umziehen. Alle Adressen stehen nur hier. */
 export const SEITEN = 'https://www.mt-automation.at/agraropen/';
 export const NUTZUNGSBEDINGUNGEN_URL = SEITEN + 'nutzungsbedingungen', DATENSCHUTZ_URL = SEITEN + 'datenschutz';
+/** Quellcode (AGPL § 13: Pflicht für alle, die AgrarOpen übers Netz nutzen, also auch im Hof-Server-Web) → github.com/SkaFUU/AgrarOpen */
+export const QUELLCODE_URL = SEITEN + 'quellcode';
 /** Lizenzbedingungen online (der Text liegt auch der App bei, LIZENZ_DATEI) */
 export const LIZENZ_URL = SEITEN + 'lizenz';
 /** Online-Anleitung (A15, Quelle docs/anleitung). kapitel z. B. 'heute.html#die-doku-ampel' – die Weiterleitung auf

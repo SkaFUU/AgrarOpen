@@ -18,7 +18,7 @@ describe('Link „Anleitung“', () => {
     expect(ANLEITUNG_URL.startsWith(SEITEN)).toBe(true);
   });
   it('die Adresse steht nur in lib/lizenz.ts', () => {
-    const treffer = dateien(SRC).filter(f => /AgrarOpen-Releases\/anleitung|['"`]anleitung\//.test(fs.readFileSync(f, 'utf8')));
+    const treffer = dateien(SRC).filter(f => /github\.io\/AgrarOpen\/anleitung|['"`]anleitung\//.test(fs.readFileSync(f, 'utf8')));
     expect(treffer.map(f => path.relative(SRC, f).replace(/\\/g, '/'))).toEqual(['lib/lizenz.ts']);
   });
   it('A19: keine Pages-Adresse und keine github.com-Seite mehr als Link in der App', () => {

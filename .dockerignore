@@ -1,6 +1,12 @@
 **/node_modules
 build
 app/dist
+app/android
+app/test-results
 .git
-prototyp/meine-felder.js
+desktop
+docs
+store
+windows
+prototyp
 *.sqlite3

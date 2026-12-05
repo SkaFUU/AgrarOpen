@@ -6,7 +6,7 @@
   import { tick } from 'svelte';
   import Icon from '../../lib/ui/Icon.svelte';
   import { APP_VERSION } from '../../lib/native';
-  import { COPYRIGHT, NAMENSNENNUNG, LIZENZ_DATEI, HINWEISE_DATEI, NUTZUNGSBEDINGUNGEN_URL, DATENSCHUTZ_URL, ANLEITUNG_URL, LIZENZ_URL } from '../../lib/lizenz';
+  import { COPYRIGHT, NAMENSNENNUNG, LIZENZ_DATEI, HINWEISE_DATEI, NUTZUNGSBEDINGUNGEN_URL, DATENSCHUTZ_URL, ANLEITUNG_URL, LIZENZ_URL, QUELLCODE_URL } from '../../lib/lizenz';
   /** Adresse ohne https:// – offline als Text lesbar */
   const kurz = (u: string) => u.replace(/^https:\/\//, '');
 
@@ -31,7 +31,9 @@
     GNU Affero General Public License Version 3 mit Zusatzbedingungen nach § 7: Diese Namensnennung muss erhalten bleiben,
     geänderte Versionen tragen einen anderen Namen, Name und Logo sind nicht mitlizenziert. Den vollen Text zeigt
     „Lizenzbedingungen“ (Datei LICENSE).</p>
-  <!-- Anleitung, Nutzungsbedingungen, Datenschutz und Lizenz liegen online (feste Adressen, lib/lizenz.ts); die Adresse steht als Text daneben (offline lesbar) -->
+  <!-- Anleitung, Nutzungsbedingungen, Datenschutz, Lizenz und Quellcode liegen online (feste Adressen, lib/lizenz.ts); die Adresse steht als Text daneben (offline lesbar).
+       Quellcode: AGPL § 13 – muss hier stehen, auch in der Web-App am Hof-Server -->
+  <div class="crow"><span>Quellcode</span><span class="url"><a href={QUELLCODE_URL} target="_blank" rel="noopener">{kurz(QUELLCODE_URL)}</a></span></div>
   <div class="crow"><span>Anleitung</span><span class="url"><a href={ANLEITUNG_URL} target="_blank" rel="noopener">{kurz(ANLEITUNG_URL)}</a></span></div>
   <div class="crow"><span>Nutzungsbedingungen</span><span class="url"><a href={NUTZUNGSBEDINGUNGEN_URL} target="_blank" rel="noopener">{kurz(NUTZUNGSBEDINGUNGEN_URL)}</a></span></div>
   <div class="crow"><span>Datenschutz</span><span class="url"><a href={DATENSCHUTZ_URL} target="_blank" rel="noopener">{kurz(DATENSCHUTZ_URL)}</a></span></div>

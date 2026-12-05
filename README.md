@@ -5,7 +5,7 @@ am Handy, am PC und mit einem eigenen Hof-Server im Betrieb. Deine Daten bleiben
 
 **Open Source (AGPL-3.0)** · © 2026 Michael Thallmayer (MT-Automation)
 
-- **Herunterladen:** [Releases](https://github.com/SkaFUU/AgrarOpen/releases/latest) (Windows, Linux, Android, Hof-Server, Proxmox)
+- **Herunterladen:** [Releases](https://github.com/SkaFUU/AgrarOpen/releases/latest) (Windows, Linux, Android, Hof-Server, Proxmox, Docker)
 - **Anleitung:** [www.mt-automation.at/agraropen/anleitung/](https://www.mt-automation.at/agraropen/anleitung/)
 - **Nutzungsbedingungen und Datenschutz:** [Nutzungsbedingungen](https://www.mt-automation.at/agraropen/nutzungsbedingungen) · [Datenschutz](https://www.mt-automation.at/agraropen/datenschutz)
 - **Fehler melden, Wünsche:** [Issues](https://github.com/SkaFUU/AgrarOpen/issues)
@@ -19,8 +19,26 @@ Kurz, Einzelheiten in der [Anleitung](https://www.mt-automation.at/agraropen/anl
 - **Windows:** `AgrarOpen-<Version>-Setup.exe` aus dem neuesten Release.
 - **Linux (Ubuntu 24.04, Debian 13):** `AgrarOpen-<Version>-amd64.deb`; nur Hof-Server: `agraropen-<Version>-linux-x64.tar.gz`.
 - **Android:** `AgrarOpen-<Version>.apk`.
+- **Hof-Server mit Docker:** siehe unten.
 
 Updates sind signiert. Hof-Server und Programme prüfen die Signatur vor jedem Update.
+
+## Mit Docker
+
+Fertiges Image `ghcr.io/skafuu/agraropen` für linux/amd64 und linux/arm64 (Raspberry Pi):
+
+1. [docker-compose.yml](https://github.com/SkaFUU/AgrarOpen/releases/latest/download/docker-compose.yml) in einen leeren Ordner laden.
+2. Darin `AGRAROPEN_NAMES` auf die Adresse des Rechners setzen (z. B. `192.168.1.20`) – für Zertifikat und QR-Code.
+3. `docker compose up -d`, dann zeigt `docker logs agraropen` Adresse und Hof-Code.
+
+- **Port ändern:** bei `ports` beide Zahlen ändern (z. B. `"9443:9443"`) und `AGRAROPEN_PORT: 9443` setzen.
+- **Aktualisieren:** `docker compose pull && docker compose up -d` – die Daten bleiben im Volume.
+- **Sichern:** Die Daten liegen im Volume `<Ordner>_agraropen-daten`. Mit `docker compose stop` anhalten, dann
+  `docker run --rm --user root -v <Ordner>_agraropen-daten:/data -v "$PWD":/sicherung ghcr.io/skafuu/agraropen tar czf /sicherung/agraropen-daten.tar.gz -C /data .`
+  und `docker compose start`.
+- Im normalen Docker-Netz findet die Handy-App den Hof-Server nicht von selbst: mit „QR-Code scannen“ verbinden,
+  oder unter Linux `network_mode: host` einschalten.
+- Selbst bauen: in der `docker-compose.yml` statt `image:` die Zeile `build: .` verwenden.
 
 ## Lizenz
 

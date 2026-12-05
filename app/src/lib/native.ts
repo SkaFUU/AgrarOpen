@@ -42,7 +42,7 @@ declare const __APP_VERSION__: string;
 export const APP_VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '0.0.0';
 
 /** Neue APK im Browser des Handys herunterladen – Android installiert sie dann über die alte (gleicher Schlüssel, Daten bleiben) */
-export const apkUrl = (version: string, name: string) => `https://github.com/SkaFUU/AgrarOpen-Releases/releases/download/v${version}/${name}`;
+export const apkUrl = (version: string, name: string) => `https://github.com/SkaFUU/AgrarOpen/releases/download/v${version}/${name}`;
 /** a neuer als b? (1.2.10 > 1.2.9) */
 function newer(a: string, b: string) {
   const x = a.split('.').map(Number), y = b.split('.').map(Number);

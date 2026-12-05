@@ -62,6 +62,11 @@ function addrs() {
   const rank = (ip: string) => (priv(ip) ? 2 : 0) - (ip.startsWith('192.168.56.') ? 1 : 0);
   return use.sort((a, b) => rank(b.ip) - rank(a.ip)).map(a => a.ip);
 }
+/** Weitere Namen/Adressen des Rechners (AGRAROPEN_NAMES, mit Komma getrennt): kommen ins Zertifikat. In Docker sind sie die
+ *  einzigen brauchbaren Adressen (die eigenen sind nur Container-Adressen) – dort stehen sie auch im QR-Code. */
+const NAMES = (process.env.AGRAROPEN_NAMES ?? '').split(',').map(s => s.trim()).filter(Boolean);
+/** Adressen fürs Verbinden (QR-Code, Anzeige in der App) */
+const ownAddrs = () => docker ? NAMES.filter(a => /^[\d.]+$|^[a-z0-9.-]+$/i.test(a) && a.toLowerCase() !== 'localhost') : addrs();
 /** Fingerabdruck des Server-Schlüssels (SHA-256 des öffentlichen Schlüssels, base64url) – steht im QR-Code */
 const pinOf = (pem: string) => crypto.createHash('sha256').update(crypto.createPublicKey(pem).export({ type:'spki', format:'der' })).digest('base64url');
 const host = (ip: string) => `https://${ip}${PORT === 443 ? '' : ':' + PORT}`;
@@ -95,9 +100,9 @@ fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2));
 
 // Zertifikat (selbst ausgestellt) – der Browser fragt beim ersten Mal nach. Die Handy-App vertraut ihm über den Fingerabdruck im QR-Code,
 // darum gilt es 10 Jahre (früher 30 Tage → wird einmal ersetzt). Kein öffentliches Zertifikat, also gilt die 398-Tage-Grenze der Browser nicht.
-// AGRAROPEN_NAMES: weitere Namen/Adressen fürs Zertifikat, mit Komma getrennt (z. B. in Docker der Name des Rechners)
+// AGRAROPEN_NAMES: weitere Namen/Adressen fürs Zertifikat (in Docker die Adresse des Rechners, siehe NAMES)
 try { if (new crypto.X509Certificate(fs.readFileSync(certFile)).validToDate.getTime() < Date.now() + 365 * 864e5) fs.rmSync(certFile); } catch { }
-const names = ['localhost', os.hostname(), ...(process.env.AGRAROPEN_NAMES ?? '').split(',').map(s => s.trim()).filter(Boolean)];
+const names = ['localhost', os.hostname(), ...NAMES];
 const pem: string = await getCertificate(certDir, 'AgrarOpen Hof-Server', names, 3650);
 const pin = pinOf(pem);
 
@@ -156,7 +161,7 @@ function info() {
 }
 /** Verbinden per QR-Code: je Adresse der Link mit Hof-Code und Fingerabdruck, dazu der QR-Code als 0/1-Zeilen (für das Windows-Symbol-Programm) */
 function pairing(want: string[]) {
-  const list = (want.length ? want.filter(a => /^[\d.]+$|^[a-z0-9.-]+$/i.test(a)) : docker ? [] : addrs()).slice(0, 8);
+  const list = (want.length ? want.filter(a => /^[\d.]+$|^[a-z0-9.-]+$/i.test(a)) : ownAddrs()).slice(0, 8);
   return { code:cfg.code, pin, port:PORT, items:list.map(a => { const link = pairLink(host(a), cfg.code, pin); return { addr:host(a), link, qr:qrRows(link) }; }) };
 }
 
@@ -245,7 +250,7 @@ async function handle(req: IncomingMessage, res: ServerResponse, local = false) 
     if (url.pathname === '/api/info') {
       // Am Server-PC selbst bekommt die App den Hof-Code gleich mit – aber nur die eigene Seite, keine fremde
       const own = local && (!req.headers.origin || OWN.some(h => req.headers.origin === 'http://' + h));
-      return send(res, 200, own ? { ...info(), code:cfg.code, local:true, addrs:docker ? [] : addrs().map(host) } : info());
+      return send(res, 200, own ? { ...info(), code:cfg.code, local:true, addrs:ownAddrs().map(host) } : info());
     }
     if (url.pathname === '/api/pair') {   // nur am Server-PC selbst (Symbol-Programm, „Andere Geräte verbinden“)
       if (!local || req.headers.origin) return send(res, 403, { error:'nur am Server-PC' });
@@ -335,8 +340,10 @@ http.createServer((req, res) => { handle(req, res, true); }).on('error', busy(LO
 https.createServer({ key:pem, cert:pem }, (req, res) => { handle(req, res); }).on('error', busy(PORT)).listen(PORT, () => {
   const ips = addrs();
   console.log(`\nAgrarOpen Hof-Server ${VERSION} läuft.`);
-  if (docker) console.log(`  Im Heimnetz:  https://<Adresse dieses Rechners>:<Port aus docker-compose.yml, üblich 8443>`);
-  else {
+  if (docker) {
+    for (const a of ownAddrs()) console.log(`  Im Heimnetz:  ${host(a)}`);
+    if (!ownAddrs().length) console.log(`  Im Heimnetz:  https://<Adresse dieses Rechners>:${PORT}  (Adresse in docker-compose.yml bei AGRAROPEN_NAMES eintragen – dann passt das Zertifikat und sie steht im QR-Code)`);
+  } else {
     console.log(`  Am PC:        http://127.0.0.1:${LOCAL}`);
     for (const ip of ips) console.log(`  Im Heimnetz:  ${host(ip)}`);
   }
@@ -345,6 +352,6 @@ https.createServer({ key:pem, cert:pem }, (req, res) => { handle(req, res); }).o
   console.log(`  Daten:        ${DATA}\n`);
   // Im Konsolenfenster gleich den QR-Code zum Scannen (nicht ins Protokoll des Windows-Programms oder des Systemdiensts)
   if (process.stdout.isTTY && ips[0]) console.log(konsolenText(host(ips[0]), cfg.code, pin, unberuehrt(q)) + '\n');
-  // Die Handy-App findet den Hof-Server von selbst (in Docker kommen Rundrufe meist nicht an – dort QR-Code)
+  // Die Handy-App findet den Hof-Server von selbst (in Docker nur mit network_mode: host – im Bridge-Netz kommen Rundrufe nicht an, dort QR-Code)
   startDiscovery(() => { const i = info(); return { id:i.id, name:i.name, port:PORT, pin, release:VERSION }; });
 });

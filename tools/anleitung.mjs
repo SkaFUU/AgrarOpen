@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DATENSCHUTZ_URL, NUTZUNGSBEDINGUNGEN_URL, QUELLCODE_URL } from '../app/src/lib/lizenz.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const QUELLE = path.join(root, 'docs', 'anleitung');
@@ -193,7 +194,7 @@ ${menue}
 <main>
 ${inhalt}
 ${blaettern}
-<footer>Anleitung für AgrarOpen ${esc(stand)} · <a href="../index.html">Startseite</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="https://www.mt-automation.at/impressum.html">Impressum</a></footer>
+<footer>Anleitung für AgrarOpen ${esc(stand)} · <a href="../index.html">Startseite</a> · <a href="${DATENSCHUTZ_URL}">Datenschutz</a> · <a href="${NUTZUNGSBEDINGUNGEN_URL}">Nutzungsbedingungen</a> · <a href="${QUELLCODE_URL}">Quellcode</a> · <a href="https://www.mt-automation.at/impressum.html">Impressum</a></footer>
 </main>
 </div>
 <script src="suche.js"></script>

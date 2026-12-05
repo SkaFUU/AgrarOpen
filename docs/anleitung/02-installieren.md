@@ -1,7 +1,7 @@
 # Installieren
 <!-- kurz: Handy (APK), Windows, Linux und der Hof-Server auf Proxmox oder Linux. -->
 
-Alle Dateien gibt es bei den [Releases auf GitHub](https://github.com/SkaFUU/AgrarOpen-Releases/releases/latest). Dort steht bei jeder Version, welche Datei wofür ist. Wähle immer die neueste Version.
+Alle Dateien gibt es bei den [Releases auf GitHub](https://github.com/SkaFUU/AgrarOpen/releases/latest). Dort steht bei jeder Version, welche Datei wofür ist. Wähle immer die neueste Version.
 
 | Gerät | Datei |
 |---|---|
@@ -10,12 +10,13 @@ Alle Dateien gibt es bei den [Releases auf GitHub](https://github.com/SkaFUU/Agr
 | Linux-PC (Ubuntu 24.04, Debian 13 oder neuer) | `AgrarOpen-<Version>-amd64.deb` |
 | Nur Hof-Server auf Linux oder Raspberry Pi | `agraropen-<Version>-linux-x64.tar.gz` bzw. `-linux-arm64.tar.gz` |
 | Nur Hof-Server auf Proxmox | ein Befehl, siehe unten |
+| Nur Hof-Server mit Docker | `docker-compose.yml`, siehe unten |
 
 Die Datei `AgrarOpen-Altprogramm-<Version>.exe` brauchst du nicht. Sie ist nur für alte Windows-Installationen da.
 
 ## Handy (Android)
 
-1. Am Handy die [Release-Seite](https://github.com/SkaFUU/AgrarOpen-Releases/releases/latest) öffnen und die Datei `AgrarOpen-<Version>.apk` tippen. Das Handy lädt sie herunter.
+1. Am Handy die [Release-Seite](https://github.com/SkaFUU/AgrarOpen/releases/latest) öffnen und die Datei `AgrarOpen-<Version>.apk` tippen. Das Handy lädt sie herunter.
 2. Die heruntergeladene Datei öffnen.
 3. Beim ersten Mal fragt Android, ob der Browser (bzw. der Datei-Manager) Apps installieren darf. Das heißt je nach Handy „Unbekannte Apps installieren“ oder „Aus dieser Quelle installieren“. Einmal erlauben und zurück.
 4. „Installieren“ tippen. Danach „Öffnen“.
@@ -52,7 +53,7 @@ Der Hof-Server soll auf einem Rechner laufen, der immer an ist und im Heimnetz h
 In Proxmox links den Knoten wählen, dann *Shell* öffnen und diesen Befehl einfügen:
 
 ```
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/SkaFUU/AgrarOpen-Releases/main/proxmox.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/SkaFUU/AgrarOpen/main/proxmox.sh)"
 ```
 
 Das Skript stellt ein paar Fragen. Enter nimmt jeweils den Vorschlag in eckigen Klammern:
@@ -83,6 +84,45 @@ sudo agraropen
 ```
 
 Der Hof-Server läuft dann als Dienst und startet mit dem Rechner. `sudo agraropen` zeigt die Adresse.
+
+### Mit Docker
+
+Für Rechner mit Docker (Linux, NAS, Raspberry Pi). Das fertige Image `ghcr.io/skafuu/agraropen` gibt es für normale PCs und für den Raspberry Pi (linux/amd64 und linux/arm64).
+
+1. Einen Ordner anlegen, zum Beispiel `agraropen`, und die [docker-compose.yml](https://github.com/SkaFUU/AgrarOpen/releases/latest/download/docker-compose.yml) hineinladen.
+2. In der Datei bei `AGRAROPEN_NAMES` die Adresse dieses Rechners eintragen (Zeile einschalten, also das `#` davor löschen), zum Beispiel `AGRAROPEN_NAMES: 192.168.1.20`. Dann passt das Zertifikat und die Adresse steht im QR-Code.
+3. Im Ordner starten:
+
+```
+docker compose up -d
+docker logs agraropen
+```
+
+`docker logs agraropen` zeigt die Adresse und den Hof-Code. Die Daten liegen im Docker-Volume `agraropen-daten`.
+
+**Port ändern:** Ist Port 8443 schon belegt, in der `docker-compose.yml` beide Zahlen bei `ports` ändern (zum Beispiel `"9443:9443"`) und die Zeile `AGRAROPEN_PORT: 9443` einschalten.
+
+**Handy findet den Hof-Server nicht von selbst:** Im normalen Docker-Netz kommt die Suche der Handy-App nicht an. Verbinde das Handy dann mit „QR-Code scannen“ oder gib die Adresse ein. Unter Linux kannst du stattdessen `network_mode: host` einschalten (steht in der Datei), dann findet die App ihn auch so.
+
+**Aktualisieren:** Im Ordner mit der `docker-compose.yml`:
+
+```
+docker compose pull && docker compose up -d
+```
+
+Die App zeigt diesen Befehl auch an, wenn es eine neue Version gibt. Die Daten bleiben im Volume.
+
+Hast du den Hof-Server früher selbst mit `docker compose up -d --build` gebaut, dann lege die neue `docker-compose.yml` aus dem Release in **denselben Ordner**. Der Ordnername gehört zum Namen des Daten-Volumes. Danach wie oben aktualisieren.
+
+**Sichern:** Den Hof-Server kurz anhalten und das Volume in eine Datei packen:
+
+```
+docker compose stop
+docker run --rm --user root -v agraropen_agraropen-daten:/data -v "$PWD":/sicherung ghcr.io/skafuu/agraropen tar czf /sicherung/agraropen-daten.tar.gz -C /data .
+docker compose start
+```
+
+Der Name des Volumes beginnt mit dem Namen des Ordners (hier `agraropen_`). `docker volume ls` zeigt den genauen Namen. Zurückspielen geht genauso, nur mit `tar xzf /sicherung/agraropen-daten.tar.gz -C /data` (bei angehaltenem Hof-Server).
 
 ### Windows-PC als Hof-Server
 

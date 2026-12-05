@@ -61,7 +61,7 @@
         </div>
         <p class="muted" style="font-size:12.5px">Gilt einmal{rest !== null ? ', ' + restText(rest) : ''}. Das Gerät meldet sich damit als „{invite.name}“ ({ROLE_NAMES[invite.role]}) an.</p>
       {:else if code}
-        <!-- ohne Adresse im Heimnetz (z. B. Docker) gibt es keinen QR-Code – der Code zum Eintippen gilt trotzdem -->
+        <!-- ohne Adresse im Heimnetz (z. B. Docker ohne AGRAROPEN_NAMES) gibt es keinen QR-Code – der Code zum Eintippen gilt trotzdem -->
         <div class="code"><span class="muted">Code zum Eintippen (am neuen Gerät unter „Mit dem Hof-Server verbinden“)</span><b class="num">{code}</b></div>
         <p class="muted" style="font-size:12.5px">Gilt einmal{rest !== null ? ', ' + restText(rest) : ''}. Das Gerät meldet sich damit als „{invite.name}“ ({ROLE_NAMES[invite.role]}) an.</p>
       {/if}

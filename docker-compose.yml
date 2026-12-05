@@ -1,21 +1,34 @@
-# AgrarOpen Hof-Server mit Docker:
-#   docker compose up -d --build
-#   docker logs agraropen            → Hof-Code (Notweg)
+# AgrarOpen Hof-Server mit Docker – nur diese Datei wird gebraucht (fertiges Image, linux/amd64 und linux/arm64):
+#   docker compose up -d
+#   docker logs agraropen            → Adresse und Hof-Code (Notweg)
 # Dann am Handy oder PC https://<Adresse dieses Rechners>:8443 öffnen und den Hof einrichten (erstes Gerät = Betriebsführer).
-# Aktualisieren: neuen Stand holen (git pull), dann wieder  docker compose up -d --build  – die Daten bleiben im Volume.
+# Aktualisieren:  docker compose pull && docker compose up -d   – die Daten bleiben im Volume.
+# Sichern: siehe Anleitung „Mit Docker“ (Volume agraropen-daten).
 services:
   agraropen:
-    build: .
-    image: agraropen
+    image: ghcr.io/skafuu/agraropen:latest
+    # Selbst aus dem Quellcode bauen (im Ordner mit dem Quellcode): die Zeile „image:“ oben auskommentieren,
+    # „build: .“ einschalten und  docker compose up -d --build
+    # build: .
     container_name: agraropen
     restart: unless-stopped
     ports:
-      - "8443:8443"          # links ändern, wenn der Port am Rechner schon belegt ist
+      - "8443:8443"
+    # Anderer Port (z. B. 9443, wenn 8443 schon belegt ist): BEIDE Zahlen oben ändern ("9443:9443")
+    # und unten AGRAROPEN_PORT: 9443 einschalten – sonst stimmt die Adresse im QR-Code nicht.
+    #
+    # Hof-Suche im Heimnetz: Im normalen Docker-Netz kommen die Rundrufe der Handy-App nicht an – dann am Handy
+    # „QR-Code scannen“ oder die Adresse eingeben. Soll die Handy-App den Hof-Server von selbst finden (nur Linux),
+    # „ports:“ oben auskommentieren und stattdessen:
+    # network_mode: host
     volumes:
       - agraropen-daten:/data
     environment:
       TZ: Europe/Vienna
-      # AGRAROPEN_NAMES: hof.local   # weitere Namen fürs Zertifikat
+      # AGRAROPEN_PORT: 9443
+      # Adresse dieses Rechners im LAN (IP und/oder Name), damit das Zertifikat passt und Handys sie im QR-Code bekommen.
+      # Im Container sieht AgrarOpen nur die Container-Adresse, deshalb hier eintragen, z. B.:
+      # AGRAROPEN_NAMES: 192.168.1.20,hof.local
 
 volumes:
   agraropen-daten:

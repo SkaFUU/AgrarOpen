@@ -8,7 +8,7 @@ Alles Genaue steht in diesen Seiten:
 - [Datenschutzerklärung](../datenschutz.html)
 - [Nutzungsbedingungen](../nutzungsbedingungen.html)
 - [Impressum](https://www.mt-automation.at/impressum.html)
-- [Lizenzbedingungen](https://github.com/SkaFUU/AgrarOpen-Releases/blob/main/LICENSE) und [Lizenzen der verwendeten Bibliotheken, Daten und Dienste](https://github.com/SkaFUU/AgrarOpen-Releases/blob/main/THIRD-PARTY-NOTICES.md)
+- [Lizenzbedingungen](https://github.com/SkaFUU/AgrarOpen/blob/main/LICENSE) und [Lizenzen der verwendeten Bibliotheken, Daten und Dienste](https://github.com/SkaFUU/AgrarOpen/blob/main/THIRD-PARTY-NOTICES.md)
 
 ## Datenquellen
 

@@ -1,5 +1,5 @@
 // Updates für den Hof-Server: nachsehen, prüfen, herunterladen.
-// Neue Versionen liegen als GitHub-Release in SkaFUU/AgrarOpen-Releases. Dazu gehört agraropen-update.json
+// Neue Versionen liegen als GitHub-Release in SkaFUU/AgrarOpen. Dazu gehört agraropen-update.json
 // (Version, Dateien mit Prüfsumme), signiert mit dem geheimen Schlüssel des Herausgebers (tools/release.mjs).
 // Angenommen wird nur, was zur Signatur mit dem öffentlichen Schlüssel unten passt.
 import crypto from 'node:crypto';
@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const GITHUB = 'https://github.com/SkaFUU/AgrarOpen-Releases/releases/';
+const GITHUB = 'https://github.com/SkaFUU/AgrarOpen/releases/';
 /** Zum Testen: AGRAROPEN_UPDATES = eigener Ordner im Web, in dem Manifest, Signatur und Dateien liegen */
 const TEST = process.env.AGRAROPEN_UPDATES;
 const PUBLIC_KEY = 'MCowBQYDK2VwAyEAMVK/Azf423Ams9M88BR/uSX5o4o61u9yyRhelX4teC0=';
@@ -36,7 +36,7 @@ export function verify(json: Buffer, sig: string, key = PUBLIC_KEY) {
 }
 
 const UA = { 'user-agent':'AgrarOpen-Hof-Server' };
-const REPO = 'SkaFUU/AgrarOpen-Releases';
+const REPO = 'SkaFUU/AgrarOpen';
 /**
  * Datei aus dem Release holen (version null = neueste). Erst der normale Download-Link von github.com;
  * klemmt der (kommt vor: 504 über Stunden), dann derselbe Inhalt über die GitHub-API.

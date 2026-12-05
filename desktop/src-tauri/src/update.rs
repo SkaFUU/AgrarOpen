@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 use tauri::{AppHandle, Manager};
 
-const REPO: &str = "SkaFUU/AgrarOpen-Releases";
+const REPO: &str = "SkaFUU/AgrarOpen";
 /// Öffentlicher Schlüssel (SPKI, Ed25519) – derselbe wie in server/update.ts
 const PUBLIC_KEY: &str = "MCowBQYDK2VwAyEAMVK/Azf423Ams9M88BR/uSX5o4o61u9yyRhelX4teC0=";
 #[cfg(windows)]

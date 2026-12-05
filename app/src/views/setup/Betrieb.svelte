@@ -116,7 +116,7 @@
       <!-- falsche Reihenfolge: App neuer als der Hof-Server → neue Funktionen gesperrt, bis er aktualisiert ist -->
       <div class="note w alt"><Icon name="warn" cls="s" /><span><b>Hof-Server ist älter als diese App – bitte zuerst den Hof-Server aktualisieren.</b>
         <span class="muted">So geht’s: unten bei „Version des Hof-Servers“ auf „Nach Updates suchen“ und dann „Jetzt aktualisieren“ (nur Betriebsführer).
-        Docker oder Quellcode: am Server selbst aktualisieren. Bis dahin sind neuere Funktionen gesperrt{sperrKlammer(sync.schema)};
+        Docker: am Server <code>docker compose pull && docker compose up -d</code>; aus dem Quellcode: am Server selbst aktualisieren. Bis dahin sind neuere Funktionen gesperrt{sperrKlammer(sync.schema)};
         was dieses Gerät einträgt, bleibt hier gespeichert und wird danach nachgeholt.</span></span></div>
     {/if}
     <div class="panel">
