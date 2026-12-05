@@ -2,6 +2,7 @@
   // Version des Hof-Servers und Update auf Knopfdruck (Einrichten → Geräte & Hof-Server)
   import Icon from './Icon.svelte';
   import Erkl from './Erkl.svelte';
+  import Notizen from './Notizen.svelte';
   import { sync, serverUpdate, serverInfo, can, type UpdateState } from '../sync/sync.svelte';
   import { isNative, APP_VERSION, apkUrl, openExternal, newerApk } from '../native';
   import { DOCKER_UPDATE, dockerVorImage } from '../dockerUpdate';
@@ -66,9 +67,10 @@
         {st.busy === 'download' ? 'Update wird heruntergeladen und geprüft …' : 'Update wird installiert, der Hof-Server startet gleich neu …'}
         {#if st.service} Das AgrarOpen-Fenster am Server-PC schließt sich dabei.{:else if st.kind === 'windows'} Am Server-PC fragt Windows einmal nach – mit <b>Ja</b> bestätigen.{/if}
       </span></div>
-      {#if wait === 'slow'}<p class="muted" style="font-size:12.5px">Dauert länger als üblich. Am Server-PC nachsehen (Symbol neben der Uhr → Protokoll anzeigen) bzw. unter Linux <code>sudo agraropen log</code>.</p>{/if}
+      {#if wait === 'slow'}<p class="muted" style="font-size:12.5px">Dauert länger als üblich. Am Server-PC die Datei <code>server.log</code> im Datenordner ansehen{st.service ? ' (C:\\ProgramData\\AgrarOpen\\Server)' : ''} bzw. unter Linux <code>sudo agraropen log</code>.</p>{/if}
     {:else if st.available}
-      <div class="note"><Icon name="import" cls="s" /><span><b>Neue Version {st.latest}</b>{st.date ? ` vom ${new Date(st.date).toLocaleDateString('de-AT')}` : ''}{st.notes ? ' – ' + st.notes : ''}</span></div>
+      <div class="note"><Icon name="import" cls="s" /><span><b>Neue Version {st.latest}</b>{st.date ? ` vom ${new Date(st.date).toLocaleDateString('de-AT')}` : ''}</span></div>
+      <Notizen text={st.notes} />
       {#if !can.setup()}
         <p class="muted" style="font-size:12.5px">Aktualisiert wird vom Betriebsführer.</p>
       {:else if st.canInstall}
@@ -78,7 +80,7 @@
         <!-- Docker: nie die Datei im Container tauschen (canInstall ist dort immer false) – neues Image holen, Daten bleiben im Volume -->
         {#if dockerVorImage(st.current)}
           <!-- bis 0.1.30 gab es kein fertiges Image: die alte docker-compose.yml baut mit „build: .“, pull holt dann nichts -->
-          <p class="muted" style="font-size:12.5px"><b>Einmalig zuerst:</b> die neue <code>docker-compose.yml</code> aus dem Release {st.latest} herunterladen und die alte im <b>selben Ordner</b> damit ersetzen (der Ordner gehört zu den Daten). Ab dann reicht der Befehl unten.</p>
+          <p class="muted" style="font-size:12.5px"><b>Einmalig zuerst:</b> die neue <code>docker-compose.yml</code> aus dem Release {st.latest} herunterladen und die alte im <b>selben Ordner</b> damit ersetzen (der Ordner gehört zu den Daten). Eigene Änderungen (Port, <code>AGRAROPEN_NAMES</code>) vorher in eine Datei <code>.env</code> im selben Ordner übernehmen, z. B. <code>AGRAROPEN_PORT=9443</code>. Ab dann reicht der Befehl unten.</p>
         {/if}
         <p class="muted" style="font-size:12.5px">Docker: am Server im Ordner mit der <code>docker-compose.yml</code> ausführen – die Daten bleiben im Volume:</p>
         <div class="cmd"><code>{DOCKER_UPDATE}</code><button class="sm" onclick={kopieren}><Icon name="check" cls="s" /> {kopiert ? 'Kopiert' : 'Kopieren'}</button></div>

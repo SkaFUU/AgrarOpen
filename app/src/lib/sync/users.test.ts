@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { MIGRATIONS } from '../db/schema';
 import { migriereDatei } from '../db/testDatei';
 import type { Q } from './core';
-import { initUsers, join, deviceOf, invite, setDevice, allowRow, request, requestStatus, listRequests, countRequests, approveRequest, denyRequest,
+import { initUsers, join, deviceOf, invite, setDevice, allowRow, request, requestStatus, requestCancel, listRequests, countRequests, approveRequest, denyRequest,
   devicesAction, removeDevice, refusal, setup, unberuehrt, listDevices, INVITE_MINUTES, REQUEST_MAX, type Device } from '../../../../server/users.ts';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -64,6 +64,22 @@ describe('Zugang anfragen', () => {
     const rs = Array.from({ length:REQUEST_MAX + 1 }, (_, i) => request(q, 'Gerät ' + i, null));
     expect(listRequests(q).map(x => x.name)).toEqual(['Gerät 1', 'Gerät 2', 'Gerät 3', 'Gerät 4', 'Gerät 5']);
     expect(requestStatus(q, rs[0].id, rs[0].secret)).toBeNull();
+  });
+  it('zurückziehen („Abbrechen“ am Gerät): nur mit richtigem secret und nur solange offen', () => {
+    chef();
+    const r = request(q, 'Handy', null);
+    expect(requestCancel(q, r.id, 'falsch')).toBe(false);
+    expect(requestCancel(q, 'gibtsnicht', r.secret)).toBe(false);
+    expect(countRequests(q)).toBe(1);
+    expect(requestCancel(q, r.id, r.secret)).toBe(true);
+    expect(listRequests(q)).toHaveLength(0); expect(countRequests(q)).toBe(0);
+    expect(requestStatus(q, r.id, r.secret)).toBeNull();
+    expect(() => approveRequest(q, r.id, { role:'chef' })).toThrow();
+    // schon bestätigt: nicht mehr zurückziehbar (Schlüssel wartet aufs Abholen)
+    const r2 = request(q, 'PC', null);
+    approveRequest(q, r2.id, { role:'mitarbeit' });
+    expect(requestCancel(q, r2.id, r2.secret)).toBe(false);
+    expect(requestStatus(q, r2.id, r2.secret)).toMatchObject({ status:'ok' });
   });
   it('ablehnen: das Gerät erfährt „abgelehnt“, bekommt keinen Schlüssel', () => {
     const r = request(q, 'Fremd', '10.0.0.9');

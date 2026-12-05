@@ -5,7 +5,7 @@
 
 ### Die Einladung ist abgelaufen
 
-Eine Einladung gilt einmal und 15 Minuten. Ist sie abgelaufen, steht beim Betriebsführer „Diese Einladung ist abgelaufen und gilt nicht mehr.“ Tippe „Neu erstellen“ – gleicher Name, gleiche Rolle – und scanne den neuen QR-Code.
+Eine Einladung gilt einmal und 15 Minuten. Ist sie abgelaufen, meldet das neue Gerät „Der Code stimmt nicht oder die Einladung ist abgelaufen. Am Betriebsführer-Gerät eine neue Einladung erstellen lassen.“ Beim Betriebsführer steht „Diese Einladung ist abgelaufen und gilt nicht mehr.“ Tippe „Neu erstellen“ – gleicher Name, gleiche Rolle – und scanne den neuen QR-Code.
 
 ### Das Gerät findet den Hof-Server nicht
 

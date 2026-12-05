@@ -90,7 +90,7 @@ Der Hof-Server läuft dann als Dienst und startet mit dem Rechner. `sudo agrarop
 Für Rechner mit Docker (Linux, NAS, Raspberry Pi). Das fertige Image `ghcr.io/skafuu/agraropen` gibt es für normale PCs und für den Raspberry Pi (linux/amd64 und linux/arm64).
 
 1. Einen Ordner anlegen, zum Beispiel `agraropen`, und die [docker-compose.yml](https://github.com/SkaFUU/AgrarOpen/releases/latest/download/docker-compose.yml) hineinladen.
-2. In der Datei bei `AGRAROPEN_NAMES` die Adresse dieses Rechners eintragen (Zeile einschalten, also das `#` davor löschen), zum Beispiel `AGRAROPEN_NAMES: 192.168.1.20`. Dann passt das Zertifikat und die Adresse steht im QR-Code.
+2. Im selben Ordner eine Datei `.env` anlegen und die Adresse dieses Rechners eintragen, zum Beispiel `AGRAROPEN_NAMES=192.168.1.20`. Dann passt das Zertifikat und die Adresse steht im QR-Code. Die `docker-compose.yml` selbst bleibt unverändert.
 3. Im Ordner starten:
 
 ```
@@ -100,7 +100,7 @@ docker logs agraropen
 
 `docker logs agraropen` zeigt die Adresse und den Hof-Code. Die Daten liegen im Docker-Volume `agraropen-daten`.
 
-**Port ändern:** Ist Port 8443 schon belegt, in der `docker-compose.yml` beide Zahlen bei `ports` ändern (zum Beispiel `"9443:9443"`) und die Zeile `AGRAROPEN_PORT: 9443` einschalten.
+**Port ändern:** Ist Port 8443 schon belegt, in die `.env` eine zweite Zeile schreiben, zum Beispiel `AGRAROPEN_PORT=9443`, und `docker compose up -d` noch einmal ausführen.
 
 **Handy findet den Hof-Server nicht von selbst:** Im normalen Docker-Netz kommt die Suche der Handy-App nicht an. Verbinde das Handy dann mit „QR-Code scannen“ oder gib die Adresse ein. Unter Linux kannst du stattdessen `network_mode: host` einschalten (steht in der Datei), dann findet die App ihn auch so.
 
@@ -112,7 +112,9 @@ docker compose pull && docker compose up -d
 
 Die App zeigt diesen Befehl auch an, wenn es eine neue Version gibt. Die Daten bleiben im Volume.
 
-Hast du den Hof-Server früher selbst mit `docker compose up -d --build` gebaut, dann lege die neue `docker-compose.yml` aus dem Release in **denselben Ordner**. Der Ordnername gehört zum Namen des Daten-Volumes. Danach wie oben aktualisieren.
+**Neue docker-compose.yml:** Normalerweise brauchst du sie nicht, `pull` reicht. Willst oder musst du sie doch ersetzen (Download oben), dann lege sie in **denselben Ordner**. Der Ordnername gehört zum Namen des Daten-Volumes. Hast du in der alten Datei selbst etwas geändert (Port, `AGRAROPEN_NAMES`), übernimm das vorher in die `.env`, sonst geht es verloren. Die `.env` bleibt beim Ersetzen erhalten. Danach wie oben aktualisieren.
+
+Hast du den Hof-Server früher selbst mit `docker compose up -d --build` gebaut, musst du die `docker-compose.yml` einmal so ersetzen.
 
 **Sichern:** Den Hof-Server kurz anhalten und das Volume in eine Datei packen:
 

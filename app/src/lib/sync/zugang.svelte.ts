@@ -2,7 +2,7 @@
 // offen ist und ob schon Daten am Gerät sind (Musterhof, eigener Betrieb). Gefragt wird im Hintergrund; „Heute“ zeigt einen
 // Hinweis mit der Prüfzahl, Geräte & Hof-Server und Willkommen zeigen die Prüfzahl groß.
 import { anfrageLauf, serverHatDaten, wieVerbinden, type Lauf, type OffeneAnfrage } from './anfrage';
-import { sync, serverInfo, connect, requestCheck, type Info, type Joined } from './sync.svelte';
+import { sync, serverInfo, connect, requestCheck, requestCancel, type Info, type Joined } from './sync.svelte';
 import { data, startFresh } from '../data.svelte';
 import { say, warne } from '../nav.svelte';
 
@@ -25,6 +25,7 @@ async function verbinden(a: OffeneAnfrage, joined: Joined) {
 export const zugangLauf = anfrageLauf({
   zustand:zugang,
   frage:requestCheck,
+  zurueckziehen:requestCancel,
   verbunden:() => !!sync.conf,
   fertig:verbinden,
   melden:(r, text) => warne(r === 'denied' ? TEXT_ABGELEHNT : r === 'expired' ? TEXT_ABGELAUFEN : `Verbinden ging nicht: ${text}`),

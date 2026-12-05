@@ -82,10 +82,10 @@ describe('Start mit gespeicherter Anfrage: weiter fragen', () => {
 describe('Anfrage im Hintergrund (App-Start)', () => {
   beforeEach(() => { vi.useFakeTimers(); });
   afterEach(() => { vi.useRealTimers(); });
-  const lauf = (s: Speicher, frage: (url: string, a: any) => Promise<Antwort>, o: { verbunden?: boolean; fertig?: (a: any, j: any) => Promise<void> } = {}) => {
+  const lauf = (s: Speicher, frage: (url: string, a: any) => Promise<Antwort>, o: { verbunden?: boolean; fertig?: (a: any, j: any) => Promise<void>; zurueckziehen?: (url: string, a: any) => Promise<unknown> } = {}) => {
     const z: Lauf = { offen:null, antwort:'', fehler:'', verbindet:false };
     const verbunden = { v:!!o.verbunden }, fertig: unknown[] = [], gemeldet: string[] = [];
-    const l = anfrageLauf({ zustand:z, frage, s, jetzt:() => T0 + 60_000, verbunden:() => verbunden.v,
+    const l = anfrageLauf({ zustand:z, frage, s, jetzt:() => T0 + 60_000, verbunden:() => verbunden.v, zurueckziehen:o.zurueckziehen,
       fertig:o.fertig ?? (async (a, j) => { fertig.push([a.check, j.token]); verbunden.v = true; }),
       melden:(r, t) => gemeldet.push(t ? `${r}: ${t}` : r) });
     return { z, l, fertig, gemeldet, verbunden };
@@ -139,6 +139,25 @@ describe('Anfrage im Hintergrund (App-Start)', () => {
     await l.weiter(); await runde(400); expect(gefragt).toBe(1);
     await l.abbrechen(); await runde(10_000);
     expect(gefragt).toBe(1); expect(z.offen).toBeNull(); expect(s.roh()).toBeNull();
+  });
+  it('„Abbrechen“ → Anfrage am Hof-Server zurückgezogen, ohne darauf zu warten', async () => {
+    const s = store(); await neu(s); const gezogen: unknown[] = [];
+    const { z, l } = lauf(s, async () => ({ status:'wait' }), { zurueckziehen:(url, a) => { gezogen.push([url, a.id, a.secret]); return new Promise(() => {}); } });
+    await l.weiter();
+    const id = z.offen!.id, secret = z.offen!.secret, url = z.offen!.url;
+    await l.abbrechen();   // hängt nicht am (nie fertigen) Zurückziehen
+    expect(gezogen).toEqual([[url, id, secret]]); expect(z.offen).toBeNull(); expect(s.roh()).toBeNull();
+  });
+  it('„Abbrechen“ bei älterem Hof-Server (Zurückziehen scheitert) → trotzdem still abgebrochen', async () => {
+    const s = store(); await neu(s);
+    const { z, l, gemeldet } = lauf(s, async () => ({ status:'wait' }), { zurueckziehen:async () => { throw new Error('403'); } });
+    await l.weiter(); await l.abbrechen(); await runde();
+    expect(z.offen).toBeNull(); expect(z.fehler).toBe(''); expect(gemeldet).toEqual([]);
+  });
+  it('„Abbrechen“ ohne offene Anfrage → nichts zurückgezogen', async () => {
+    const s = store(); let n = 0;
+    const { l } = lauf(s, async () => ({ status:'wait' }), { zurueckziehen:async () => { n++; } });
+    await l.abbrechen(); expect(n).toBe(0);
   });
   it('neu angefragt → gespeichert und gefragt, alte Meldung weg', async () => {
     const s = store(); let gefragt = 0;

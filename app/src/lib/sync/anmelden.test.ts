@@ -1,7 +1,8 @@
 // Verbinden: welche Wege zeigt die App je nach Hof-Server (neu → „Hof einrichten“, sonst „Zugang anfragen“, alt → nur Code)
 import { describe, expect, it, vi } from 'vitest';
 vi.mock('../db/client', async () => (await import('../test/dbmock')).client);
-import { wege, codeWhere, sofortVerbinden } from './sync.svelte';
+import { readFileSync } from 'node:fs';
+import { wege, hauptWeg, TEXT_CODE_FALSCH, codeWhere, sofortVerbinden } from './sync.svelte';
 
 describe('Nach dem QR-Code gleich verbinden', () => {
   const o = { serverData:true, localData:false, demo:false, einrichten:false };
@@ -28,10 +29,10 @@ describe('Hof-Code nur noch als Notweg am Server', () => {
     }
     expect(codeWhere({ ct:true } as any)).toMatch(/Konsole des Containers.*\/usr\/local\/bin\/agraropen/);
     expect(codeWhere({ kind:'linux' } as any)).toMatch(/sudo agraropen/);
-    // A16 (A15-H2): Desktop-Programm ohne Symbol neben der Uhr → zuerst der Weg im Programm, das alte Symbol nur als Klammer
+    // PC-Programm ohne Symbol neben der Uhr → nur der Weg im Programm, das alte Symbol wird nicht mehr genannt
     const win = codeWhere({ kind:'windows' } as any);
     expect(win).toMatch(/^am Server-PC: AgrarOpen dort öffnen.*„Daten vom Hof-Server übernehmen“/);
-    expect(win).toMatch(/\(älteres AgrarOpen-Programm: Rechtsklick auf das Symbol neben der Uhr/);
+    expect(win).not.toMatch(/neben der Uhr|älteres AgrarOpen-Programm/);
     expect(codeWhere(null)).toMatch(/Windows: AgrarOpen dort öffnen/);
     expect(codeWhere(null)).not.toMatch(/neben der Uhr/);
   });
@@ -53,5 +54,24 @@ describe('Wege beim Verbinden', () => {
   });
   it('nur einrichten:true zählt (kein anderer Wert schaltet die Ersteinrichtung ein)', () => {
     expect(wege({ zugang:true, einrichten:'ja' as any }).einrichten).toBe(false);
+  });
+});
+
+describe('Verbinden-Seite 0.1.32', () => {
+  it('nur EIN Hauptknopf: ohne Code „Zugang anfragen“, mit Code (eingetippt oder gescannt) „Mit Code verbinden“', () => {
+    expect(hauptWeg(true, false, '')).toBe('anfragen');
+    expect(hauptWeg(true, false, ' AB12 ')).toBe('code');
+    expect(hauptWeg(true, true, 'AB12')).toBe('code');
+    expect(hauptWeg(false, false, '')).toBe('code');   // alter Hof-Server: nur der Code-Weg
+  });
+  it('nach einem Scan in der App (ausQr) kein „Zugang anfragen“', () => {
+    const t = readFileSync(new URL('../ui/ServerConnect.svelte', import.meta.url), 'utf8');
+    expect(t).toMatch(/wege\(info, ausQr\)/);
+    // je Knopf: Hauptknopf nur über codeHaupt, kein fest roter Knopf mehr neben dem anderen Weg
+    expect(t).toMatch(/class:cta=\{!codeHaupt\}[^>]*onclick=\{anfragen\}/);
+    expect(t).toMatch(/class:cta=\{codeHaupt\}[^>]*onclick=\{\(\) => go\('take'\)\}[^]*?<Icon name="link" \/>/);
+  });
+  it('abgelaufene Einladung: Meldung nennt den Ausweg', () => {
+    expect(TEXT_CODE_FALSCH).toMatch(/abgelaufen\. Am Betriebsführer-Gerät eine neue Einladung erstellen lassen\.$/);
   });
 });

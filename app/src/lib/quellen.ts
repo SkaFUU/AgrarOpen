@@ -1,4 +1,4 @@
-// Quellenangaben der Daten-Dienste im vorgeschriebenen Wortlaut (A19, bericht-A17 §3) – an einer Stelle.
+// Quellenangaben der Daten-Dienste im vorgeschriebenen Wortlaut – an einer Stelle.
 // Gleicher Wortlaut in THIRD-PARTY-NOTICES (tools/notices.mjs) und in der Anleitung (Kap. 13).
 
 export const BASEMAP_URL = 'https://basemap.at';

@@ -63,12 +63,18 @@ pub fn run() {
             let dir = std::env::var_os("AGRAROPEN_DESKTOP_DATA").map(Into::into).unwrap_or(app.path().app_data_dir()?);
             app.manage(hof::Hof::load(dir));
             update::cleanup(app.handle());
-            // AGRAROPEN_TEST_OFFSCREEN: Fenster außerhalb des Bildschirms und ohne Fokus (automatische Tests am PC des Benutzers)
+            // AGRAROPEN_TEST_OFFSCREEN: Fenster außerhalb des Bildschirms und ohne Fokus (automatische Tests am PC des Benutzers).
+            // Nicht über .position(): Windows (tao) nimmt eine Startposition außerhalb aller Bildschirme nicht an und setzt das
+            // Fenster dann auf die Standardposition. Deshalb unsichtbar anlegen, danach verschieben und erst dann zeigen.
             let test = std::env::var_os("AGRAROPEN_TEST_OFFSCREEN").is_some();
             let mut w = WebviewWindowBuilder::new(app, "main", WebviewUrl::default())
                 .title("AgrarOpen").inner_size(1280.0, 860.0).min_inner_size(380.0, 500.0);
-            if test { w = w.position(-6000.0, 0.0).focused(false).skip_taskbar(true); }
-            w.build()?;
+            if test { w = w.visible(false).focused(false).skip_taskbar(true); }
+            let win = w.build()?;
+            if test {
+                win.set_position(tauri::PhysicalPosition::new(-6000, 0))?;
+                win.show()?;
+            }
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![hof::hof_http, hof::hof_trust, hof::hof_probe, hof::hof_discover, server_status, server_setup, server_configure, update::app_update_status, update::app_update_install, open_url])

@@ -5,11 +5,12 @@
   import { sync, syncNow, serverInfo, connect, codeWhere, setupServer, type Info } from '../sync/sync.svelte';
   import { hasPin, trustAddress } from '../native';
   import { say } from '../nav.svelte';
+  import { hofAdresse, ADRESS_FELD } from '../sync/adresse';
 
   let open = $state(false), url = $state(''), code = $state(''), info = $state<Info | null>(null), err = $state(''), busy = $state('');
   const old = $derived(sync.conf);
   const empty = $derived(!!info && !info.fields && !info.measures && !info.name);
-  const full = (u: string) => (/^https?:\/\//.test(u.trim()) ? u.trim() : 'https://' + u.trim()).replace(/\/+$/, '');
+  const full = hofAdresse;
   // Schlüssel nach dem Einrichten des neuen Servers merken (scheitert danach das Schicken, nimmt der nächste Versuch ihn wieder)
   let eingerichtet: Awaited<ReturnType<typeof setupServer>> | null = null;
   const same = $derived(!!old && !!url.trim() && (full(url) === old.url.replace(/\/+$/, '') || info?.id === old.server));
@@ -53,10 +54,10 @@
   {:else}
     <p style="margin:0">Der ganze Betrieb kommt von diesem Gerät auf den neuen Hof-Server – Schläge, Arbeiten, Fotos, Einstellungen. Der bisherige Hof-Server ({old?.name || old?.url}) bleibt unverändert und kann danach abgeschaltet werden.</p>
     <div class="crow"><label for="mv-url">Adresse des neuen Hof-Servers</label>
-      <input id="mv-url" bind:value={url} placeholder="z. B. 192.168.1.21:8443" onchange={() => info = null} disabled={!!busy}></div>
+      <input id="mv-url" bind:value={url} {...ADRESS_FELD} placeholder="z. B. 192.168.1.21:8443" onchange={() => info = null} disabled={!!busy}></div>
     {#if !info?.einrichten}
       <div class="crow"><label for="mv-code">Code des neuen Hof-Servers</label>
-        <input id="mv-code" bind:value={code} placeholder="Code vom Hof-Server" autocapitalize="characters" autocomplete="off" style="max-width:180px" disabled={!!busy}></div>
+        <input id="mv-code" bind:value={code} placeholder="Code vom Hof-Server" {...ADRESS_FELD} style="max-width:180px" disabled={!!busy}></div>
       <p class="muted" style="font-size:12.5px">{info ? 'Dieser Hof-Server ist schon eingerichtet. Am Gerät dort unter Geräte & Hof-Server „Gerät hinzufügen“ (Betriebsführer) wählen und den Code hier eintragen – oder den Hof-Code als Notweg: er steht ' + codeWhere(info) + '.'
         : 'Ein neuer Hof-Server braucht keinen Code – dieses Gerät richtet ihn ein.'}</p>
     {/if}

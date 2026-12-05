@@ -77,6 +77,8 @@ export type LaufOpt = {
   fertig: (a: OffeneAnfrage, joined: Joined) => Promise<void>;
   /** Ende ohne Verbindung: Meldung zeigen */
   melden?: (r: 'denied' | 'expired' | 'fehler', text?: string) => void;
+  /** „Abbrechen“: am Hof-Server zurückziehen (ältere Server: geht nicht, egal) – wird nicht abgewartet */
+  zurueckziehen?: (url: string, a: Anfrage) => Promise<unknown>;
   s?: Speicher; jetzt?: () => number; takt?: number;
 };
 /**
@@ -116,7 +118,12 @@ export function anfrageLauf(o: LaufOpt) {
       if (!g || z.offen || o.verbunden()) return;   // inzwischen neu angefragt oder verbunden
       z.offen = g; warten(300);
     },
-    abbrechen() { stop(); z.offen = null; z.antwort = ''; z.fehler = ''; return anfrageVergessen(s); },
+    abbrechen() {
+      const a = z.offen;
+      stop(); z.offen = null; z.antwort = ''; z.fehler = '';
+      if (a && o.zurueckziehen) o.zurueckziehen(a.url, a).catch(() => {});
+      return anfrageVergessen(s);
+    },
     stop,
   };
 }

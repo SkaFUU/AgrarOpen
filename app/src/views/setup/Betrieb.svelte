@@ -23,6 +23,7 @@
   import { LAND } from '../../lib/laender/index';
   import { sync, syncNow, disconnect, adresseAendern, can, role, ROLE_NAMES, serverAelter } from '../../lib/sync/sync.svelte';
   import { sperrKlammer } from '../../lib/sperrBeispiele';
+  import { ADRESS_FELD } from '../../lib/sync/adresse';
   // drei Reiter in Einrichten: Betrieb (Name, Personen, Darstellung) · Geräte & Hof-Server · Sicherung (+ Erweitert)
   let { part }: { part: 'betrieb' | 'server' | 'sicherung' } = $props();
   let askOff = $state(false), online = $state(navigator.onLine);
@@ -135,7 +136,7 @@
       {#if neueAdr !== null}
         <!-- Hof-Server hat eine neue Adresse (Router, Port): nur derselbe Hof-Server wird übernommen, Daten und Verbindung bleiben -->
         <div class="crow"><label for="neue-adr">Neue Adresse</label>
-          <input id="neue-adr" bind:value={neueAdr} placeholder="z. B. 192.168.1.21:8443" style="max-width:240px"></div>
+          <input id="neue-adr" bind:value={neueAdr} {...ADRESS_FELD} placeholder="z. B. 192.168.1.21:8443" style="max-width:240px"></div>
         <div class="btnrow">
           <button class="cta sm" onclick={adresseUebernehmen} disabled={!neueAdr.trim() || adrBusy}><Icon name="check" /> {adrBusy ? 'Prüft …' : 'Übernehmen'}</button>
           <button onclick={() => neueAdr = null} disabled={adrBusy}>Abbrechen</button>

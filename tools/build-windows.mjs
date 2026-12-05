@@ -35,10 +35,25 @@ const ico = path.join(out, 'agraropen.ico');
 fs.writeFileSync(ico, Buffer.concat([head, ...pngs]));
 fs.rmSync(tmp, { recursive:true, force:true });
 
+// Datei-Eigenschaften (Details): Dateiversion, Produktversion, Produktname, Copyright – Windows will Zahlen a.b.c.d
+const COPYRIGHT = '© 2026 Michael Thallmayer (MT-Automation)';
+const verNum = version.replace(/[^0-9.].*$/, '').split('.').concat(['0', '0', '0', '0']).slice(0, 4).join('.');
+
 step('AgrarOpen.exe übersetzen');
 const csc = path.join(process.env.WINDIR ?? 'C:\\Windows', 'Microsoft.NET', 'Framework64', 'v4.0.30319', 'csc.exe');
-run(csc, ['/nologo', '/codepage:65001', '/optimize+', '/target:winexe', '/platform:anycpu', `/win32icon:${ico}`, `/out:${path.join(out, 'AgrarOpen.exe')}`,
-  '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll', path.join(root, 'windows', 'AgrarOpen.cs')]);
+const info = path.join(os.tmpdir(), `agraropen-assemblyinfo-${process.pid}.cs`);
+fs.writeFileSync(info, [
+  'using System.Reflection;',
+  '[assembly: AssemblyTitle("AgrarOpen")]',
+  '[assembly: AssemblyProduct("AgrarOpen")]',
+  `[assembly: AssemblyCopyright("${COPYRIGHT}")]`,
+  `[assembly: AssemblyVersion("${verNum}")]`,
+  `[assembly: AssemblyFileVersion("${verNum}")]`,
+  `[assembly: AssemblyInformationalVersion("${version}")]`, ''].join('\n'));
+try {
+  run(csc, ['/nologo', '/codepage:65001', '/optimize+', '/target:winexe', '/platform:anycpu', `/win32icon:${ico}`, `/out:${path.join(out, 'AgrarOpen.exe')}`,
+    '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll', path.join(root, 'windows', 'AgrarOpen.cs'), info]);
+} finally { fs.rmSync(info, { force:true }); }
 
 step('Installationsprogramm');
 const iscc = [path.join(process.env.LOCALAPPDATA ?? '', 'Programs', 'Inno Setup 6', 'ISCC.exe'),
@@ -48,6 +63,6 @@ else {
   // Inno Setup erkennt UTF-8 (Umlaute) nur mit BOM – Editoren lassen es gern weg
   const iss = path.join(root, 'windows', 'agraropen.iss'), txt = fs.readFileSync(iss, 'utf8');
   if (!txt.startsWith('﻿')) fs.writeFileSync(iss, '﻿' + txt);
-  run(iscc, ['/Q', `/DAppVer=${version}`, iss]);
+  run(iscc, ['/Q', `/DAppVer=${version}`, `/DAppVerNum=${verNum}`, iss]);
   console.log(`\nFertig: build\\AgrarOpen-Setup-${version}.exe`);
 }

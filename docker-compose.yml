@@ -4,6 +4,14 @@
 # Dann am Handy oder PC https://<Adresse dieses Rechners>:8443 öffnen und den Hof einrichten (erstes Gerät = Betriebsführer).
 # Aktualisieren:  docker compose pull && docker compose up -d   – die Daten bleiben im Volume.
 # Sichern: siehe Anleitung „Mit Docker“ (Volume agraropen-daten).
+#
+# Eigene Einstellungen am besten NICHT hier, sondern in einer Datei „.env“ im selben Ordner – die bleibt,
+# wenn diese Datei durch eine neue ersetzt wird. Inhalt zum Beispiel:
+#   AGRAROPEN_NAMES=192.168.1.20
+#   AGRAROPEN_PORT=9443
+# AGRAROPEN_NAMES: Adresse dieses Rechners im LAN (IP und/oder Name, mit Komma getrennt), damit das Zertifikat passt
+#   und Handys sie im QR-Code bekommen. Im Container sieht AgrarOpen nur die Container-Adresse.
+# AGRAROPEN_PORT: anderer Port, wenn 8443 schon belegt ist (ohne Angabe 8443).
 services:
   agraropen:
     image: ghcr.io/skafuu/agraropen:latest
@@ -13,9 +21,7 @@ services:
     container_name: agraropen
     restart: unless-stopped
     ports:
-      - "8443:8443"
-    # Anderer Port (z. B. 9443, wenn 8443 schon belegt ist): BEIDE Zahlen oben ändern ("9443:9443")
-    # und unten AGRAROPEN_PORT: 9443 einschalten – sonst stimmt die Adresse im QR-Code nicht.
+      - "${AGRAROPEN_PORT:-8443}:${AGRAROPEN_PORT:-8443}"
     #
     # Hof-Suche im Heimnetz: Im normalen Docker-Netz kommen die Rundrufe der Handy-App nicht an – dann am Handy
     # „QR-Code scannen“ oder die Adresse eingeben. Soll die Handy-App den Hof-Server von selbst finden (nur Linux),
@@ -25,10 +31,8 @@ services:
       - agraropen-daten:/data
     environment:
       TZ: Europe/Vienna
-      # AGRAROPEN_PORT: 9443
-      # Adresse dieses Rechners im LAN (IP und/oder Name), damit das Zertifikat passt und Handys sie im QR-Code bekommen.
-      # Im Container sieht AgrarOpen nur die Container-Adresse, deshalb hier eintragen, z. B.:
-      # AGRAROPEN_NAMES: 192.168.1.20,hof.local
+      AGRAROPEN_PORT: ${AGRAROPEN_PORT:-8443}
+      AGRAROPEN_NAMES: ${AGRAROPEN_NAMES:-}
 
 volumes:
   agraropen-daten:

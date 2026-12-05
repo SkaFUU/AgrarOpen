@@ -1,6 +1,6 @@
 // Satellit (A11): Bestandeskarte aus Sentinel-2 (NDRE). Reiner Rechenkern ohne Browser- oder Node-Zeug –
 // der Hof-Server rechnet damit (server/satellit.ts), die Geräte färben und vergleichen damit (Karte, Heute).
-// Grundlage: docs/team/bericht-A10-satellit.md. Quelle: Earth Search v1, Sammlung sentinel-2-c1-l2a (COG, ohne Konto).
+// Quelle: Earth Search v1, Sammlung sentinel-2-c1-l2a (COG, ohne Konto).
 // NIE die alte v1-Sammlung sentinel-2-l2a: dort passen Pixelwerte und angegebener Offset nicht zusammen (falsches NDRE).
 import type { LatLon } from './geo.ts';
 
@@ -9,7 +9,9 @@ export type SatQuelle = { stac: string; sammlung: string };
 export const SAT_QUELLE: SatQuelle = { stac:'https://earth-search.aws.element84.com/v1', sammlung:'sentinel-2-c1-l2a' };
 export function satQuelle(v: unknown): SatQuelle {
   const o = v && typeof v === 'object' ? v as Record<string, unknown> : {};
-  const s = typeof o.stac === 'string' && /^https?:\/\/\S+$/.test(o.stac.trim()) ? o.stac.trim().replace(/\/+$/, '') : SAT_QUELLE.stac;
+  // „Https://“ (Handy schreibt groß) wie „https://“ – nur der Schema-Teil wird kleingeschrieben
+  const st = typeof o.stac === 'string' ? o.stac.trim().replace(/^https?(?=:\/\/)/i, m => m.toLowerCase()) : '';
+  const s = /^https?:\/\/\S+$/.test(st) ? st.replace(/\/+$/, '') : SAT_QUELLE.stac;
   const c = typeof o.sammlung === 'string' && /^[\w.\-]+$/.test(o.sammlung.trim()) ? o.sammlung.trim() : SAT_QUELLE.sammlung;
   return { stac:s, sammlung:c };
 }

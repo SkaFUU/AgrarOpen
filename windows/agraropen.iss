@@ -5,6 +5,9 @@
 #ifndef AppVer
   #define AppVer "0.1.0"
 #endif
+#ifndef AppVerNum
+  #define AppVerNum "0.1.0.0"
+#endif
 #define Src "..\build\win\AgrarOpen"
 #define Rule "AgrarOpen Hof-Server"
 
@@ -15,6 +18,15 @@ AppVersion={#AppVer}
 AppVerName=AgrarOpen {#AppVer}
 AppPublisher=AgrarOpen
 AppSupportURL=https://github.com/SkaFUU/AgrarOpen
+; Datei-Eigenschaften des Installationsprogramms (Details)
+AppCopyright=© 2026 Michael Thallmayer (MT-Automation)
+VersionInfoVersion={#AppVerNum}
+VersionInfoProductVersion={#AppVerNum}
+VersionInfoProductTextVersion={#AppVer}
+VersionInfoTextVersion={#AppVer}
+VersionInfoProductName=AgrarOpen
+VersionInfoDescription=AgrarOpen Setup
+VersionInfoCopyright=© 2026 Michael Thallmayer (MT-Automation)
 DefaultDirName={autopf}\AgrarOpen
 DisableProgramGroupPage=yes
 DisableDirPage=auto

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { DOCKER_UPDATE, dockerVorImage, versionKleiner } from './dockerUpdate';
 
 describe('Docker-Update-Hinweis', () => {
@@ -19,5 +20,12 @@ describe('Docker-Update-Hinweis', () => {
   });
   it('Befehl wie in Anleitung und docker-compose.yml', () => {
     expect(DOCKER_UPDATE).toBe('docker compose pull && docker compose up -d');
+  });
+  it('docker-compose.yml liest Port und Adresse aus der .env – ohne .env wie bisher (8443, keine Namen)', () => {
+    const y = readFileSync(new URL('../../../docker-compose.yml', import.meta.url), 'utf8');
+    expect(y).toContain('- "${AGRAROPEN_PORT:-8443}:${AGRAROPEN_PORT:-8443}"');
+    expect(y).toMatch(/^\s+AGRAROPEN_PORT: \$\{AGRAROPEN_PORT:-8443\}$/m);
+    expect(y).toMatch(/^\s+AGRAROPEN_NAMES: \$\{AGRAROPEN_NAMES:-\}$/m);
+    expect(y).toMatch(/^\s+image: ghcr\.io\/skafuu\/agraropen:latest$/m);
   });
 });

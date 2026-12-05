@@ -20,7 +20,7 @@ import { latest, download, newer, target, rootUpdate, type Manifest, type Kind }
 import { pairLink, qrRows } from '../app/src/lib/sync/pair.ts';
 import { startDiscovery } from './discover.ts';
 import { konsolenText } from './konsole.ts';
-import { initUsers, join, deviceOf, listDevices, newCode, request, requestStatus, listRequests, countRequests, devicesAction,
+import { initUsers, join, deviceOf, listDevices, newCode, request, requestStatus, requestCancel, listRequests, countRequests, devicesAction,
   refusal, setup, unberuehrt, type Device } from './users.ts';
 
 const DATA = process.env.AGRAROPEN_DATA ?? (process.platform === 'win32'
@@ -288,6 +288,13 @@ async function handle(req: IncomingMessage, res: ServerResponse, local = false) 
       if (!r) { await new Promise(ok => setTimeout(ok, 800)); return send(res, 404, { status:'expired' }); }
       return send(res, 200, r);
     }
+    // „Abbrechen“ am anfragenden Gerät: offene Anfrage zurückziehen, damit sie beim Betriebsführer verschwindet (ab 0.1.32)
+    if (url.pathname === '/api/request/cancel') {
+      if (req.method !== 'POST') return send(res, 405, { error:'nur POST' });
+      const b = await body(req, 2048);
+      if (!requestCancel(q, b.id, b.secret)) { await new Promise(ok => setTimeout(ok, 800)); return send(res, 404, { status:'expired' }); }
+      return send(res, 200, { status:'cancelled' });
+    }
     if (url.pathname.startsWith('/api/')) {
       const d = whoIs(req);
       if (!d) return send(res, 403, { error:req.headers['x-hof-token'] ? refusal(q, String(req.headers['x-hof-token'])) : 'Hof-Code stimmt nicht' });
@@ -342,7 +349,7 @@ https.createServer({ key:pem, cert:pem }, (req, res) => { handle(req, res); }).o
   console.log(`\nAgrarOpen Hof-Server ${VERSION} läuft.`);
   if (docker) {
     for (const a of ownAddrs()) console.log(`  Im Heimnetz:  ${host(a)}`);
-    if (!ownAddrs().length) console.log(`  Im Heimnetz:  https://<Adresse dieses Rechners>:${PORT}  (Adresse in docker-compose.yml bei AGRAROPEN_NAMES eintragen – dann passt das Zertifikat und sie steht im QR-Code)`);
+    if (!ownAddrs().length) console.log(`  Im Heimnetz:  https://<Adresse dieses Rechners>:${PORT}  (Adresse im Ordner der docker-compose.yml in die Datei .env eintragen: AGRAROPEN_NAMES=… – dann passt das Zertifikat und sie steht im QR-Code)`);
   } else {
     console.log(`  Am PC:        http://127.0.0.1:${LOCAL}`);
     for (const ip of ips) console.log(`  Im Heimnetz:  ${host(ip)}`);

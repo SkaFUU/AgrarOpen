@@ -4,6 +4,7 @@ import { db, uid, now } from '../db/client';
 import { load, hooks, data } from '../data.svelte';
 import { encodeRow, decodeRow, markAllSql, nachholen, stufeFragen, CHUNK, NUR_CHEF, nurChefWegSql, nurChefZahlSql, NUR_CHEF_VACUUM } from './core';
 import { readPair } from './pair';
+import { hofAdresse } from './adresse';
 import { farbUmstellung, farbUmstellungStmts } from '../kulturFarben';
 import { hofFetch, hasPin, discover, probePin } from '../native';
 import { umzugSucher, gleicherServer } from './umzug';
@@ -33,6 +34,11 @@ export function wege(i: Pick<Info, 'zugang' | 'einrichten' | 'local'>, fromQr = 
   const einrichten = i.einrichten === true;
   return { einrichten, anfragen:!einrichten && !!i.zugang && !i.local && !fromQr };
 }
+/** Welcher Weg bekommt den einen roten Hauptknopf? Mit Code, sobald einer da ist (Scan oder eingetippt) oder es keinen anderen Weg gibt. */
+export const hauptWeg = (anfragen: boolean, ausQr: boolean, code: string): 'code' | 'anfragen' =>
+  !anfragen || ausQr || !!code.trim() ? 'code' : 'anfragen';
+/** Meldung bei falschem oder abgelaufenem Einladungs-Code – mit Ausweg */
+export const TEXT_CODE_FALSCH = 'Der Code stimmt nicht oder die Einladung ist abgelaufen. Am Betriebsführer-Gerät eine neue Einladung erstellen lassen.';
 /**
  * Nach einem QR-Code (Einladung oder Hof-Code) gleich verbinden, ohne Tippen – wie bei Unforget und Google.
  * Nur wenn es nichts zu entscheiden gibt: Der Hof-Server hat Daten (also „übernehmen“), dieses Gerät hat keine eigenen
@@ -51,9 +57,9 @@ export function codeWhere(i: Info | null) {
   if (i?.ct) return 'in Proxmox in der Konsole des Containers (oder in der Proxmox-Shell: pct exec <Nummer> -- /usr/local/bin/agraropen – die Nummer steht in Proxmox links beim Container)';
   if (i?.kind === 'linux') return 'am Server mit dem Befehl sudo agraropen';
   if (i?.kind === 'docker') return 'im Protokoll des Docker-Containers (docker logs)';
-  // Windows (A16, Hinweis A15-H2): das Desktop-Programm hat kein Symbol neben der Uhr – dort AgrarOpen am Server-PC öffnen
+  // Windows: das PC-Programm hat kein Symbol neben der Uhr – dort AgrarOpen am Server-PC öffnen (das alte Symbol wird nicht mehr erwähnt)
   // („Auf diesem PC läuft schon ein Hof-Server“ → „Daten vom Hof-Server übernehmen“ meldet als Betriebsführer an, ohne Abtippen)
-  if (i?.kind === 'windows') return 'am Server-PC: AgrarOpen dort öffnen, bei „Auf diesem PC läuft schon ein Hof-Server“ auf „Daten vom Hof-Server übernehmen“ tippen – das meldet den PC ohne Abtippen als Betriebsführer an (älteres AgrarOpen-Programm: Rechtsklick auf das Symbol neben der Uhr → „Andere Geräte verbinden“)';
+  if (i?.kind === 'windows') return 'am Server-PC: AgrarOpen dort öffnen, bei „Auf diesem PC läuft schon ein Hof-Server“ auf „Daten vom Hof-Server übernehmen“ tippen – das meldet den PC ohne Abtippen als Betriebsführer an';
   return 'am Server-PC (Windows: AgrarOpen dort öffnen, „Daten vom Hof-Server übernehmen“; Proxmox: Konsole des Containers; Linux: sudo agraropen)';
 }
 /** schema: Datenbank-Stufe des Hof-Servers (−1 = noch nicht gefragt, 0 = alter Server ohne Angabe) */
@@ -102,7 +108,7 @@ export const serverAelter = (appStufe: number) => !!sync.conf && sync.schema >= 
 async function setSchema(n: number) { sync.schema = n; await writeState({ schema:n }); }
 const countOpen = async () => { sync.open = Number((await db.get('SELECT count(*) AS n FROM sync_out'))?.n ?? 0); };
 
-const clean = (url: string) => { let u = url.trim().replace(/\/+$/, ''); if (!/^https?:\/\//.test(u)) u = 'https://' + u; return u; };
+const clean = hofAdresse;
 const unreachable = (url: string) => `Hof-Server nicht erreichbar. Ist er eingeschaltet und bist du im selben WLAN? ${hasPin ? '' : `Beim ersten Mal ${url} einmal im Browser öffnen und die Zertifikatswarnung bestätigen.`}`;
 
 /** Was ist unter dieser Adresse? */
@@ -126,7 +132,7 @@ async function api(c: Pick<Conf, 'url' | 'code' | 'token'>, path: string, body: 
       // entfernt oder durch ein neues Gerät ersetzt: Freigeben geht nicht mehr, nur neu verbinden
       : j?.error === 'Gerät unbekannt' ? 'Dieses Gerät ist am Hof-Server nicht mehr eingetragen (entfernt oder durch ein neues Gerät ersetzt). Zum Weiterarbeiten „Verbindung lösen“ und neu verbinden.'
       : j?.error ?? 'Nicht erlaubt.')
-    : path === '/api/join' ? 'Der Code stimmt nicht oder die Einladung ist abgelaufen.' : 'Der Hof-Code stimmt nicht.');
+    : path === '/api/join' ? TEXT_CODE_FALSCH : 'Der Hof-Code stimmt nicht.');
   if (!r.ok) throw new Error(j?.error ? 'Hof-Server: ' + j.error : 'Hof-Server meldet einen Fehler (' + r.status + ').');
   return j;
 }
@@ -174,6 +180,14 @@ export async function requestCheck(url: string, a: Anfrage): Promise<{ status: '
   const j = await r.json().catch(() => null);
   if (j?.status === 'ok' && j.token) return { status:'ok', joined:{ token:j.token, me:j.me.name, meId:j.me.id, role:j.me.role } };
   return { status:j?.status === 'wait' || j?.status === 'denied' ? j.status : 'expired' };
+}
+
+/** „Abbrechen“: offene Anfrage am Hof-Server zurückziehen. Ältere Hof-Server kennen das nicht (403) – dann still weiter, sie läuft dort ab. */
+export async function requestCancel(url: string, a: Pick<Anfrage, 'id' | 'secret'>): Promise<boolean> {
+  try {
+    const r = await hofFetch(clean(url) + '/api/request/cancel', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ id:a.id, secret:a.secret }), timeout:8000 });
+    return r.ok;
+  } catch { return false; }
 }
 
 /** Rolle dieses Geräts (ohne Hof-Server: Betriebsführer) */

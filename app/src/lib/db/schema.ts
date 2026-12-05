@@ -7,7 +7,7 @@
 import { syncMigration, syncTriggers } from '../sync/core.ts';
 import { werteSql } from '../core/werte.ts';
 
-// Stufe 6 legte einen Spritpreis-Verlauf an. Spritpreise sind seit 0.1.29 ganz aus der App entfernt; die Tabelle bleibt,
+// Stufe 6 legte einen Spritpreis-Verlauf an. Spritpreise sind seit 0.1.29 gestrichen, kein Ersatz geplant; die Tabelle bleibt,
 // weil alte Stufen nie geändert werden (sie wird nicht mehr gelesen oder beschrieben).
 const PRICE_TABLE = `
   CREATE TABLE fuel_price (

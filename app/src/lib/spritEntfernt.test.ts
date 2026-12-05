@@ -39,4 +39,12 @@ describe('Spritpreise entfernt', () => {
     }
     expect(lies('docs/anleitung/10-module.md')).not.toMatch(/Spritpreis/);
   });
+  it('0.1.32: gestrichen, kein Ersatz – nirgends mehr in Texten für Nutzer (Anleitung, Pages, README, NOTICES)', () => {
+    const texte = ['README.md', 'THIRD-PARTY-NOTICES.md',
+      ...readdirSync(resolve(ROOT, 'docs/anleitung')).filter(f => f.endsWith('.md')).map(f => 'docs/anleitung/' + f),
+      ...readdirSync(resolve(ROOT, 'docs/seiten')).filter(f => f.endsWith('.html')).map(f => 'docs/seiten/' + f)];
+    for (const d of texte) expect(lies(d), d).not.toMatch(/Spritpreis|Treibstoffpreis|Tankstell|fuel price/i);
+    // die Kommentare an der alten Tabelle sagen klar: gestrichen, kein Ersatz geplant
+    for (const d of ['app/src/lib/db/schema.ts', 'app/src/lib/module.ts']) expect(lies(d), d).toContain('gestrichen, kein Ersatz geplant');
+  });
 });

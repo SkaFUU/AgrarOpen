@@ -1,5 +1,5 @@
 // Module (A6): Bio, Tiere, Pacht, Wetter, Satellit (A11) je Betrieb ein- oder ausschalten.
-// Spritpreise gab es bis 0.1.28 als Modul; seit 0.1.29 ganz entfernt. Ein „sprit“ in settings.module (alte Datenbank, altes Gerät)
+// Spritpreise gab es bis 0.1.28 als Modul; seit 0.1.29 gestrichen, kein Ersatz geplant. Ein „sprit“ in settings.module (alte Datenbank, altes Gerät)
 // wird nicht gelesen und bleibt beim Umschalten anderer Module unverändert stehen (ein altes Gerät liest es weiter).
 // Gespeichert als Einstellung „module“ (Tabelle setting, wird abgeglichen → gilt auf allen Geräten des Betriebs), keine Schema-Stufe.
 // Ohne Eintrag gilt der Standard aus den vorhandenen Daten: Nach dem Update verschwindet nichts, was Daten hat.

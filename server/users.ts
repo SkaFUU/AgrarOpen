@@ -171,6 +171,14 @@ export function request(q: Q, name: unknown, ip: string | null) {
   return { id, secret, check };
 }
 
+/** Anfrage zurückziehen („Abbrechen“ am anfragenden Gerät): nur mit dem eigenen secret und nur, solange sie noch offen ist */
+export function requestCancel(q: Q, id: unknown, secret: unknown): boolean {
+  const r = q('SELECT * FROM srv_request WHERE id = ?', [String(id ?? '')])[0];
+  if (!r || !same(hash(String(secret ?? '')), String(r.secret)) || r.status !== 'wait') return false;
+  q('DELETE FROM srv_request WHERE id = ?', [r.id]);
+  return true;
+}
+
 /**
  * Stand einer Anfrage für das anfragende Gerät. Bestätigt: Gerät anlegen bzw. das ersetzte Gerät übernehmen und den Schlüssel
  * GENAU EINMAL herausgeben – danach ist die Anfrage gelöscht. Falsches secret: null (wie unbekannt).

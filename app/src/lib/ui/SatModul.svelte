@@ -7,6 +7,7 @@
   import { say } from '../nav.svelte';
   import { satStand, satTage, satJetzt, satGesperrt } from '../satellit.svelte';
   import { SAT_QUELLE, satQuelle } from '../core/satellit';
+  import { ADRESS_FELD } from '../sync/adresse';
 
   let laeuft = $state(false);
   const zeit = (t?: string) => t ? new Date(t).toLocaleString('de-AT', { dateStyle:'short', timeStyle:'short' }) : '';
@@ -47,7 +48,7 @@
     <summary class="muted">Quelle der Bilder{eigen ? ' (geändert)' : ''}</summary>
     <Erkl kurz="Nur ändern, wenn der Dienst umzieht.">Standard: Earth Search (Element 84, Amazon Web Services), Sammlung sentinel-2-c1-l2a – ohne Konto.</Erkl>
     <label class="lbl" for="sat-stac">STAC-Adresse</label>
-    <input id="sat-stac" bind:value={stac} inputmode="url" autocomplete="off" spellcheck="false">
+    <input id="sat-stac" bind:value={stac} {...ADRESS_FELD}>
     <label class="lbl" for="sat-coll">Sammlung</label>
     <input id="sat-coll" bind:value={sammlung} autocomplete="off" spellcheck="false">
     <div class="btnrow">

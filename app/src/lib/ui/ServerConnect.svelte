@@ -3,12 +3,13 @@
   import Icon from './Icon.svelte';
   import Erkl from './Erkl.svelte';
   import { data, startFresh, isDemo } from '../data.svelte';
-  import { sync, serverInfo, connect, pairing, codeWhere, requestAccess, setupServer, wege, sofortVerbinden, type Info } from '../sync/sync.svelte';
+  import { sync, serverInfo, connect, pairing, codeWhere, requestAccess, setupServer, wege, hauptWeg, sofortVerbinden, type Info } from '../sync/sync.svelte';
   import { serverHatDaten } from '../sync/anfrage';
   import { zugang, zugangLauf, TEXT_ABGELEHNT, TEXT_ABGELAUFEN } from '../sync/zugang.svelte';
   import { tick, untrack } from 'svelte';
   import { say } from '../nav.svelte';
   import { readPair } from '../sync/pair';
+  import { hofAdresse, ADRESS_FELD } from '../sync/adresse';
   import { isNative, isDesktop, hasPin, trustPin, trustAddress, discover, type Found } from '../native';
   let { welcome = false }: { welcome?: boolean } = $props();
   let url = $state(''), code = $state(''), info = $state<Info | null>(null), err = $state(''), busy = $state('');
@@ -35,7 +36,10 @@
   const fromQr = $derived(!!pairing.code && code === pairing.code && !info?.local);
   const ausQr = $derived(fromQr || (!!gescannt && code === gescannt));
   // welche Wege dieser Hof-Server anbietet (neu: nur „Hof einrichten“)
-  const w = $derived(info ? wege(info, fromQr) : null);
+  // nach einem Scan (auch in der App) gibt es nichts anzufragen – der Code ist schon da
+  const w = $derived(info ? wege(info, ausQr) : null);
+  // nur EIN roter Hauptknopf: mit Code (gescannt, eingetippt oder kein anderer Weg), sonst „Zugang anfragen“
+  const codeHaupt = $derived(hauptWeg(!!w?.anfragen, ausQr, code) === 'code');
 
   // Android-App: Hof-Server im Heimnetz von selbst suchen – antippen setzt die Adresse, der Hof-Code fehlt dann noch
   let found = $state<Found[]>([]), looking = $state(false);
@@ -81,7 +85,7 @@
     err = ''; info = null; busy = 'check';
     try {
       // abgetippt statt gescannt: Fingerabdruck beim ersten Mal lesen und merken
-      if (hasPin && !pinned) await trustAddress(/^https?:\/\//.test(url.trim()) ? url.trim() : 'https://' + url.trim());
+      if (hasPin && !pinned) await trustAddress(hofAdresse(url));
       info = await serverInfo(url);
     } catch (e: any) { err = e.message; }
     busy = '';
@@ -177,7 +181,7 @@
     {/if}
   {:else if !onServer}
     <div class="crow"><label for="sc-url">Adresse des Hof-Servers</label>
-      <input id="sc-url" bind:value={url} placeholder="z. B. 192.168.1.20:8443" onchange={() => { info = null; pinned = false; }}></div>
+      <input id="sc-url" bind:value={url} {...ADRESS_FELD} placeholder="z. B. 192.168.1.20:8443" onchange={() => { info = null; pinned = false; }}></div>
   {/if}
   {#if anfrage}
     <!-- Anfrage läuft: dieselbe Zahl steht am Betriebsführer-Gerät; erst nach dem Zulassen gibt es einen Schlüssel -->
@@ -218,17 +222,17 @@
       {#if isNative}<div class="btnrow"><button onclick={scan} disabled={!!busy}><Icon name="camera" /> QR-Code scannen</button></div>{/if}
     {/if}
     <div class="crow"><label for="sc-code">Code</label>
-      <input id="sc-code" bind:value={code} placeholder="Code aus der Einladung" autocapitalize="characters" autocomplete="off" style="max-width:180px"></div>
+      <input id="sc-code" bind:value={code} placeholder="Code aus der Einladung" {...ADRESS_FELD} style="max-width:180px"></div>
     {#if info.local}<p class="muted" style="font-size:12.5px">Das ist der Hof-Server auf diesem PC – Adresse und Hof-Code sind schon eingetragen.</p>
     {:else if ausQr}<p class="muted" style="font-size:12.5px">Adresse und Code kommen aus dem QR-Code{busy ? '.' : ' – nur noch unten tippen.'}</p>{/if}
     {#if err && ausQr}<div class="note w"><Icon name="warn" cls="s" /><span>{err}</span></div>{/if}
     <div class="btnrow" id="sc-go">
       {#if serverData}
-        <button class="cta sm" onclick={() => go('take')} disabled={!code.trim() || !!busy}><Icon name="import" /> {busy === 'take' ? 'Verbindet …' : 'Mit Code verbinden'}</button>
+        <button class:cta={codeHaupt} class:sm={codeHaupt} onclick={() => go('take')} disabled={!code.trim() || !!busy}><Icon name="link" /> {busy === 'take' ? 'Verbindet …' : 'Mit Code verbinden'}</button>
       {:else if localData}
-        <button class="cta sm" onclick={() => go('give')} disabled={!code.trim() || !!busy}><Icon name="cloud" /> {busy === 'give' ? 'Schickt …' : 'Meine Daten auf den Hof-Server'}</button>
+        <button class:cta={codeHaupt} class:sm={codeHaupt} onclick={() => go('give')} disabled={!code.trim() || !!busy}><Icon name="cloud" /> {busy === 'give' ? 'Schickt …' : 'Meine Daten auf den Hof-Server'}</button>
       {:else}
-        <button class="cta sm" onclick={() => go('new')} disabled={!code.trim() || !!busy}><Icon name="plus" /> {busy === 'new' ? 'Legt an …' : 'Betrieb beginnen und am Hof-Server speichern'}</button>
+        <button class:cta={codeHaupt} class:sm={codeHaupt} onclick={() => go('new')} disabled={!code.trim() || !!busy}><Icon name="plus" /> {busy === 'new' ? 'Legt an …' : 'Betrieb beginnen und am Hof-Server speichern'}</button>
       {/if}
       <button onclick={() => { info = null; if (onServer) url = ''; }} disabled={!!busy}>Anderer Hof-Server</button>
     </div>
@@ -239,7 +243,7 @@
       <h3 class="weg">Oder: Zugang anfragen</h3>
       <Erkl kurz="Ein Betriebsführer bestätigt mit Prüfzahl." klein mehr="geraete-verbinden.html#weg-2-zugang-anfragen">Name oben eintragen und „Zugang anfragen“ tippen. Es erscheint eine Prüfzahl. Ein Betriebsführer bestätigt an seinem Handy oder PC – dort steht dieselbe Zahl.
         Das Gerät hat keine Rechte, bis ein Betriebsführer es zulässt und die Rolle wählt.</Erkl>
-      <div class="btnrow"><button class="cta sm" onclick={anfragen} disabled={!!busy}><Icon name="person" /> {busy === 'req' ? 'Fragt an …' : 'Zugang anfragen'}</button></div>
+      <div class="btnrow"><button class:cta={!codeHaupt} class:sm={!codeHaupt} onclick={anfragen} disabled={!!busy}><Icon name="person" /> {busy === 'req' ? 'Fragt an …' : 'Zugang anfragen'}</button></div>
     {:else if !info.local && !fromQr && !info.zugang}
       <p class="muted" style="font-size:12.5px">Ohne Code verbinden („Zugang anfragen“) geht, sobald der Hof-Server aktualisiert ist.</p>
     {/if}

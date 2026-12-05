@@ -40,6 +40,7 @@
   <symbol id="i-barn" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10.5H3z"/><path d="M9 20.5v-6h6v6M9 14.5l6 6M15 14.5l-6 6"/><path d="M10.5 9.5h3"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".9" fill="currentColor"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.6 1.6"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6"/></symbol>
   <!-- Wetter -->
   <symbol id="i-w-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="#ffc531" stroke="#e8a300"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="#e8a300"/></symbol>
   <symbol id="i-w-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="#c9d3e0" stroke="#8d9aab"/></symbol>

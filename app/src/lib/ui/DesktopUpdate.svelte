@@ -1,6 +1,7 @@
 <script lang="ts">
   // Desktop-Programm: eigene Version und Update auf Knopfdruck – auch ohne Hof-Server (desktop/src-tauri/src/update.rs)
   import Icon from './Icon.svelte';
+  import Notizen from './Notizen.svelte';
   import { appUpdate, onWindows, type AppUpdate } from '../native';
 
   let st = $state<AppUpdate | null>(null), busy = $state<'' | 'check' | 'install'>(''), err = $state('');
@@ -22,7 +23,8 @@
   {#if busy === 'install'}
     <div class="note"><Icon name="cloud" cls="s" /><span>Update wird heruntergeladen und geprüft … {onWindows ? 'Danach fragt Windows einmal nach, das Fenster schließt sich und kommt neu.' : 'Danach fragt Linux einmal nach dem Passwort.'}</span></div>
   {:else if st?.available}
-    <div class="note"><Icon name="import" cls="s" /><span><b>Neue Version {st.latest}</b>{st.date ? ` vom ${new Date(st.date).toLocaleDateString('de-AT')}` : ''}{st.notes ? ' – ' + st.notes : ''}</span></div>
+    <div class="note"><Icon name="import" cls="s" /><span><b>Neue Version {st.latest}</b>{st.date ? ` vom ${new Date(st.date).toLocaleDateString('de-AT')}` : ''}</span></div>
+    <Notizen text={st.notes} />
     {#if st.canInstall}
       <div class="btnrow"><button class="cta sm" onclick={install}><Icon name="import" /> Programm aktualisieren</button></div>
       <p class="muted" style="font-size:12.5px">Deine Daten bleiben erhalten.</p>

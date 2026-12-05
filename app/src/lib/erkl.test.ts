@@ -1,5 +1,5 @@
 // A13/3 Erklärtexte: sichtbar ein Einzeiler (360 px), der Rest hinter „?“ – ein gemeinsamer Baustein (ui/Erkl.svelte).
-// Kein Browser im Test: geprüft werden die Quelltexte aller Ansichten. Gemessen (Edge, 360 px): siehe docs/team/bericht-A13.md.
+// Kein Browser im Test: geprüft werden die Quelltexte aller Ansichten. Die Breite selbst wurde einmal im Browser bei 360 px gemessen.
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
