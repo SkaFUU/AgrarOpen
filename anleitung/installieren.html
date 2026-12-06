@@ -68,16 +68,17 @@ sudo agraropen</code></pre>
 <p>Der Hof-Server läuft dann als Dienst und startet mit dem Rechner. <code>sudo agraropen</code> zeigt die Adresse.</p>
 <h3 id="mit-docker">Mit Docker</h3>
 <p>Für Rechner mit Docker (Linux, NAS, Raspberry Pi). Das fertige Image <code>ghcr.io/skafuu/agraropen</code> gibt es für normale PCs und für den Raspberry Pi (linux/amd64 und linux/arm64).</p>
-<ol><li>Einen Ordner anlegen, zum Beispiel <code>agraropen</code>, und die <a href="https://github.com/SkaFUU/AgrarOpen/releases/latest/download/docker-compose.yml" rel="noopener">docker-compose.yml</a> hineinladen.</li><li>In der Datei bei <code>AGRAROPEN_NAMES</code> die Adresse dieses Rechners eintragen (Zeile einschalten, also das <code>#</code> davor löschen), zum Beispiel <code>AGRAROPEN_NAMES: 192.168.1.20</code>. Dann passt das Zertifikat und die Adresse steht im QR-Code.</li><li>Im Ordner starten:</li></ol>
+<ol><li>Einen Ordner anlegen, zum Beispiel <code>agraropen</code>, und die <a href="https://github.com/SkaFUU/AgrarOpen/releases/latest/download/docker-compose.yml" rel="noopener">docker-compose.yml</a> hineinladen.</li><li>Im selben Ordner eine Datei <code>.env</code> anlegen und die Adresse dieses Rechners eintragen, zum Beispiel <code>AGRAROPEN_NAMES=192.168.1.20</code>. Dann passt das Zertifikat und die Adresse steht im QR-Code. Die <code>docker-compose.yml</code> selbst bleibt unverändert.</li><li>Im Ordner starten:</li></ol>
 <pre><code>docker compose up -d
 docker logs agraropen</code></pre>
 <p><code>docker logs agraropen</code> zeigt die Adresse und den Hof-Code. Die Daten liegen im Docker-Volume <code>agraropen-daten</code>.</p>
-<p><strong>Port ändern:</strong> Ist Port 8443 schon belegt, in der <code>docker-compose.yml</code> beide Zahlen bei <code>ports</code> ändern (zum Beispiel <code>&quot;9443:9443&quot;</code>) und die Zeile <code>AGRAROPEN_PORT: 9443</code> einschalten.</p>
+<p><strong>Port ändern:</strong> Ist Port 8443 schon belegt, in die <code>.env</code> eine zweite Zeile schreiben, zum Beispiel <code>AGRAROPEN_PORT=9443</code>, und <code>docker compose up -d</code> noch einmal ausführen.</p>
 <p><strong>Handy findet den Hof-Server nicht von selbst:</strong> Im normalen Docker-Netz kommt die Suche der Handy-App nicht an. Verbinde das Handy dann mit „QR-Code scannen“ oder gib die Adresse ein. Unter Linux kannst du stattdessen <code>network_mode: host</code> einschalten (steht in der Datei), dann findet die App ihn auch so.</p>
 <p><strong>Aktualisieren:</strong> Im Ordner mit der <code>docker-compose.yml</code>:</p>
 <pre><code>docker compose pull &amp;&amp; docker compose up -d</code></pre>
 <p>Die App zeigt diesen Befehl auch an, wenn es eine neue Version gibt. Die Daten bleiben im Volume.</p>
-<p>Hast du den Hof-Server früher selbst mit <code>docker compose up -d --build</code> gebaut, dann lege die neue <code>docker-compose.yml</code> aus dem Release in <strong>denselben Ordner</strong>. Der Ordnername gehört zum Namen des Daten-Volumes. Danach wie oben aktualisieren.</p>
+<p><strong>Neue docker-compose.yml:</strong> Normalerweise brauchst du sie nicht, <code>pull</code> reicht. Willst oder musst du sie doch ersetzen (Download oben), dann lege sie in <strong>denselben Ordner</strong>. Der Ordnername gehört zum Namen des Daten-Volumes. Hast du in der alten Datei selbst etwas geändert (Port, <code>AGRAROPEN_NAMES</code>), übernimm das vorher in die <code>.env</code>, sonst geht es verloren. Die <code>.env</code> bleibt beim Ersetzen erhalten. Danach wie oben aktualisieren.</p>
+<p>Hast du den Hof-Server früher selbst mit <code>docker compose up -d --build</code> gebaut, musst du die <code>docker-compose.yml</code> einmal so ersetzen.</p>
 <p><strong>Sichern:</strong> Den Hof-Server kurz anhalten und das Volume in eine Datei packen:</p>
 <pre><code>docker compose stop
 docker run --rm --user root -v agraropen_agraropen-daten:/data -v &quot;$PWD&quot;:/sicherung ghcr.io/skafuu/agraropen tar czf /sicherung/agraropen-daten.tar.gz -C /data .
@@ -90,7 +91,7 @@ docker compose start</code></pre>
 <p>Öffne die Adresse des Hof-Servers im Browser, zum Beispiel <code>https://192.168.1.20:8443</code>. Beim ersten Mal warnt der Browser vor dem Zertifikat. Das ist normal: Der Hof-Server hat ein eigenes Zertifikat. Wähle <em>Erweitert</em> und <em>Weiter zu …</em>.</p>
 <p>Danach richtest du den Hof ein. Das steht im nächsten Kapitel.</p>
 <nav class="blaettern" aria-label="Blättern"><a class="zurueck" href="was-ist-agraropen.html"><small>zurück</small>Was ist AgrarOpen</a><a class="weiter" href="erste-schritte.html"><small>weiter</small>Erste Schritte</a></nav>
-<footer>Anleitung für AgrarOpen 0.1.31 · <a href="../index.html">Startseite</a> · <a href="https://www.mt-automation.at/agraropen/datenschutz">Datenschutz</a> · <a href="https://www.mt-automation.at/agraropen/nutzungsbedingungen">Nutzungsbedingungen</a> · <a href="https://www.mt-automation.at/agraropen/quellcode">Quellcode</a> · <a href="https://www.mt-automation.at/impressum.html">Impressum</a></footer>
+<footer>Anleitung für AgrarOpen 0.1.32 · <a href="../index.html">Startseite</a> · <a href="https://www.mt-automation.at/agraropen/datenschutz">Datenschutz</a> · <a href="https://www.mt-automation.at/agraropen/nutzungsbedingungen">Nutzungsbedingungen</a> · <a href="https://www.mt-automation.at/agraropen/quellcode">Quellcode</a> · <a href="https://www.mt-automation.at/impressum.html">Impressum</a></footer>
 </main>
 </div>
 <script src="suche.js"></script>
