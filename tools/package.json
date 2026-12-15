@@ -1,0 +1,12 @@
+{
+  "name": "agraropen-tools",
+  "private": true,
+  "type": "module",
+  "description": "Nur für tools/play-publish.mjs (Google Play). Nicht im Docker-Image, nicht in der App.",
+  "scripts": {
+    "test": "node --test play-publish.test.mjs"
+  },
+  "dependencies": {
+    "@googleapis/androidpublisher": "^42.3.1"
+  }
+}

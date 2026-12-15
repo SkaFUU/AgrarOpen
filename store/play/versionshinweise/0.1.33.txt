@@ -1,0 +1,12 @@
+<en-US>
+First version on Google Play.
+• Connection to the farm server now runs entirely through the app's own certificate check (pinned fingerprint).
+• No cloud backup of farm data.
+• Updates come from Google Play; the farm server still updates itself.
+</en-US>
+<de-DE>
+Erste Version bei Google Play.
+• Die Verbindung zum Hof-Server läuft jetzt ganz über die eigene Zertifikatsprüfung der App (fester Fingerabdruck).
+• Keine Cloud-Sicherung der Hofdaten.
+• Updates kommen über Google Play; der Hof-Server aktualisiert sich weiter selbst.
+</de-DE>

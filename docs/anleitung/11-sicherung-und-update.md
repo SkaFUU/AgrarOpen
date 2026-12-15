@@ -12,7 +12,7 @@ Unter *Einrichten → Sicherung* siehst du, was auf diesem Gerät gespeichert is
 
 Wie oft?
 
-- **Ohne Hof-Server**: ab und zu, mindestens einmal im Monat und vor jedem Update. Ohne Sicherung sind die Daten weg, wenn das Gerät kaputt geht.
+- **Ohne Hof-Server**: ab und zu, mindestens einmal im Monat und vor jedem Update. Ohne Sicherung sind die Daten weg, wenn das Gerät kaputt geht. Die Android-Sicherung über das Google-Konto und der Umzug auf ein neues Handy nehmen die Daten von AgrarOpen bewusst nicht mit.
 - **Mit Hof-Server**: Der Hof-Server hat ohnehin alles. Eine Sicherung zusätzlich schadet nie – vor allem vor einem Update.
 
 > **Tipp:** Läuft der Hof-Server auf Proxmox, sichere den Container zusätzlich mit der Sicherung von Proxmox.
@@ -39,7 +39,9 @@ Angenommen werden nur Updates mit gültiger Signatur.
 
 ### Handy-App aktualisieren
 
-Gibt es eine neue Handy-App, zeigt die App beim Start einen Hinweis. Unter *Einrichten → Geräte & Hof-Server* steht dann „Neue Handy-App …“.
+**Aus Google Play installiert:** Google Play aktualisiert die App wie jede andere. Die App selbst zeigt dann keinen Hinweis auf neue Versionen.
+
+**Als APK installiert:** Gibt es eine neue Handy-App, zeigt die App beim Start einen Hinweis. Unter *Einrichten → Geräte & Hof-Server* steht dann „Neue Handy-App …“.
 
 1. „Handy-App herunterladen“ tippen. Das öffnet den Download im Browser.
 2. Die Datei öffnen. Android fragt „Aktualisieren?“ – bestätigen.

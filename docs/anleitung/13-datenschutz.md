@@ -1,7 +1,7 @@
 # Datenschutz
 <!-- kurz: Deine Daten bleiben auf deinen Geräten und deinem Hof-Server. Links zu Datenschutz, Nutzungsbedingungen und Impressum. -->
 
-AgrarOpen arbeitet auf den Geräten deines Hofs und auf deinem eigenen Hof-Server. Es gibt keine Konten bei uns, keine Werbung, keine Analyse und keinen Server von uns. Deine Betriebsdaten bekommen wir nicht. Die Geräte gleichen direkt und verschlüsselt mit deinem Hof-Server ab. Für Karte, Wetter, Satellitenbilder, AMA-Daten, das Pflanzenschutzmittelregister und Updates verbindet sich AgrarOpen mit öffentlichen Diensten. Dabei sieht der Dienst deine IP-Adresse. Gesendet wird nur, was für die Abfrage nötig ist, zum Beispiel eine Koordinate für das Wetter – keine Namen, keine Betriebsdaten, keine Feldgrenzen. Dein Standort für „Mein Standort“ bleibt auf dem Gerät.
+AgrarOpen arbeitet auf den Geräten deines Hofs und auf deinem eigenen Hof-Server. Es gibt keine Konten bei uns, keine Werbung, keine Analyse und keinen Server von uns. Deine Betriebsdaten bekommen wir nicht – auch keine Fotos, Belege (Foto oder PDF), Preise und Kosten oder Pachtverträge mit Verpächter, Pachtzins und Zahlungen. Die Geräte gleichen direkt und verschlüsselt mit deinem Hof-Server ab. Für Karte, Wetter, Satellitenbilder, AMA-Daten, das Pflanzenschutzmittelregister und Updates verbindet sich AgrarOpen mit öffentlichen Diensten. Dabei sieht der Dienst deine IP-Adresse. Gesendet wird nur, was für die Abfrage nötig ist, zum Beispiel eine Koordinate für das Wetter – keine Namen, keine Betriebsdaten, keine Feldgrenzen. Dein Standort für „Mein Standort“ bleibt auf dem Gerät.
 
 Alles Genaue steht in diesen Seiten:
 

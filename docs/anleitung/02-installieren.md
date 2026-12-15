@@ -1,11 +1,11 @@
 # Installieren
-<!-- kurz: Handy (APK), Windows, Linux und der Hof-Server auf Proxmox oder Linux. -->
+<!-- kurz: Handy (Google Play oder APK), Windows, Linux und der Hof-Server auf Proxmox oder Linux. -->
 
 Alle Dateien gibt es bei den [Releases auf GitHub](https://github.com/SkaFUU/AgrarOpen/releases/latest). Dort steht bei jeder Version, welche Datei wofür ist. Wähle immer die neueste Version.
 
 | Gerät | Datei |
 |---|---|
-| Android-Handy oder -Tablet | `AgrarOpen-<Version>.apk` |
+| Android-Handy oder -Tablet | Google Play oder `AgrarOpen-<Version>.apk` |
 | Windows-PC | `AgrarOpen-<Version>-Setup.exe` |
 | Linux-PC (Ubuntu 24.04, Debian 13 oder neuer) | `AgrarOpen-<Version>-amd64.deb` |
 | Nur Hof-Server auf Linux oder Raspberry Pi | `agraropen-<Version>-linux-x64.tar.gz` bzw. `-linux-arm64.tar.gz` |
@@ -16,12 +16,16 @@ Die Datei `AgrarOpen-Altprogramm-<Version>.exe` brauchst du nicht. Sie ist nur f
 
 ## Handy (Android)
 
+**Einfachster Weg: Google Play.** Im Play Store nach „AgrarOpen“ suchen (Anbieter MT-Automation) und „Installieren“ tippen. Updates kommen dann über Google Play.
+
+**Ohne Google Play:** die APK von GitHub.
+
 1. Am Handy die [Release-Seite](https://github.com/SkaFUU/AgrarOpen/releases/latest) öffnen und die Datei `AgrarOpen-<Version>.apk` tippen. Das Handy lädt sie herunter.
 2. Die heruntergeladene Datei öffnen.
 3. Beim ersten Mal fragt Android, ob der Browser (bzw. der Datei-Manager) Apps installieren darf. Das heißt je nach Handy „Unbekannte Apps installieren“ oder „Aus dieser Quelle installieren“. Einmal erlauben und zurück.
 4. „Installieren“ tippen. Danach „Öffnen“.
 
-Die App ist nicht im Play Store. Darum fragt Android so genau nach. Die App-Dateien stecken in der APK, die App läuft also auch ohne Internet.
+Bei einer APK von außerhalb des Play Store fragt Android so genau nach. Beide Wege liefern dieselbe App mit derselben Signatur. Die App-Dateien stecken in der App selbst, sie läuft also auch ohne Internet.
 
 > **Tipp:** Hast du schon einen Hof-Server? Dann tippst du in der App „Mit dem Hof-Server verbinden“ und danach „QR-Code scannen“. Wie das geht, steht unter [Weitere Geräte verbinden](04-geraete-verbinden.md).
 

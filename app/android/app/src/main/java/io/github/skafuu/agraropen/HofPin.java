@@ -2,13 +2,15 @@ package io.github.skafuu.agraropen;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.util.Base64;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
@@ -18,38 +20,102 @@ import java.net.NetworkInterface;
 import java.net.SocketTimeoutException;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.cert.Certificate;
 import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import javax.net.ssl.HostnameVerifier;
+import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLException;
 import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManager;
-import javax.net.ssl.X509TrustManager;
 
 /**
  * Fingerabdrücke der eigenen Hof-Server merken (wie im QR-Code: SHA-256 des öffentlichen Schlüssels, base64url).
  *   trust({ pin })  – merken (aus dem QR-Code)
  *   probe({ url })  – Fingerabdruck des Servers unter der Adresse lesen, ohne etwas zu schicken (zum Abtippen ohne QR-Code)
+ *   http({ … })     – Anfrage an den Hof-Server, nur mit gemerktem Fingerabdruck
  */
 @CapacitorPlugin(name = "HofPin")
 public class HofPin extends Plugin {
   private static final String PREFS = "hofpin", KEY = "pins";
 
-  static String pinOf(X509Certificate cert) {
-    try {
-      byte[] h = MessageDigest.getInstance("SHA-256").digest(cert.getPublicKey().getEncoded());
-      return Base64.encodeToString(h, Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
-    } catch (Exception e) { return ""; }
-  }
+  static String pinOf(X509Certificate cert) { return HofTrust.pinOf(cert); }
 
   static boolean trusted(Context c, String pin) {
     return !pin.isEmpty() && c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getStringSet(KEY, new HashSet<String>()).contains(pin);
+  }
+
+  private HofTrust.Pinned pinned;
+  private SSLSocketFactory factory;
+  /** einmal angelegt: Fabrik und Prüfer müssen gleich bleiben, sonst nimmt HttpsURLConnection keine Verbindung aus dem Pool */
+  private HostnameVerifier verifier;
+
+  @Override
+  public void load() {
+    try {
+      pinned = new HofTrust.Pinned(pin -> trusted(getContext(), pin));
+      verifier = pinned.hostnames();
+      SSLContext ctx = SSLContext.getInstance("TLS");
+      ctx.init(null, new TrustManager[] { pinned }, null);
+      factory = ctx.getSocketFactory();
+    } catch (Exception e) { factory = null; }
+  }
+
+  /**
+   * Anfrage an den Hof-Server (Gegenstück am PC: desktop/src-tauri/src/hof.rs hof_http).
+   * Vertraut NUR gemerkten Fingerabdrücken – die WebView selbst nimmt kein selbst ausgestelltes Zertifikat an.
+   *   http({ url, method, headers, body, timeout }) → { status, body }
+   */
+  @PluginMethod
+  public void http(PluginCall call) {
+    String url = call.getString("url", ""), method = call.getString("method", "GET"), body = call.getString("body", null);
+    int timeout = call.getInt("timeout", 60000);
+    JSObject headers = call.getObject("headers", new JSObject());
+    new Thread(() -> {
+      HttpsURLConnection c = null;
+      try {
+        URI u = URI.create(url);
+        if (!"https".equals(u.getScheme()) || u.getHost() == null) throw new Exception("Adresse muss mit https:// beginnen");
+        if (factory == null) throw new Exception("TLS nicht verfügbar");
+        c = (HttpsURLConnection) u.toURL().openConnection();
+        c.setSSLSocketFactory(factory);
+        c.setHostnameVerifier(verifier);
+        c.setConnectTimeout(Math.min(timeout, 6000));
+        c.setReadTimeout(timeout);
+        c.setUseCaches(false);
+        c.setInstanceFollowRedirects(false);
+        c.setRequestMethod(method == null ? "GET" : method.toUpperCase(java.util.Locale.ROOT));
+        Iterator<String> it = headers.keys();
+        while (it.hasNext()) { String k = it.next(); c.setRequestProperty(k, headers.getString(k)); }
+        if (body != null) {
+          byte[] b = body.getBytes(StandardCharsets.UTF_8);
+          c.setDoOutput(true);
+          c.setFixedLengthStreamingMode(b.length);
+          try (OutputStream o = c.getOutputStream()) { o.write(b); }
+        }
+        int status = c.getResponseCode();
+        InputStream in = status >= 400 ? c.getErrorStream() : c.getInputStream();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        if (in != null) try (InputStream i = in) { byte[] buf = new byte[65536]; int n; while ((n = i.read(buf)) > 0) out.write(buf, 0, n); }
+        JSObject r = new JSObject();
+        r.put("status", status);
+        r.put("body", new String(out.toByteArray(), StandardCharsets.UTF_8));
+        call.resolve(r);
+      } catch (Exception e) {
+        if (c != null) c.disconnect();
+        // fremdes Zertifikat: eigener Code, damit die App „anderes Zertifikat – neu koppeln?“ zeigt statt „nicht erreichbar“
+        if (HofTrust.pinAbgelehnt(e)) call.reject(HofTrust.TEXT_PIN, HofTrust.CODE_PIN);
+        else call.reject("Hof-Server nicht erreichbar: " + e.getMessage());
+      }
+      // ohne disconnect(): die Verbindung bleibt im Pool (Keep-Alive), der nächste Abgleich spart den TLS-Handshake
+    }).start();
   }
 
   @PluginMethod
@@ -70,20 +136,17 @@ public class HofPin extends Plugin {
       try {
         URI u = URI.create(url);
         if (!"https".equals(u.getScheme()) || u.getHost() == null) throw new Exception("Adresse muss mit https:// beginnen");
-        TrustManager[] all = { new X509TrustManager() {   // nur zum Lesen des Zertifikats – es werden keine Daten geschickt
-          public void checkClientTrusted(X509Certificate[] c, String a) { }
-          public void checkServerTrusted(X509Certificate[] c, String a) { }
-          public X509Certificate[] getAcceptedIssuers() { return new X509Certificate[0]; }
-        } };
+        // nur lesen: der TrustManager merkt sich das Zertifikat und lehnt es ab – der Handshake bricht ab, es geht nichts weg
+        HofTrust.Reader reader = new HofTrust.Reader();
         SSLContext ctx = SSLContext.getInstance("TLS");
-        ctx.init(null, all, null);
+        ctx.init(null, new TrustManager[] { reader }, null);
         try (SSLSocket s = (SSLSocket) ctx.getSocketFactory().createSocket()) {
           s.connect(new InetSocketAddress(u.getHost(), u.getPort() > 0 ? u.getPort() : 443), 6000);
           s.setSoTimeout(6000);
-          s.startHandshake();
-          Certificate[] chain = s.getSession().getPeerCertificates();
+          try { s.startHandshake(); } catch (SSLException expected) { /* gewollt: Zertifikat nur gelesen */ }
+          if (reader.seen == null) throw new Exception("kein Zertifikat erhalten");
           JSObject r = new JSObject();
-          r.put("pin", pinOf((X509Certificate) chain[0]));
+          r.put("pin", pinOf(reader.seen));
           call.resolve(r);
         }
       } catch (Exception e) { call.reject("Hof-Server nicht erreichbar: " + e.getMessage()); }

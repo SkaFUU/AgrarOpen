@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- Vorstellungsgrafik für Google Play (1024×500). Erzeugen: store/play/grafik/vorstellung.ps1
+     ?lang=de oder ?lang=en; Bildschirmfoto aus ../screenshots/<lang>/ (nur Musterhof-Daten) -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin:0; width:1024px; height:500px; overflow:hidden; }
+  body { font-family:"Segoe UI", Roboto, Arial, sans-serif; color:#fff;
+    background:linear-gradient(160deg, #23704a 0%, #174d33 100%); position:relative; }
+  .feld { position:absolute; left:-40px; right:-40px; height:26px; border-radius:50%; border-top:14px solid; background:none; }
+  .f1 { bottom:52px; border-color:#ffd23f; opacity:.9; }
+  .f2 { bottom:4px; border-color:#e0a91f; opacity:.9; }
+  .text { position:absolute; left:64px; top:92px; width:520px; }
+  .kopf { display:flex; align-items:center; gap:22px; }
+  .kopf svg { width:96px; height:96px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
+  h1 { font-size:64px; font-weight:700; margin:0; letter-spacing:-1px; }
+  p.lead { font-size:31px; line-height:1.28; margin:30px 0 0; font-weight:600; }
+  p.klein { font-size:22px; line-height:1.35; margin:16px 0 0; color:#d8f3dc; }
+  .handy { position:absolute; right:84px; top:34px; width:236px; height:472px; border-radius:34px; background:#111;
+    padding:9px; box-shadow:0 18px 40px rgba(0,0,0,.4); transform:rotate(4deg); }
+  .handy img { width:100%; height:100%; object-fit:cover; object-position:top; border-radius:26px; display:block; }
+</style>
+</head>
+<body>
+  <div class="feld f1"></div><div class="feld f2"></div>
+  <div class="text">
+    <div class="kopf">
+      <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#174d33"/>
+        <path d="M256 300 C256 230 220 190 150 186 C146 254 188 296 256 300 Z" fill="#5fd35a"/>
+        <path d="M256 268 C256 186 300 130 378 124 C384 210 330 262 256 268 Z" fill="#b9f566"/>
+        <path d="M256 300 L256 250" stroke="#5fd35a" stroke-width="16" stroke-linecap="round"/>
+        <path d="M118 350 Q256 318 394 350" stroke="#ffd23f" stroke-width="18" stroke-linecap="round" fill="none"/>
+        <path d="M96 400 Q256 360 416 400" stroke="#e0a91f" stroke-width="18" stroke-linecap="round" fill="none"/></svg>
+      <h1>AgrarOpen</h1>
+    </div>
+    <p class="lead" id="lead"></p>
+    <p class="klein" id="klein"></p>
+  </div>
+  <div class="handy"><img id="bild" alt=""></div>
+<script>
+  const T = {
+    de:{ lead:'Schlagkartei, Pflanzenschutz und Düngung für Österreich', klein:'Ohne Konto, ohne Cloud – Daten bleiben am Hof.' },
+    en:{ lead:'Field records, crop protection and fertilising for Austrian farms', klein:'No account, no cloud – your data stays on your farm.' },
+  };
+  const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'de';
+  document.documentElement.lang = lang;
+  document.getElementById('lead').textContent = T[lang].lead;
+  document.getElementById('klein').textContent = T[lang].klein;
+  document.getElementById('bild').src = `../screenshots/${lang}/2-karte.png`;
+</script>
+</body>
+</html>

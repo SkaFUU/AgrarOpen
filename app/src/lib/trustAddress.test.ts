@@ -24,7 +24,8 @@ describe('trustAddress bei nicht erreichbarem Hof-Server', () => {
   });
   it('danach meldet serverInfo verständlich „nicht erreichbar“ (ein Error mit Text)', () => {
     const s = fs.readFileSync(path.join(dir, 'sync/sync.svelte.ts'), 'utf8');
-    expect(s).toMatch(/catch \{ throw away\(unreachable\(u\)\); \}/);
+    expect(s).toMatch(/catch \(e\) \{ throw hofNichtDa\(e, u\); \}/);
+    expect(s).toMatch(/: away\(unreachable\(url\)\);/);   // ohne fremdes Zertifikat weiter „nicht erreichbar“ (pinFremd.test.ts)
     expect(s).toContain('const away = (msg: string) => Object.assign(new Error(msg)');
   });
 });

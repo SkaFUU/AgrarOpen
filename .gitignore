@@ -33,6 +33,10 @@ release-key*
 .env.*
 local.properties
 key.properties
+# Google-Play-Schlüssel (Pfad über AGRAROPEN_PLAY_KEY, siehe store/play-api-einrichten.md)
+.agraropen-play/
+key.json
+*-key.json
 
 # Gebautes und Werkzeuge
 build/
@@ -51,3 +55,5 @@ target/
 logs/
 *.hprof
 screenshots/
+# Store-Bilder für Google Play gehören ins Repo
+!store/play/screenshots/

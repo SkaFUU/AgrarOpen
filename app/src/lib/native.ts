@@ -30,10 +30,29 @@ export const appUpdate = {
   install: () => tauri!.invoke<string>('app_update_install'),
 };
 
-/** fetch für Anfragen an den Hof-Server – im Desktop-Programm über Rust (vertraut dem gemerkten Fingerabdruck) */
+/** Fehlercode, wenn der Hof-Server ein fremdes Zertifikat zeigt (HofPin.java CODE_PIN; am PC erkennt man es am Text aus hof.rs) */
+export const PIN_FREMD = 'PIN_FREMD';
+/** Fehler von HofPin.http bzw. hof_http als Error; fremdes Zertifikat bekommt code PIN_FREMD */
+export function hofFehler(e: unknown): Error & { code?: string } {
+  const msg = e instanceof Error ? e.message : typeof e === 'object' && e && 'message' in e ? String((e as { message: unknown }).message) : String(e);
+  const code = typeof e === 'object' && e && 'code' in e ? (e as { code: unknown }).code : undefined;
+  const fremd = code === PIN_FREMD || /Fingerabdruck (des Hof-Servers ist )?nicht gemerkt/.test(msg);
+  return Object.assign(new Error(msg), fremd ? { code:PIN_FREMD } : {});
+}
+
+/** fetch für Anfragen an den Hof-Server – im Desktop-Programm über Rust, in der Handy-App über HofPin.http
+ *  (beide vertrauen nur dem gemerkten Fingerabdruck; die WebView selbst nimmt kein selbst ausgestelltes Zertifikat an) */
 export async function hofFetch(url: string, init: { method?: string; headers?: Record<string, string>; body?: string; timeout?: number } = {}): Promise<Response> {
-  if (!tauri) return fetch(url, { method:init.method, headers:init.headers, body:init.body, signal:AbortSignal.timeout(init.timeout ?? 60000) });
-  const r = await tauri.invoke<{ status: number; body: string }>('hof_http', { req:{ url, method:init.method, headers:init.headers, body:init.body, timeout_ms:init.timeout } });
+  let r: { status: number; body: string };
+  if (tauri) {
+    try { r = await tauri.invoke<{ status: number; body: string }>('hof_http', { req:{ url, method:init.method, headers:init.headers, body:init.body, timeout_ms:init.timeout } }); }
+    catch (e) { throw hofFehler(e); }
+  }
+  else if (isNative) {
+    try { r = await HofPin.http({ url, method:init.method ?? 'GET', headers:init.headers ?? {}, body:init.body, timeout:init.timeout ?? 60000 }); }
+    catch (e) { throw hofFehler(e); }
+  }
+  else return fetch(url, { method:init.method, headers:init.headers, body:init.body, signal:AbortSignal.timeout(init.timeout ?? 60000) });
   return new Response(r.body, { status:r.status, headers:{ 'content-type':'application/json' } });
 }
 
@@ -41,17 +60,26 @@ declare const __APP_VERSION__: string;
 /** Version der App (aus app/package.json, beim Bauen eingesetzt) */
 export const APP_VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '0.0.0';
 
-/** Neue APK im Browser des Handys herunterladen – Android installiert sie dann über die alte (gleicher Schlüssel, Daten bleiben) */
-export const apkUrl = (version: string, name: string) => `https://github.com/SkaFUU/AgrarOpen/releases/download/v${version}/${name}`;
+declare const __PLAY__: boolean;
+/** Play-Variante (AGRAROPEN_PLAY=1 beim Bauen, tools/build-android.mjs): Updates nur über Google Play, kein APK-Hinweis und kein Download-Link */
+export const PLAY: boolean = __PLAY__;
+
+/** Neue APK im Browser des Handys herunterladen – Android installiert sie dann über die alte (gleicher Schlüssel, Daten bleiben).
+ *  In der Play-Variante leer (dort wird der Knopf nie gezeigt und die Adresse fällt beim Bauen ganz weg). */
+export const apkUrl = (version: string, name: string) => PLAY ? '' : `https://github.com/SkaFUU/AgrarOpen/releases/download/v${version}/${name}`;
 /** a neuer als b? (1.2.10 > 1.2.9) */
-function newer(a: string, b: string) {
+export function newer(a: string, b: string) {
   const x = a.split('.').map(Number), y = b.split('.').map(Number);
   for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0);
   return false;
 }
-/** Neuere APK laut Hof-Server (nur in der Handy-App, sonst null) */
+/** Neuere APK laut Hof-Server: nur, wenn sie gezeigt werden darf (Handy-App, nicht aus Google Play) */
+export function apkHinweis(st: { android?: { version: string; name: string } | null }, o: { native: boolean; play: boolean; version: string }) {
+  return !o.play && o.native && st.android && newer(st.android.version, o.version) ? st.android : null;
+}
+/** Neuere APK laut Hof-Server (nur in der Handy-App außerhalb von Play, sonst null) */
 export const newerApk = (st: { android?: { version: string; name: string } | null }) =>
-  isNative && st.android && newer(st.android.version, APP_VERSION) ? st.android : null;
+  PLAY ? null : apkHinweis(st, { native:isNative, play:PLAY, version:APP_VERSION });
 
 /** Drucken bzw. als PDF speichern. Im Android-WebView tut window.print() nichts – dort der Druckdienst
  *  (android/.../Drucken.java); das Versprechen erfüllt sich erst, wenn der Druck fertig oder abgebrochen ist. */
@@ -85,6 +113,7 @@ const HofPin = registerPlugin<{
   trust(o: { pin: string }): Promise<void>;
   probe(o: { url: string }): Promise<{ pin: string }>;
   discover(o: { hosts?: string[]; port?: number; ms?: number }): Promise<{ servers: Found[] }>;
+  http(o: { url: string; method: string; headers: Record<string, string>; body?: string; timeout: number }): Promise<{ status: number; body: string }>;
 }>('HofPin');
 
 /** Hof-Server im Heimnetz suchen (UDP-Rundruf, nur in der Handy-App). Hof-Code kommt dabei nie mit. */

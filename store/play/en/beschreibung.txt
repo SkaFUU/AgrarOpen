@@ -1,0 +1,29 @@
+AgrarOpen is a field record book and work diary for farms in Austria – on the phone, on the PC and with your own farm server. No account, no cloud, no ads. Your data stays on your devices.
+
+The app is in German and follows Austrian rules (AMA, BAES, Nitrate Action Programme).
+
+<b>What AgrarOpen does</b>
+• Fields with boundaries on the map (basemap.at), crops per year, import from the eAMA export (INVEKOS GIS)
+• Record work: sowing, crop protection, fertilising, harvest, tillage – also for several fields at once
+• Crop protection with the official Austrian plant protection product register (BAES): approval, rates, pre-harvest intervals, buffer zones
+• Fertilising under the Nitrate Action Programme: nitrogen balance, 170 kg limit, manure transfers
+• Field mode: shows which field you are standing on, with photos and notes for that field
+• Records and reports for inspections and authorities
+• Optional modules: organic (conversion, organic checks), livestock and manure storage, leases, weather with spray traffic light and rain radar (GeoSphere Austria, MET Norway), satellite images (via the farm server)
+
+<b>Several devices, one farm</b>
+With the free AgrarOpen farm server (Windows, Linux, Raspberry Pi, Docker, Proxmox) all phones and PCs of the farm sync their data – in your own network, encrypted and pinned to the server's fingerprint. Connect with a QR code or farm code. Without a farm server the app works on the phone alone.
+
+<b>Try it right away</b>
+The "Musterhof" demo farm shows every feature with made-up sample data – no setup, no server.
+
+<b>Your data</b>
+• No account, no login, no ads, no analytics
+• Stored only on the device and on your own farm server – not with the developer and not in a cloud backup
+• Camera only for QR codes and field photos, location only for the map and field mode
+• Open source (AGPL-3.0), source code on GitHub
+
+The app does not replace legal advice – the official rules apply.
+
+Guide (German): https://www.mt-automation.at/agraropen/anleitung/
+By Michael Thallmayer (MT-Automation) – made on a farm, for farms.

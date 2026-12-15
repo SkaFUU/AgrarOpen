@@ -43,7 +43,7 @@
 <div class="bilder"><figure><img src="bilder/11-sicherung@2x.webp" alt="Daten und Sicherung" width="360" height="760" loading="lazy"><figcaption>Daten und Sicherung</figcaption></figure></div>
 <ul><li><strong>„Sicherung herunterladen“</strong>: speichert alle Daten dieses Geräts als eine Datei. Heb sie an einem zweiten Ort auf, z. B. auf einem USB-Stick oder einem anderen PC.</li><li><strong>„Sicherung wiederherstellen“</strong>: holt eine solche Datei zurück. Das darf nur ein Betriebsführer. Der Stand auf dem Gerät wird dabei durch die Sicherung ersetzt.</li></ul>
 <p>Wie oft?</p>
-<ul><li><strong>Ohne Hof-Server</strong>: ab und zu, mindestens einmal im Monat und vor jedem Update. Ohne Sicherung sind die Daten weg, wenn das Gerät kaputt geht.</li><li><strong>Mit Hof-Server</strong>: Der Hof-Server hat ohnehin alles. Eine Sicherung zusätzlich schadet nie – vor allem vor einem Update.</li></ul>
+<ul><li><strong>Ohne Hof-Server</strong>: ab und zu, mindestens einmal im Monat und vor jedem Update. Ohne Sicherung sind die Daten weg, wenn das Gerät kaputt geht. Die Android-Sicherung über das Google-Konto und der Umzug auf ein neues Handy nehmen die Daten von AgrarOpen bewusst nicht mit.</li><li><strong>Mit Hof-Server</strong>: Der Hof-Server hat ohnehin alles. Eine Sicherung zusätzlich schadet nie – vor allem vor einem Update.</li></ul>
 <div class="hinweis"><p><strong>Tipp:</strong> Läuft der Hof-Server auf Proxmox, sichere den Container zusätzlich mit der Sicherung von Proxmox.</p></div>
 <h2 id="update-die-richtige-reihenfolge">Update: die richtige Reihenfolge</h2>
 <ol><li><strong>Sicherung herunterladen</strong> (siehe oben).</li><li><strong>Hof-Server aktualisieren.</strong></li><li><strong>Danach die Geräte</strong>: Handys, PCs, Tablets. Zuerst die, die am Feld eintragen.</li></ol>
@@ -54,7 +54,8 @@
 <p>Der Hof-Server lädt das Update, prüft die Signatur und startet neu. Er ist dabei etwa eine Minute nicht erreichbar. Die Daten bleiben erhalten. Danach lädt sich die App von selbst neu.</p>
 <p>Angenommen werden nur Updates mit gültiger Signatur.</p>
 <h3 id="handy-app-aktualisieren">Handy-App aktualisieren</h3>
-<p>Gibt es eine neue Handy-App, zeigt die App beim Start einen Hinweis. Unter <em>Einrichten → Geräte &amp; Hof-Server</em> steht dann „Neue Handy-App …“.</p>
+<p><strong>Aus Google Play installiert:</strong> Google Play aktualisiert die App wie jede andere. Die App selbst zeigt dann keinen Hinweis auf neue Versionen.</p>
+<p><strong>Als APK installiert:</strong> Gibt es eine neue Handy-App, zeigt die App beim Start einen Hinweis. Unter <em>Einrichten → Geräte &amp; Hof-Server</em> steht dann „Neue Handy-App …“.</p>
 <ol><li>„Handy-App herunterladen“ tippen. Das öffnet den Download im Browser.</li><li>Die Datei öffnen. Android fragt „Aktualisieren?“ – bestätigen.</li></ol>
 <p>Die Daten auf dem Handy bleiben. Dafür braucht das Handy Internet.</p>
 <h3 id="windows-und-linux-programm-aktualisieren">Windows- und Linux-Programm aktualisieren</h3>
@@ -66,7 +67,7 @@
 <div class="hinweis"><p>Hof-Server ist älter als diese App – bitte zuerst den Hof-Server aktualisieren.</p></div>
 <p>Das ist nicht schlimm. Bis der Hof-Server aktualisiert ist, sind neuere Funktionen gesperrt. Was das Gerät einträgt, bleibt auf dem Gerät gespeichert und wird danach nachgeholt. Aktualisiere einfach den Hof-Server wie oben beschrieben.</p>
 <nav class="blaettern" aria-label="Blättern"><a class="zurueck" href="module.html"><small>zurück</small>Module</a><a class="weiter" href="fragen-und-probleme.html"><small>weiter</small>Häufige Fragen und Probleme</a></nav>
-<footer>Anleitung für AgrarOpen 0.1.32 · <a href="../index.html">Startseite</a> · <a href="https://www.mt-automation.at/agraropen/datenschutz">Datenschutz</a> · <a href="https://www.mt-automation.at/agraropen/nutzungsbedingungen">Nutzungsbedingungen</a> · <a href="https://www.mt-automation.at/agraropen/quellcode">Quellcode</a> · <a href="https://www.mt-automation.at/impressum.html">Impressum</a></footer>
+<footer>Anleitung für AgrarOpen 0.1.33 · <a href="../index.html">Startseite</a> · <a href="https://www.mt-automation.at/agraropen/datenschutz">Datenschutz</a> · <a href="https://www.mt-automation.at/agraropen/nutzungsbedingungen">Nutzungsbedingungen</a> · <a href="https://www.mt-automation.at/agraropen/quellcode">Quellcode</a> · <a href="https://www.mt-automation.at/impressum.html">Impressum</a></footer>
 </main>
 </div>
 <script src="suche.js"></script>

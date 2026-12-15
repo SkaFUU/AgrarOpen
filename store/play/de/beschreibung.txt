@@ -1,0 +1,27 @@
+AgrarOpen ist die Schlagkartei und das Arbeitstagebuch für landwirtschaftliche Betriebe in Österreich – am Handy, am PC und mit einem eigenen Hof-Server im Betrieb. Ohne Konto, ohne Cloud, ohne Werbung. Deine Daten bleiben auf deinen Geräten.
+
+<b>Was AgrarOpen kann</b>
+• Schläge mit Grenzen auf der Karte (basemap.at), Kulturen je Jahr, Übernahme aus dem eAMA-Export (INVEKOS-GIS)
+• Arbeiten eintragen: Anbau, Pflanzenschutz, Düngung, Ernte, Bodenbearbeitung – auch für mehrere Schläge auf einmal
+• Pflanzenschutz mit dem amtlichen Pflanzenschutzmittelregister (BAES): Zulassung, Aufwandmengen, Wartezeiten, Abstandsauflagen
+• Düngung nach Nitrat-Aktionsprogramm: Stickstoff-Bilanz, 170-kg-Grenze, Wirtschaftsdünger-Übernahme
+• Feldmodus: zeigt am Feld, auf welchem Schlag du stehst, mit Fotos und Notizen direkt zum Schlag
+• Aufzeichnungen und Berichte für Kontrolle und Behörde
+• Module nach Bedarf: Bio (Umstellung, Bio-Prüfungen), Tiere und Wirtschaftsdünger-Lager, Pacht, Wetter mit Spritz-Ampel und Regenradar (GeoSphere Austria, MET Norway), Satellitenbilder (über den Hof-Server)
+
+<b>Mehrere Geräte, ein Hof</b>
+Mit dem kostenlosen AgrarOpen-Hof-Server (Windows, Linux, Raspberry Pi, Docker, Proxmox) gleichen alle Handys und PCs des Betriebs ihre Daten ab – im eigenen Netz, verschlüsselt und mit festem Fingerabdruck des Servers. Verbinden per QR-Code oder Hof-Code. Ohne Hof-Server arbeitet die App allein am Handy.
+
+<b>Gleich ausprobieren</b>
+Der „Musterhof“ zeigt alle Funktionen mit erfundenen Beispieldaten – ohne Einrichtung und ohne Server.
+
+<b>Deine Daten</b>
+• Kein Konto, keine Anmeldung, keine Werbung, keine Analyse-Dienste
+• Gespeichert wird nur am Gerät und auf deinem eigenen Hof-Server – nicht beim Hersteller und nicht in einer Cloud-Sicherung
+• Kamera nur für QR-Codes und Fotos vom Feld, Standort nur für Karte und Feldmodus
+• Open Source (AGPL-3.0), Quellcode auf GitHub
+
+Die App ist auf Deutsch und auf die Regeln in Österreich ausgerichtet. Sie ersetzt keine Rechtsberatung – maßgeblich sind die amtlichen Vorgaben.
+
+Anleitung: https://www.mt-automation.at/agraropen/anleitung/
+Von Michael Thallmayer (MT-Automation) – aus der Landwirtschaft für die Landwirtschaft.

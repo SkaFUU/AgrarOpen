@@ -1,6 +1,6 @@
 [package]
 name = "agraropen"
-version = "0.1.32"
+version = "0.1.33"
 description = "AgrarOpen – Hofbuch für den eigenen Betrieb"
 authors = ["Michael Thallmayer (MT-Automation)"]
 license = "AGPL-3.0-only"

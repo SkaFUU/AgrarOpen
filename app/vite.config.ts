@@ -44,7 +44,9 @@ function lizenzen(): Plugin {
 export default defineConfig({
   base: './',
   // Version der App selbst (Handy-App vergleicht damit, ob es eine neuere APK gibt)
-  define: { __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version) },
+  // __PLAY__: Variante für Google Play (AGRAROPEN_PLAY=1, tools/build-android.mjs) – ohne APK-Hinweis und Download-Link
+  define: { __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version),
+    __PLAY__: JSON.stringify(process.env.AGRAROPEN_PLAY === '1') },
   plugins: [svelte(), basicSsl(), lizenzen(), offline()],
   server: { host: true, port: 5173 },     // host: auch im Heimnetz erreichbar
   preview: { host: true, port: 4173 },

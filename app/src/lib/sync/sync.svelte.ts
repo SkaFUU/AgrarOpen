@@ -6,7 +6,7 @@ import { encodeRow, decodeRow, markAllSql, nachholen, stufeFragen, CHUNK, NUR_CH
 import { readPair } from './pair';
 import { hofAdresse } from './adresse';
 import { farbUmstellung, farbUmstellungStmts } from '../kulturFarben';
-import { hofFetch, hasPin, discover, probePin } from '../native';
+import { hofFetch, hasPin, discover, probePin, PIN_FREMD } from '../native';
 import { umzugSucher, gleicherServer } from './umzug';
 import { say } from '../nav.svelte';
 
@@ -110,12 +110,16 @@ const countOpen = async () => { sync.open = Number((await db.get('SELECT count(*
 
 const clean = hofAdresse;
 const unreachable = (url: string) => `Hof-Server nicht erreichbar. Ist er eingeschaltet und bist du im selben WLAN? ${hasPin ? '' : `Beim ersten Mal ${url} einmal im Browser öffnen und die Zertifikatswarnung bestätigen.`}`;
+export const TEXT_PIN_FREMD = 'Hof-Server meldet sich mit einem anderen Zertifikat – neu koppeln?';
+/** Fehler aus hofFetch: fremdes Zertifikat ist ein echter Fehler (wird angezeigt), alles andere „nicht erreichbar“ (kommt später) */
+export const hofNichtDa = (e: unknown, url: string) =>
+  (e as { code?: string } | null)?.code === PIN_FREMD ? Object.assign(new Error(TEXT_PIN_FREMD), { fremd:true }) : away(unreachable(url));
 
 /** Was ist unter dieser Adresse? */
 export async function serverInfo(url: string): Promise<Info> {
   const u = clean(url);
   let r: Response;
-  try { r = await hofFetch(u + '/api/info', { timeout:6000 }); } catch { throw away(unreachable(u)); }
+  try { r = await hofFetch(u + '/api/info', { timeout:6000 }); } catch (e) { throw hofNichtDa(e, u); }
   const j = await r.json().catch(() => null);
   if (!j || j.app !== 'AgrarOpen') throw new Error('Unter dieser Adresse läuft kein AgrarOpen Hof-Server.');
   return j;
@@ -126,7 +130,7 @@ async function api(c: Pick<Conf, 'url' | 'code' | 'token'>, path: string, body: 
   const auth: Record<string, string> = c.token ? { 'x-hof-token':c.token } : c.code ? { 'x-hof-code':c.code } : {};
   try {
     r = await hofFetch(c.url + path, { method:'POST', headers:{ 'content-type':'application/json', ...auth }, body:JSON.stringify(body), timeout:60000 });
-  } catch { throw away(unreachable(c.url)); }
+  } catch (e) { throw hofNichtDa(e, c.url); }
   const j = await r.json().catch(() => null);
   if (r.status === 403) throw new Error(c.token ? (j?.error === 'Gerät gesperrt' ? 'Dieses Gerät ist am Hof-Server gesperrt. Der Betriebsführer kann es wieder freigeben.'
       // entfernt oder durch ein neues Gerät ersetzt: Freigeben geht nicht mehr, nur neu verbinden
@@ -150,7 +154,7 @@ export async function setupServer(url: string, name: string): Promise<Joined> {
   const u = clean(url);
   let r: Response;
   try { r = await hofFetch(u + '/api/setup', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ name:name.trim() || defaultName() }), timeout:20000 }); }
-  catch { throw away(unreachable(u)); }
+  catch (e) { throw hofNichtDa(e, u); }
   const j = await r.json().catch(() => null);
   if (r.status === 403) throw new Error('Dieser Hof ist schon eingerichtet – ein anderes Gerät war schneller. Bitte „Zugang anfragen“ und dort bestätigen lassen.');
   if (!r.ok || !j?.token) throw new Error('Hof-Server meldet einen Fehler (' + r.status + ').');
@@ -165,7 +169,7 @@ export async function requestAccess(url: string, name: string): Promise<Anfrage>
   const u = clean(url);
   let r: Response;
   try { r = await hofFetch(u + '/api/request', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ name:name.trim() || defaultName() }), timeout:20000 }); }
-  catch { throw away(unreachable(u)); }
+  catch (e) { throw hofNichtDa(e, u); }
   const j = await r.json().catch(() => null);
   if (!r.ok || !j?.id) throw new Error(r.status === 403 || r.status === 404 ? 'Dieser Hof-Server kann das noch nicht – Hof-Server aktualisieren, dann geht es ohne Code. Bis dahin mit dem Hof-Code verbinden.'
     : 'Hof-Server meldet einen Fehler (' + r.status + ').');
@@ -176,7 +180,7 @@ export async function requestCheck(url: string, a: Anfrage): Promise<{ status: '
   const u = clean(url);
   let r: Response;
   try { r = await hofFetch(u + '/api/request/status', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ id:a.id, secret:a.secret }), timeout:20000 }); }
-  catch { throw away(unreachable(u)); }
+  catch (e) { throw hofNichtDa(e, u); }
   const j = await r.json().catch(() => null);
   if (j?.status === 'ok' && j.token) return { status:'ok', joined:{ token:j.token, me:j.me.name, meId:j.me.id, role:j.me.role } };
   return { status:j?.status === 'wait' || j?.status === 'denied' ? j.status : 'expired' };
@@ -340,6 +344,7 @@ async function syncOnce() {
   if (!c) return;
   if (!navigator.onLine) { sync.away = true; await countOpen(); return; }
   sync.busy = true; sync.error = '';
+  let fremd = false;
   try {
     // „Neu beginnen“ oder eine eingespielte Sicherung löscht die Verbindung – dann nichts schicken
     if ((await readState()).server !== c.server) { sync.conf = null; return; }
@@ -397,12 +402,14 @@ async function syncOnce() {
     if (changed) { quiet = true; await load(); quiet = false; await fertigeAuftraegeSchliessen(); await farbenNachziehen(); }
   } catch (e: any) {
     if (e?.away) sync.away = true;                  // kein Netz oder Server daheim nicht erreichbar: kein Fehler, kommt später
-    else sync.error = String(e?.message ?? e);
+    else { sync.error = String(e?.message ?? e); fremd = !!e?.fremd; }
   } finally {
     sync.busy = false;
     await countOpen();
   }
-  if (sync.away && sync.conf === c) await umzugPruefen(c).catch(() => {});
+  // auch bei fremdem Zertifikat suchen: unter der alten Adresse kann jetzt ein anderes Gerät antworten (Hof-Server hat neue IP).
+  // umzugPruefen übernimmt nur denselben Server (ID und Pin) – findet es ihn, verschwindet der Hinweis beim nächsten Abgleich.
+  if ((sync.away || fremd) && sync.conf === c) await umzugPruefen(c).catch(() => {});
 }
 
 /**
