@@ -1,4 +1,4 @@
-<!-- stand: 0.1.33 -->
+<!-- stand: 0.1.35 -->
 # Anleitung
 
 Diese Anleitung zeigt Schritt für Schritt, wie du AgrarOpen installierst, deinen Hof einrichtest, weitere Geräte verbindest und die tägliche Arbeit einträgst. Sie gilt für AgrarOpen 0.1.33.
