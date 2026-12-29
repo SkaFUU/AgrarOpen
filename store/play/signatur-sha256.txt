@@ -1,0 +1,4 @@
+# SHA-256 des Zertifikats, mit dem Google Play AgrarOpen ausliefert (App-Signaturschlüssel, Play App Signing).
+# tools/play-publish.mjs reicht nichts ein, wenn Play mit einem anderen Zertifikat ausliefert.
+# Soll: unser Schlüssel, derselbe wie für die APK auf GitHub (store/play-api-einrichten.md Abschnitt 2).
+A4:C3:33:B1:D5:40:94:58:55:8D:78:6A:61:65:1E:B9:95:23:B7:C2:36:08:FC:2E:C1:1A:72:9D:AD:14:A8:64

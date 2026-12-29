@@ -20,8 +20,9 @@ import { latest, download, newer, target, rootUpdate, type Manifest, type Kind }
 import { pairLink, qrRows } from '../app/src/lib/sync/pair.ts';
 import { startDiscovery } from './discover.ts';
 import { konsolenText } from './konsole.ts';
+import { hofAngaben, schreibTx } from './hofinfo.ts';
 import { initUsers, join, deviceOf, listDevices, newCode, request, requestStatus, requestCancel, listRequests, countRequests, devicesAction,
-  refusal, setup, unberuehrt, type Device } from './users.ts';
+  refusal, setup, unberuehrt, beweis, adresseGehoertMir, type Device } from './users.ts';
 
 const DATA = process.env.AGRAROPEN_DATA ?? (process.platform === 'win32'
   ? path.join(process.env.LOCALAPPDATA ?? os.homedir(), 'AgrarOpen', 'Server')
@@ -76,7 +77,7 @@ function ohneGeraet() {
   const f = path.join(DATA, 'hof.sqlite3');
   if (!fs.existsSync(f)) return true;
   try {
-    const d = new DatabaseSync(f, { readOnly:true });
+    const d = new DatabaseSync(f, { readOnly:true, timeout:5000 });
     try { return unberuehrt((sql, p = []) => d.prepare(sql).all(...(p as any[])) as Row[]); } finally { d.close(); }
   } catch { return false; }   // nicht lesbar: lieber kein „Hof einrichten“ anzeigen
 }
@@ -107,14 +108,15 @@ const pem: string = await getCertificate(certDir, 'AgrarOpen Hof-Server', names,
 const pin = pinOf(pem);
 
 // --- Datenbank: derselbe Aufbau wie in der App, dazu das Änderungsprotokoll des Servers ---
-const db = new DatabaseSync(path.join(DATA, 'hof.sqlite3'));
+// timeout: ist die Datei kurz gesperrt (z. B. nach einem harten Stopp oder durch --qr), bis zu 5 s warten statt „database is locked“
+const db = new DatabaseSync(path.join(DATA, 'hof.sqlite3'), { timeout:5000 });
 db.exec('PRAGMA journal_mode = WAL');
 for (let v = Number((db.prepare('PRAGMA user_version').get() as any).user_version); v < MIGRATIONS.length; v++) {
-  db.exec('BEGIN'); db.exec(MIGRATIONS[v]); db.exec(`PRAGMA user_version = ${v + 1}`); db.exec('COMMIT');
+  db.exec('BEGIN IMMEDIATE'); db.exec(MIGRATIONS[v]); db.exec(`PRAGMA user_version = ${v + 1}`); db.exec('COMMIT');
 }
 db.exec('UPDATE sync_flag SET applying = 1');   // am Server keine Merkliste, Zeitstempel kommen von den Geräten
 const q: Q = (sql, params = []) => db.prepare(sql).all(...(params as any[])) as Row[];
-const tx = <T>(f: () => T): T => { db.exec('BEGIN'); try { const r = f(); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } };
+const tx = schreibTx(db);   // BEGIN IMMEDIATE: wartet (busy_timeout), wenn ein anderer Prozess gerade schreibt
 initLog(q);
 initUsers(q);
 
@@ -147,16 +149,18 @@ async function satTick(erzwingen = false) {
 setTimeout(satTick, 60_000);
 setInterval(satTick, 30 * 60_000);
 
-function info() {
+function info(voll: boolean) {
   const farm = q("SELECT value FROM setting WHERE key = 'farm'")[0];
   let name = ''; try { name = JSON.parse(String(farm?.value ?? '{}')).name ?? ''; } catch { }
   const n = (t: string) => Number(q(`SELECT count(*) AS n FROM ${t} WHERE deleted = 0`)[0].n);
+  // Fremde Geräte erfahren weder Hofnamen noch Anzahlen, nur ob schon ein Betrieb da ist (server/hofinfo.ts)
+  const hof = hofAngaben(voll, name, n('field'), n('measure'));
   // kind/ct: damit die App sagen kann, wo der Hof-Code steht (Windows-Symbol, Proxmox-Konsole, sudo agraropen)
   // schema: Datenbank-Stufe – die App blendet Neues (z. B. Bio ab Stufe 12) erst ein, wenn der Hof-Server es auch speichern kann
   // zugang: kann „Zugang anfragen“ (/api/request) – ältere Server haben das Feld nicht, die App zeigt dann nur das Code-Feld
   // einrichten: noch kein einziges Gerät eingetragen – das erste Gerät richtet den Hof ein und wird Betriebsführer (/api/setup).
   // Fehlt das Feld (ältere Server oder schon eingerichtet), zeigt die App die bisherigen Wege.
-  return { app:'AgrarOpen', id:cfg.id, name, fields:n('field'), measures:n('measure'), version:1, release:VERSION, schema:MIGRATIONS.length, pin, kind:KIND, ct:IN_CT, zugang:true,
+  return { app:'AgrarOpen', id:cfg.id, ...hof, version:1, release:VERSION, schema:MIGRATIONS.length, pin, kind:KIND, ct:IN_CT, zugang:true,
     ...(unberuehrt(q) ? { einrichten:true } : {}) };
 }
 /** Verbinden per QR-Code: je Adresse der Link mit Hof-Code und Fingerabdruck, dazu der QR-Code als 0/1-Zeilen (für das Windows-Symbol-Programm) */
@@ -250,7 +254,8 @@ async function handle(req: IncomingMessage, res: ServerResponse, local = false) 
     if (url.pathname === '/api/info') {
       // Am Server-PC selbst bekommt die App den Hof-Code gleich mit – aber nur die eigene Seite, keine fremde
       const own = local && (!req.headers.origin || OWN.some(h => req.headers.origin === 'http://' + h));
-      return send(res, 200, own ? { ...info(), code:cfg.code, local:true, addrs:ownAddrs().map(host) } : info());
+      // Hofname und Anzahlen nur für verbundene Geräte (Schlüssel), mit Hof-Code oder am Server-PC selbst
+      return send(res, 200, own ? { ...info(true), code:cfg.code, local:true, addrs:ownAddrs().map(host) } : info(!!whoIs(req)));
     }
     if (url.pathname === '/api/pair') {   // nur am Server-PC selbst (Symbol-Programm, „Andere Geräte verbinden“)
       if (!local || req.headers.origin) return send(res, 403, { error:'nur am Server-PC' });
@@ -294,6 +299,17 @@ async function handle(req: IncomingMessage, res: ServerResponse, local = false) 
       const b = await body(req, 2048);
       if (!requestCancel(q, b.id, b.secret)) { await new Promise(ok => setTimeout(ok, 800)); return send(res, 404, { status:'expired' }); }
       return send(res, 200, { status:'cancelled' });
+    }
+    // O6: ausweisen, ohne dass das Gerät seinen Schlüssel schickt („Adresse ändern“ im Browser, users.ts beweis)
+    if (url.pathname === '/api/beweis') {
+      if (req.method !== 'POST') return send(res, 405, { error:'nur POST' });
+      const b = await body(req, 2048);
+      const adresse = String(b.adresse ?? '');
+      // nur für eigene Adressen – sonst könnte ein fremder Server die Prüfung an diesen weiterreichen (users.ts beweis)
+      if (!adresseGehoertMir(adresse, [...addrs(), ...NAMES], os.hostname())) return send(res, 409, { error:'fremde Adresse' });
+      const mac = beweis(q, String(b.id ?? ''), String(b.nonce ?? ''), adresse);
+      if (!mac) { await new Promise(ok => setTimeout(ok, 800)); return send(res, 404, { error:'Gerät unbekannt' }); }
+      return send(res, 200, { mac });
     }
     if (url.pathname.startsWith('/api/')) {
       const d = whoIs(req);
@@ -360,5 +376,6 @@ https.createServer({ key:pem, cert:pem }, (req, res) => { handle(req, res); }).o
   // Im Konsolenfenster gleich den QR-Code zum Scannen (nicht ins Protokoll des Windows-Programms oder des Systemdiensts)
   if (process.stdout.isTTY && ips[0]) console.log(konsolenText(host(ips[0]), cfg.code, pin, unberuehrt(q)) + '\n');
   // Die Handy-App findet den Hof-Server von selbst (in Docker nur mit network_mode: host – im Bridge-Netz kommen Rundrufe nicht an, dort QR-Code)
-  startDiscovery(() => { const i = info(); return { id:i.id, name:i.name, port:PORT, pin, release:VERSION }; });
+  // ohne Hofnamen: die Antwort bekommt jedes Gerät im WLAN (O3)
+  startDiscovery(() => ({ id:cfg.id, port:PORT, pin, release:VERSION }));
 });

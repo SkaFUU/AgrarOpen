@@ -86,6 +86,36 @@ export function setup(q: Q, name: unknown) {
   return ok ? { token, me:{ id, name:label, role:'chef' as Role } } : null;
 }
 
+/**
+ * O6: Der Hof-Server weist sich gegenüber einem Gerät aus, ohne dass das Gerät seinen Schlüssel schickt (Browser: kein
+ * Fingerabdruck). Antwort = HMAC-SHA256 mit dem gespeicherten Hash des Schlüssels; nur der echte Hof-Server kennt ihn,
+ * das Gerät rechnet ihn aus dem eigenen Schlüssel nach (app/src/lib/sync/beweis.ts). null = Gerät unbekannt/gesperrt.
+ * Die Adresse, die das Gerät anspricht (Host[:Port]), steckt mit im HMAC, und der Server antwortet nur für eigene Adressen
+ * (adresseGehoertMir): Ein fremder Server im Heimnetz kann die Prüfung so nicht an den echten weiterreichen.
+ * Grenze: Wer DNS/ARP fälscht und so die echte Adresse übernimmt, ist im Browser (kein Fingerabdruck) nicht erkennbar.
+ */
+export const BEWEIS = 'agraropen-beweis-1';
+export function beweis(q: Q, id: string, nonce: string, adresse: string): string | null {
+  if (!id || !/^[0-9a-f]{32,128}$/.test(nonce) || !adresse) return null;
+  const d = q('SELECT token FROM srv_device WHERE id = ? AND revoked = 0', [id])[0];
+  if (!d) return null;
+  return crypto.createHmac('sha256', String(d.token)).update(`${BEWEIS}|${id}|${nonce}|${adresse}`).digest('hex');
+}
+/** Feste Endungen des Heimnetzes für den Rechnernamen – nichts Offenes (sonst ginge z. B. pc.1.2.3.4.nip.io auf einen fremden Rechner) */
+// (nicht .box / fritz.box: .box ist eine öffentlich registrierbare Endung – solche Namen in AGRAROPEN_NAMES eintragen)
+export const LOKALE_ENDUNGEN = ['local', 'lan', 'home', 'home.arpa', 'localdomain', 'internal'];
+/** Gehört die angesprochene Adresse (Host[:Port], wie URL.host) zu diesem Rechner? Nur genaue Treffer: eigene = IPs und
+ *  AGRAROPEN_NAMES, dazu localhost und der Rechnername (allein oder mit einer Endung aus LOKALE_ENDUNGEN) */
+export function adresseGehoertMir(adresse: string, eigene: string[], rechner: string): boolean {
+  let h: string;
+  try { const u = new URL('https://' + adresse); if (u.host !== adresse.toLowerCase() || u.pathname !== '/') return false; h = u.hostname; }
+  catch { return false; }
+  h = h.replace(/^\[(.*)\]$/, '$1');   // IPv6 ohne Klammern
+  const r = rechner.toLowerCase();
+  return ['localhost', '127.0.0.1', '::1'].includes(h) || eigene.some(e => e.toLowerCase().replace(/^\[(.*)\]$/, '$1') === h)
+    || (!!r && (h === r || LOKALE_ENDUNGEN.some(e => h === `${r}.${e}`)));
+}
+
 /** Gerät zum Schlüssel (gesperrte zählen nicht) */
 export function deviceOf(q: Q, token: string): Device | null {
   if (!token) return null;

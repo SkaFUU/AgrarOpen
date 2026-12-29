@@ -1,6 +1,6 @@
 AgrarOpen is a field record book and work diary for farms in Austria – on the phone, on the PC and with your own farm server. No account, no cloud, no ads. Your data stays on your devices.
 
-The app is in German and follows Austrian rules (AMA, BAES, Nitrate Action Programme).
+The app is in German and built for Austrian rules (see Sources below).
 
 <b>What AgrarOpen does</b>
 • Fields with boundaries on the map (basemap.at), crops per year, import from the eAMA export (INVEKOS GIS)
@@ -8,7 +8,7 @@ The app is in German and follows Austrian rules (AMA, BAES, Nitrate Action Progr
 • Crop protection with the official Austrian plant protection product register (BAES): approval, rates, pre-harvest intervals, buffer zones
 • Fertilising under the Nitrate Action Programme: nitrogen balance, 170 kg limit, manure transfers
 • Field mode: shows which field you are standing on, with photos and notes for that field
-• Records and reports for inspections and authorities
+• Records and reports for inspections
 • Optional modules: organic (conversion, organic checks), livestock and manure storage, leases, weather with spray traffic light and rain radar (GeoSphere Austria, MET Norway), satellite images (via the farm server)
 
 <b>Several devices, one farm</b>
@@ -23,7 +23,18 @@ The "Musterhof" demo farm shows every feature with made-up sample data – no se
 • Camera only for QR codes and field photos, location only for the map and field mode
 • Open source (AGPL-3.0), source code on GitHub
 
-The app does not replace legal advice – the official rules apply.
+<b>Sources</b>
+The app uses publicly available official information. The original source always prevails:
+• Plant protection product register: Austrian Federal Office for Food Safety (BAES), https://www.baes.gv.at/zulassung/pflanzenschutzmittel/pflanzenschutzmittelregister
+• Nitrate Action Programme Ordinance (NAPV): Austrian Legal Information System (RIS), https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20012132
+• CAP Strategic Plan Application Ordinance (GSP-AV): RIS, https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20012055
+• eAMA, INVEKOS, ÖPUL and GLÖZ: Agrarmarkt Austria (AMA), https://www.ama.at/
+• ÖPUL and GLÖZ: Austrian Ministry of Agriculture (BMLUK), https://www.bmluk.gv.at/
+• Weather: GeoSphere Austria, https://data.hub.geosphere.at, and MET Norway, https://api.met.no/
+• Map: basemap.at, https://basemap.at
+
+<b>Disclaimer</b>
+AgrarOpen is not a government app and is not affiliated with AMA, BAES, the ministry or any other government body. The app does not represent any authority. All checks without guarantee; the official rules apply. The app does not replace legal advice.
 
 Guide (German): https://www.mt-automation.at/agraropen/anleitung/
 By Michael Thallmayer (MT-Automation) – made on a farm, for farms.

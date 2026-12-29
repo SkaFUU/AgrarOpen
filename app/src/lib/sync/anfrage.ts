@@ -62,7 +62,8 @@ export async function anfrageSchritt(a: OffeneAnfrage, frage: (url: string, a: A
 }
 
 /** Hat der Hof-Server schon einen Betrieb? (ein Name heißt: ein Gerät hat dort einen angelegt, auch ohne Schläge) */
-export const serverHatDaten = (i: Pick<Info, 'fields' | 'measures' | 'name'> | null) => !!i && (i.fields > 0 || i.measures > 0 || !!i.name);
+/** daten: ab Server 0.1.35 (fremden Geräten nennt er keinen Namen und keine Anzahlen) */
+export const serverHatDaten = (i: Pick<Info, 'fields' | 'measures' | 'name' | 'daten'> | null) => !!i && (i.daten ?? (i.fields > 0 || i.measures > 0 || !!i.name));
 /** nach der Bestätigung wie im Formular: take = Daten vom Hof-Server, give = eigene hinauf, new = neuer Betrieb */
 export const wieVerbinden = (serverDaten: boolean, eigeneDaten: boolean): 'take' | 'give' | 'new' => serverDaten ? 'take' : eigeneDaten ? 'give' : 'new';
 

@@ -6,7 +6,11 @@
 //       welcher versionCode in welchem Track mit welchem Status liegt
 //   node tools/play-publish.mjs upload [--version 0.1.33] [--track internal|closed|beta|production]
 //       [--rollout <prozent>] [--draft] [--listing] [--images] [--no-bundle] [--no-notes] [--no-review-yet] [--commit]
+//       [--erstes-bundle]
 //       App Bundle + Versionshinweise in einen Track (mit --listing/--images auch Store-Texte und Bilder)
+//       Signatur: Play muss mit dem Zertifikat aus store/play/signatur-sha256.txt ausliefern (generatedapks).
+//       Weicht es ab, wird nichts eingereicht. Das allererste Bundle legt den App-Signaturschlüssel fest
+//       und geht nur mit --erstes-bundle ein (erst nach store/play-api-einrichten.md Abschnitt 2).
 //   node tools/play-publish.mjs listing [--commit]     nur Store-Texte DE/EN
 //   node tools/play-publish.mjs images [--commit]      nur Bilder DE/EN (Symbol, Vorstellungsgrafik, Screenshots)
 //
@@ -50,6 +54,7 @@ export function parseArgs(argv) {
       case '--no-notes': o.notes = false; break;
       case '--no-review-yet': o.noReviewYet = true; break;
       case '--commit': o.commit = true; break;
+      case '--erstes-bundle': o.erstesBundle = true; break;
       default: throw new UsageError(`Unbekannte Option: ${a}`);
     }
   }
@@ -143,6 +148,52 @@ export function imageSets(root, l) {
   };
 }
 
+// ---------- Signatur (Play App Signing) ----------
+/** Fingerabdruck vergleichbar machen: nur Hex, Großbuchstaben */
+export const fp = s => String(s || '').replace(/[^0-9a-f]/gi, '').toUpperCase();
+/** erwartetes Zertifikat (SHA-256), mit dem Play die App ausliefern soll */
+export function signaturSoll(root = ROOT) {
+  const f = path.join(root, 'store', 'play', 'signatur-sha256.txt');
+  if (!fs.existsSync(f)) throw new UsageError('Fehlt: store/play/signatur-sha256.txt (SHA-256 des App-Signaturzertifikats)');
+  const s = read(f).split('\n').map(l => l.trim()).find(l => l && !l.startsWith('#'));
+  if (fp(s).length !== 64) throw new UsageError('store/play/signatur-sha256.txt: kein SHA-256 (64 Hex-Zeichen)');
+  return s;
+}
+/** versionCodes aus der Zeit vor dem Schlüsseltausch (store/play/alt-signiert.txt): Play liefert sie mit dem alten
+ *  Schlüssel aus. Sie werden nur gemeldet, nicht geprüft, und nicht mehr in einen Track gestellt. */
+export function altSigniert(root = ROOT) {
+  const f = path.join(root, 'store', 'play', 'alt-signiert.txt');
+  if (!fs.existsSync(f)) return [];
+  return read(f).split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(Number).filter(Number.isInteger);
+}
+/** höchstes Bundle, das nicht alt-signiert ist, prüfen; alt-signierte nur melden */
+async function bestandPruefen(api, packageName, bundles, alt, soll, log) {
+  const vor = bundles.filter(b => alt.includes(b.versionCode)).map(b => b.versionCode);
+  if (vor.length) log(`  Signatur: versionCode ${vor.join(', ')} vor dem Schlüsseltausch (store/play/alt-signiert.txt) – nur Hinweis`);
+  const neu = bundles.filter(b => !alt.includes(b.versionCode));
+  return neu.length ? signaturPruefen(api, packageName, Math.max(...neu.map(b => b.versionCode)), soll, log) : null;
+}
+/** Zertifikat der von Play erzeugten APKs für einen versionCode gegen das Soll prüfen.
+ *  Abweichung → UsageError. Nicht abrufbar → nur Hinweis (z. B. fehlende Berechtigung). */
+export async function signaturPruefen(api, packageName, vc, soll, log, { vorCommit = false } = {}) {
+  let ist;
+  try { ist = ((await api.generatedapks.list({ packageName, versionCode: vc })).data.generatedApks || []).map(g => g.certificateSha256Hash).filter(Boolean); }
+  catch (e) {
+    if (vorCommit) { log(`  Signatur: versionCode ${vc} noch nicht in Play – Prüfung nach dem Einreichen`); return null; }
+    log(`  Signatur: nicht abrufbar (${clean(e)}) – bitte in der Console unter App-Integrität → App-Signatur prüfen`); return null;
+  }
+  if (!ist.length) {
+    log(vorCommit ? `  Signatur: versionCode ${vc} noch nicht in Play – Prüfung nach dem Einreichen`
+      : `  Signatur: Play meldet für versionCode ${vc} noch keine erzeugten APKs – später mit „status“ prüfen`);
+    return null;
+  }
+  const fremd = ist.find(h => fp(h) !== fp(soll));
+  if (fremd) throw new UsageError(`SIGNATUR FALSCH: Play liefert versionCode ${vc} mit ${fremd} aus, erwartet ${soll} (store/play/signatur-sha256.txt).\n`
+    + 'Play-Version und GitHub-APK sind dann nicht gegenseitig aktualisierbar. Siehe store/play-api-einrichten.md Abschnitt 2.');
+  log(`  Signatur: Play liefert versionCode ${vc} mit dem erwarteten Zertifikat aus ✔`);
+  return true;
+}
+
 function describeTrack(t) {
   const rel = t?.releases || [];
   if (!rel.length) return ['    (leer)'];
@@ -159,6 +210,10 @@ export async function status(api, { root = ROOT, log = console.log } = {}) {
     for (const t of tracks) { log(`  Track ${t.track}`); describeTrack(t).forEach(l => log(l)); }
     const bundles = (await api.edits.bundles.list({ packageName, editId })).data.bundles || [];
     log(`  Bundles in Play: ${bundles.map(b => b.versionCode).sort((a, b) => a - b).join(', ') || '-'}`);
+    if (bundles.length) {
+      try { await bestandPruefen(api, packageName, bundles, altSigniert(root), signaturSoll(root), log); }
+      catch (e) { if (e instanceof UsageError) log('  ' + e.message.replace(/\n/g, '\n  ')); else throw e; }
+    }
   } finally {
     await api.edits.delete({ packageName, editId });
   }
@@ -179,15 +234,24 @@ export async function upload(api, o, { root = ROOT, log = console.log } = {}) {
   const listings = o.listing ? Object.keys(LANGS).map(l => readListing(root, l)) : [];
   const aab = path.join(root, 'build', `AgrarOpen-${version}.aab`);
   if (release && o.bundle && !fs.existsSync(aab)) throw new UsageError(`App Bundle fehlt: build/AgrarOpen-${version}.aab (zuerst node tools/build-android.mjs)`);
+  const soll = release ? signaturSoll(root) : null;
+  const alt = release ? altSigniert(root) : [];
 
   const editId = (await api.edits.insert({ packageName })).data.id;
-  let committed = false;
+  // signatur: Ergebnis der Prüfungen; nachPruefen: vc, dessen Zertifikat erst nach dem Einreichen feststeht
+  let committed = false, vc, signatur = null, nachPruefen = false;
   try {
     const P = { packageName, editId };
     if (release) {
       // App Bundle: liegt dasselbe schon in Play (gleiche SHA-256), wird es nur verwendet
       const bundles = (await api.edits.bundles.list(P)).data.bundles || [];
-      let vc;
+      // Signatur: liefert Play die bisherigen Bundles mit dem erwarteten Zertifikat aus? Sonst nichts einreichen.
+      if (bundles.length) signatur = await bestandPruefen(api, packageName, bundles, alt, soll, log);
+      else if (o.bundle) {
+        log('  ACHTUNG: erstes Bundle dieser App – damit legt Play den App-Signaturschlüssel fest (store/play-api-einrichten.md Abschnitt 2).');
+        if (commit && !o.erstesBundle) throw new UsageError('Erstes Bundle: zuerst Abschnitt 2 in store/play-api-einrichten.md erledigen und in der Console prüfen,\n'
+          + `dass beim App-Signaturschlüssel ${soll} steht. Dann mit --erstes-bundle einreichen. Nichts eingereicht.`);
+      }
       if (o.bundle) {
         const sum = sha256(aab);
         const same = bundles.find(b => b.sha256 === sum);
@@ -196,6 +260,10 @@ export async function upload(api, o, { root = ROOT, log = console.log } = {}) {
           if (bundles.some(b => b.versionCode === vcWanted)) throw new UsageError(`versionCode ${vcWanted} ist in Play schon mit einem ANDEREN Bundle belegt – Version erhöhen`);
           vc = (await api.edits.bundles.upload({ ...P, media: { mimeType: 'application/octet-stream', body: fs.createReadStream(aab) } })).data.versionCode;
           log(`  Bundle: hochgeladen → versionCode ${vc}`);
+          // neues Bundle vor dem Einreichen prüfen: falscher Schlüssel → Fehler, Bearbeitung wird verworfen
+          // (Play kennt ein Bundle meist erst nach dem Einreichen – dann wird es danach geprüft)
+          const neuGeprueft = await signaturPruefen(api, packageName, vc, soll, log, { vorCommit: true });
+          if (neuGeprueft === null) nachPruefen = true; else signatur = neuGeprueft;
         }
       } else {
         vc = vcWanted;
@@ -203,6 +271,7 @@ export async function upload(api, o, { root = ROOT, log = console.log } = {}) {
         log(`  Bundle: vorhandenes versionCode ${vc}`);
       }
       if (vc !== vcWanted) throw new UsageError(`Bundle hat versionCode ${vc}, erwartet ${vcWanted} für ${version}`);
+      if (alt.includes(vc)) throw new UsageError(`versionCode ${vc} ist alt-signiert (store/play/alt-signiert.txt), Play liefert ihn mit dem alten Schlüssel aus – Version erhöhen`);
 
       let cur = {};
       try { cur = (await api.edits.tracks.get({ ...P, track })).data; } catch { /* Track leer */ }
@@ -236,20 +305,27 @@ export async function upload(api, o, { root = ROOT, log = console.log } = {}) {
       }
     }
 
-    await api.edits.validate(P);
-    log('  Google-Prüfung (edits.validate): ok');
+    // Dürfen Änderungen nicht automatisch zur Prüfung (z. B. nach einer Ablehnung), lehnt Play edits.validate immer ab,
+    // und validate kennt changesNotSentForReview nicht. Mit --no-review-yet prüft Play erst beim Commit (alles oder nichts).
+    if (o.noReviewYet) log('  Google-Prüfung (edits.validate): übersprungen wegen --no-review-yet – Play prüft beim Einreichen');
+    else { await api.edits.validate(P); log('  Google-Prüfung (edits.validate): ok'); }
 
     if (commit) {
       await api.edits.commit({ ...P, ...(o.noReviewYet ? { changesNotSentForReview: true } : {}) });
       committed = true;
       log(o.noReviewYet ? 'EINGEREICHT ohne Prüfung (changesNotSentForReview) – in der Console „Zur Überprüfung senden“.' : 'EINGEREICHT.');
+      // neues Bundle vorher nicht prüfbar (oder bisher gar nichts geprüft): sofort nachsehen (Rückgängig geht nicht mehr, aber es fällt auf)
+      if (release && (nachPruefen || signatur === null)) {
+        try { signatur = await signaturPruefen(api, packageName, vc, soll, log); }
+        catch (e) { if (!(e instanceof UsageError)) throw e; signatur = false; log('ACHTUNG – schon eingereicht, aber: ' + e.message); }
+      }
     } else {
       log('Trockenlauf fertig: nichts eingereicht, Bearbeitung wird verworfen. Einreichen nur mit --commit.');
     }
   } finally {
     if (!committed) { try { await api.edits.delete({ packageName, editId }); } catch { /* schon verfallen */ } }
   }
-  return { committed };
+  return { committed, signatur };
 }
 
 export async function main(argv = process.argv.slice(2), env = process.env) {
@@ -257,7 +333,7 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     const o = parseArgs(argv);
     const api = await realApi(keyPath(env));
     if (o.cmd === 'status') await status(api);
-    else await upload(api, o);
+    else if ((await upload(api, o)).signatur === false) return 1;
     return 0;
   } catch (e) {
     console.error(e instanceof UsageError ? e.message : 'Fehler von Google Play: ' + clean(e));

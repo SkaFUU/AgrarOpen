@@ -7,9 +7,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { parseArgs, upload, status, keyPath, clean, UsageError, versionCode, packageOf, readListing, imageSets } from './play-publish.mjs';
+import { parseArgs, upload, status, keyPath, clean, UsageError, versionCode, packageOf, readListing, imageSets, fp, signaturSoll, altSigniert } from './play-publish.mjs';
 
 const PKG = 'io.github.skafuu.agraropen';
+const UNSER = 'AA:'.repeat(31) + 'AA', FREMD = 'BB'.repeat(32);
 
 // Testpaket wie das Repo (build/, store/play/, app/) in einem Temp-Ordner
 function fixture(version = '0.1.33') {
@@ -28,14 +29,16 @@ function fixture(version = '0.1.33') {
     w(`store/play/grafik/vorstellung-1024x500-${l}.png`, 'feat');
   }
   w(`store/play/versionshinweise/${version}.txt`, '<en-US>\nFixes.\n</en-US>\n<de-DE>\nKorrekturen.\n</de-DE>\n');
+  w('store/play/signatur-sha256.txt', '# Kommentar\n' + UNSER + '\n');
   return root;
 }
 
 // Attrappe: schreibt jeden Aufruf mit Namen mit
-function fakeApi({ bundles = [], newVc = 133 } = {}) {
+function fakeApi({ bundles = [], newVc = 133, cert = 'aaaa'.repeat(16) } = {}) {
   const calls = [];
   const fn = (name, res) => async (p) => { calls.push({ name, p }); return { data: typeof res === 'function' ? res(p) : res }; };
   const api = {
+    generatedapks: { list: fn('generatedapks.list', cert ? { generatedApks: [{ certificateSha256Hash: cert }] } : {}) },
     edits: {
       insert: fn('edits.insert', { id: 'E1' }),
       delete: fn('edits.delete', {}),
@@ -105,7 +108,7 @@ test('Trockenlauf mit jeder Optionskombination ohne --commit: nie edits.commit',
 
 test('Fehler mitten im Ablauf: Bearbeitung wird verworfen, kein commit', async () => {
   const root = fixture();
-  const f = fakeApi();
+  const f = fakeApi({ bundles: [{ versionCode: 132, sha256: 'alt' }] });
   f.api.edits.validate = async () => { throw new Error('Google sagt nein'); };
   await assert.rejects(upload(f.api, parseArgs(['upload', '--commit']), { root, log: quiet }), /Google sagt nein/);
   assert.ok(!f.names().includes('edits.commit'));
@@ -114,16 +117,22 @@ test('Fehler mitten im Ablauf: Bearbeitung wird verworfen, kein commit', async (
 
 test('nur --commit reicht ein; --no-review-yet setzt changesNotSentForReview', async () => {
   const root = fixture();
-  let f = fakeApi();
+  let f = fakeApi({ bundles: [{ versionCode: 132, sha256: 'alt' }] });
   await upload(f.api, parseArgs(['upload', '--commit']), { root, log: quiet });
   let c = f.calls.find(x => x.name === 'edits.commit');
   assert.ok(c);
   assert.equal(c.p.changesNotSentForReview, undefined);
   assert.ok(!f.names().includes('edits.delete'));
-  f = fakeApi();
+  f = fakeApi({ bundles: [{ versionCode: 132, sha256: 'alt' }] });
   await upload(f.api, parseArgs(['upload', '--commit', '--no-review-yet']), { root, log: quiet });
   c = f.calls.find(x => x.name === 'edits.commit');
   assert.equal(c.p.changesNotSentForReview, true);
+  // validate kennt den Parameter nicht und lehnt ab → mit --no-review-yet weglassen, auch im Trockenlauf
+  assert.ok(!f.names().includes('edits.validate'), 'kein validate bei --no-review-yet');
+  f = fakeApi();
+  await upload(f.api, parseArgs(['listing', '--no-review-yet']), { root, log: quiet });
+  assert.ok(!f.names().includes('edits.validate') && !f.names().includes('edits.commit'));
+  assert.equal(f.names().at(-1), 'edits.delete');
 });
 
 test('gleiches Bundle schon in Play: kein neuer Upload', async () => {
@@ -156,6 +165,160 @@ test('lokale Fehler (Bundle/Hinweise fehlen, Text zu lang): keine Bearbeitung an
   const f = fakeApi();
   await assert.rejects(upload(f.api, parseArgs(['listing']), { root, log: quiet }), /title: 31 Zeichen/);
   assert.equal(f.calls.length, 0);
+});
+
+test('Signatur: fremdes Zertifikat in Play → nichts eingereicht, Bearbeitung verworfen', async () => {
+  const root = fixture();
+  const f = fakeApi({ bundles: [{ versionCode: 132, sha256: 'alt' }], cert: FREMD });
+  await assert.rejects(upload(f.api, parseArgs(['upload', '--commit']), { root, log: quiet }), /SIGNATUR FALSCH/);
+  assert.ok(!f.names().includes('bundles.upload') && !f.names().includes('edits.commit'));
+  assert.equal(f.names().at(-1), 'edits.delete');
+  assert.equal(f.calls.find(c => c.name === 'generatedapks.list').p.versionCode, 132);
+});
+
+test('Signatur: erstes Bundle mit --commit nur mit --erstes-bundle, danach sofort geprüft', async () => {
+  const root = fixture();
+  let f = fakeApi();
+  await assert.rejects(upload(f.api, parseArgs(['upload', '--commit']), { root, log: quiet }), /--erstes-bundle/);
+  assert.ok(!f.names().includes('bundles.upload') && !f.names().includes('edits.commit'));
+  f = fakeApi();                                   // Trockenlauf geht ohne, mit Hinweis
+  const out = [];
+  await upload(f.api, parseArgs(['upload']), { root, log: l => out.push(l) });
+  assert.match(out.join('\n'), /erstes Bundle/);
+  f = fakeApi({ cert: FREMD });                      // Play meldet den fremden Schlüssel schon vor dem Einreichen → nichts eingereicht
+  await assert.rejects(upload(f.api, parseArgs(['upload', '--commit', '--erstes-bundle']), { root, log: quiet }), /SIGNATUR FALSCH/);
+  assert.ok(!f.names().includes('edits.commit'));
+  f = fakeApi();                                     // erst nach dem Einreichen erzeugt, fremd → laut melden
+  f.api.generatedapks.list = async () => ({ data: f.names().includes('edits.commit') ? { generatedApks: [{ certificateSha256Hash: FREMD }] } : {} });
+  const r = await upload(f.api, parseArgs(['upload', '--commit', '--erstes-bundle']), { root, log: quiet });
+  assert.equal(r.committed, true);
+  assert.equal(r.signatur, false);
+  f = fakeApi();
+  assert.equal((await upload(f.api, parseArgs(['upload', '--commit', '--erstes-bundle']), { root, log: quiet })).signatur, true);
+  f = fakeApi({ cert: null });                       // noch nichts erzeugt: nur Hinweis
+  assert.equal((await upload(f.api, parseArgs(['upload', '--commit', '--erstes-bundle']), { root, log: quiet })).signatur, null);
+});
+
+test('Signatur: nicht abrufbar → nur Hinweis, kein Abbruch', async () => {
+  const f = fakeApi({ bundles: [{ versionCode: 132, sha256: 'alt' }] });
+  f.api.generatedapks.list = async () => { throw new Error('403'); };
+  const out = [];
+  const r = await upload(f.api, parseArgs(['upload', '--commit']), { root: fixture(), log: l => out.push(l) });
+  assert.equal(r.committed, true);
+  assert.match(out.join('\n'), /nicht abrufbar/);
+});
+
+test('Signatur: echte Soll-Datei ist ein SHA-256', () => {
+  assert.equal(fp(signaturSoll()).length, 64);
+});
+
+// Schlüsseltausch: 133 liegt noch mit dem alten Schlüssel in Play
+function fixtureAlt(version) {
+  const root = fixture(version);
+  fs.writeFileSync(path.join(root, 'store/play/alt-signiert.txt'), '# vor dem Schlüsseltausch\n133\n');
+  return root;
+}
+const fremdFuer = (f, vcs) => { f.api.generatedapks.list = async (p) => { f.calls.push({ name: 'generatedapks.list', p }); return { data: { generatedApks: [{ certificateSha256Hash: vcs.includes(p.versionCode) ? FREMD : UNSER }] } }; }; };
+
+test('alt-signiert: alter versionCode nur gemeldet, neues Bundle vor dem Einreichen geprüft', async () => {
+  const f = fakeApi({ bundles: [{ versionCode: 133, sha256: 'alt' }], newVc: 134 });
+  fremdFuer(f, [133]);
+  const out = [];
+  const r = await upload(f.api, parseArgs(['upload', '--commit']), { root: fixtureAlt('0.1.34'), log: l => out.push(l) });
+  assert.equal(r.committed, true);
+  assert.equal(r.signatur, true);
+  assert.match(out.join('\n'), /133 vor dem Schlüsseltausch/);
+  assert.deepEqual(f.calls.filter(c => c.name === 'generatedapks.list').map(c => c.p.versionCode), [134]);
+  assert.ok(f.names().indexOf('generatedapks.list') < f.names().indexOf('edits.commit'), 'Prüfung vor dem Einreichen');
+});
+
+test('alt-signiert: neues Bundle mit fremdem Schlüssel → nichts eingereicht', async () => {
+  const f = fakeApi({ bundles: [{ versionCode: 133, sha256: 'alt' }], newVc: 134 });
+  fremdFuer(f, [133, 134]);
+  await assert.rejects(upload(f.api, parseArgs(['upload', '--commit']), { root: fixtureAlt('0.1.34'), log: quiet }), /SIGNATUR FALSCH: Play liefert versionCode 134/);
+  assert.ok(f.names().includes('bundles.upload') && !f.names().includes('edits.commit'));
+  assert.equal(f.names().at(-1), 'edits.delete');
+});
+
+test('alt-signiert: alter versionCode wird nicht in einen Track gestellt', async () => {
+  const sum = crypto.createHash('sha256').update('aab-0.1.33').digest('hex');
+  const f = fakeApi({ bundles: [{ versionCode: 133, sha256: sum }] });
+  fremdFuer(f, [133]);
+  await assert.rejects(upload(f.api, parseArgs(['upload']), { root: fixtureAlt('0.1.33'), log: quiet }), /alt-signiert/);
+  assert.ok(!f.names().includes('tracks.update') && !f.names().includes('edits.commit'));
+  assert.ok(!f.names().includes('generatedapks.list'));
+});
+
+test('alt-signiert: status meldet nur, prüft das höchste neue Bundle', async () => {
+  let f = fakeApi({ bundles: [{ versionCode: 133 }] });
+  fremdFuer(f, [133]);
+  const out = [];
+  await status(f.api, { root: fixtureAlt(), log: l => out.push(l) });
+  assert.doesNotMatch(out.join('\n'), /SIGNATUR FALSCH/);
+  assert.ok(!f.names().includes('generatedapks.list'));
+  f = fakeApi({ bundles: [{ versionCode: 133 }, { versionCode: 134 }] });
+  fremdFuer(f, [133]);
+  await status(f.api, { root: fixtureAlt(), log: quiet });
+  assert.deepEqual(f.calls.filter(c => c.name === 'generatedapks.list').map(c => c.p.versionCode), [134]);
+});
+
+// realistisch: ein neues Bundle kennt Play (generatedapks) erst nach dem Einreichen
+const realistisch = (f, certs, neu) => {
+  f.api.generatedapks.list = async (p) => {
+    const nach = f.names().includes('edits.commit');
+    f.calls.push({ name: 'generatedapks.list', p, nach });
+    if (p.versionCode === neu && !nach) throw new Error(`The following App Bundle version code could not be found: ${neu}.`);
+    return { data: { generatedApks: [{ certificateSha256Hash: certs[p.versionCode] }] } };
+  };
+};
+const geprueft = f => f.calls.filter(c => c.name === 'generatedapks.list').map(c => `${c.p.versionCode}${c.nach ? ' nach' : ''}`);
+
+test('M3: Bestand ok, neues Bundle erst nach dem Einreichen prüfbar und fremd → laut melden (Exit 1)', async () => {
+  const f = fakeApi({ bundles: [{ versionCode: 134, sha256: 'b134' }], newVc: 135 });
+  realistisch(f, { 134: UNSER, 135: FREMD }, 135);
+  const out = [];
+  const r = await upload(f.api, parseArgs(['upload', '--commit']), { root: fixtureAlt('0.1.35'), log: l => out.push(l) });
+  assert.equal(r.committed, true);
+  assert.equal(r.signatur, false, 'signatur false → main gibt 1 zurück');
+  assert.deepEqual(geprueft(f), ['134', '135', '135 nach']);
+  assert.match(out.join('\n'), /versionCode 135 noch nicht in Play – Prüfung nach dem Einreichen/);
+  assert.match(out.join('\n'), /ACHTUNG – schon eingereicht, aber: SIGNATUR FALSCH: Play liefert versionCode 135/);
+});
+
+test('M3: Bestand ok, neues Bundle nach dem Einreichen ok → ✔ mit versionCode', async () => {
+  const f = fakeApi({ bundles: [{ versionCode: 134, sha256: 'b134' }], newVc: 135 });
+  realistisch(f, { 134: UNSER, 135: UNSER }, 135);
+  const out = [];
+  const r = await upload(f.api, parseArgs(['upload', '--commit']), { root: fixtureAlt('0.1.35'), log: l => out.push(l) });
+  assert.equal(r.signatur, true);
+  assert.deepEqual(geprueft(f), ['134', '135', '135 nach']);
+  assert.match(out.join('\n'), /versionCode 134 mit dem erwarteten Zertifikat aus ✔/);
+  assert.match(out.join('\n'), /versionCode 135 mit dem erwarteten Zertifikat aus ✔/);
+});
+
+test('H6: alt-signiert, neues Bundle erst nach dem Einreichen prüfbar', async () => {
+  let f = fakeApi({ bundles: [{ versionCode: 133, sha256: 'alt' }], newVc: 134 });
+  realistisch(f, { 133: FREMD, 134: FREMD }, 134);
+  let r = await upload(f.api, parseArgs(['upload', '--commit']), { root: fixtureAlt('0.1.34'), log: quiet });
+  assert.equal(r.committed, true);
+  assert.equal(r.signatur, false);
+  assert.deepEqual(geprueft(f), ['134', '134 nach']);
+  f = fakeApi({ bundles: [{ versionCode: 133, sha256: 'alt' }], newVc: 134 });
+  realistisch(f, { 133: FREMD, 134: UNSER }, 134);
+  r = await upload(f.api, parseArgs(['upload', '--commit']), { root: fixtureAlt('0.1.34'), log: quiet });
+  assert.equal(r.signatur, true);
+  f = fakeApi({ bundles: [{ versionCode: 133, sha256: 'alt' }], newVc: 134 });   // Trockenlauf: nur Hinweis, keine Prüfung danach
+  realistisch(f, { 133: FREMD, 134: UNSER }, 134);
+  const out = [];
+  r = await upload(f.api, parseArgs(['upload']), { root: fixtureAlt('0.1.34'), log: l => out.push(l) });
+  assert.equal(r.committed, false);
+  assert.equal(r.signatur, null);
+  assert.deepEqual(geprueft(f), ['134']);
+  assert.match(out.join('\n'), /noch nicht in Play – Prüfung nach dem Einreichen/);
+});
+
+test('alt-signiert: echte Datei nennt 133', () => {
+  assert.deepEqual(altSigniert(), [133]);
 });
 
 test('status: listet Tracks, verwirft die Bearbeitung, kein commit', async () => {

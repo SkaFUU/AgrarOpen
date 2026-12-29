@@ -29,7 +29,7 @@ Das ist beim eigenen Hof-Server normal. Er hat ein eigenes Zertifikat, keines au
 Das passiert, wenn der Router dem Hof-Server eine neue Adresse gibt oder du seinen Port änderst.
 
 - **Handy-App und PC-Programm** suchen ihn dann von selbst im WLAN. Finden sie denselben Hof-Server unter einer neuen Adresse, übernehmen sie sie und sagen „Hof-Server unter neuer Adresse gefunden.“ Ein anderer Hof-Server wird nie übernommen.
-- **Von Hand** (auch im Browser): *Einrichten → Geräte & Hof-Server* → „Adresse ändern“, neue Adresse eintragen, „Übernehmen“. Die App prüft, ob dort derselbe Hof-Server läuft. Sonst steht „Das ist ein anderer Hof-Server.“ Daten und Verbindung bleiben. Das macht jedes Gerät für sich.
+- **Von Hand** (auch im Browser): *Einrichten → Geräte & Hof-Server* → „Adresse ändern“, neue Adresse eintragen, „Übernehmen“. Die App prüft, ob dort derselbe Hof-Server läuft. Sonst steht „Das ist ein anderer Hof-Server.“ Daten und Verbindung bleiben. Das macht jedes Gerät für sich. Im Browser muss der Hof-Server mindestens Version 0.1.35 haben und die Adresse als seine eigene kennen. Rufst du ihn über einen anderen Namen oder eine IPv6-Adresse auf, trag diese beim Hof-Server in `AGRAROPEN_NAMES` ein.
 
 Damit es gar nicht erst passiert: Richte im Router eine feste Zuweisung (DHCP-Reservierung) für den Hof-Server ein.
 

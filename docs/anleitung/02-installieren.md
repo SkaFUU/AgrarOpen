@@ -16,7 +16,7 @@ Die Datei `AgrarOpen-Altprogramm-<Version>.exe` brauchst du nicht. Sie ist nur f
 
 ## Handy (Android)
 
-**Einfachster Weg: Google Play.** Im Play Store nach „AgrarOpen“ suchen (Anbieter MT-Automation) und „Installieren“ tippen. Updates kommen dann über Google Play.
+**Einfachster Weg: Google Play.** [AgrarOpen bei Google Play](https://play.google.com/store/apps/details?id=io.github.skafuu.agraropen) öffnen oder im Play Store nach „AgrarOpen“ suchen (Anbieter MT-Automation) und „Installieren“ tippen. Updates kommen dann über Google Play.
 
 **Ohne Google Play:** die APK von GitHub.
 

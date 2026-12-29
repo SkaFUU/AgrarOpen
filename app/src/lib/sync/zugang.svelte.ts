@@ -5,6 +5,7 @@ import { anfrageLauf, serverHatDaten, wieVerbinden, type Lauf, type OffeneAnfrag
 import { sync, serverInfo, connect, requestCheck, requestCancel, type Info, type Joined } from './sync.svelte';
 import { data, startFresh } from '../data.svelte';
 import { say, warne } from '../nav.svelte';
+import { behaltenText } from './behalten';
 
 export const zugang = $state<Lauf>({ offen:null, antwort:'', fehler:'', verbindet:false });
 
@@ -18,8 +19,8 @@ async function verbinden(a: OffeneAnfrage, joined: Joined) {
   const eigene = !data.empty && (data.fields.length > 0 || data.measures.length > 0);
   const how = wieVerbinden(serverHatDaten(info), eigene);
   if (how === 'new') await startFresh(false);
-  await connect(a.url, '', how === 'take' ? 'take' : 'give', a.who, joined);
-  say(how === 'take' ? 'Zugang bestätigt – verbunden, Daten vom Hof-Server übernommen' : 'Zugang bestätigt – verbunden, Daten liegen jetzt auch am Hof-Server');
+  const n = await connect(a.url, '', how === 'take' ? 'take' : 'give', a.who, joined);
+  say(how === 'take' ? 'Zugang bestätigt – verbunden, Daten vom Hof-Server übernommen' + behaltenText(n) : 'Zugang bestätigt – verbunden, Daten liegen jetzt auch am Hof-Server');
 }
 
 export const zugangLauf = anfrageLauf({

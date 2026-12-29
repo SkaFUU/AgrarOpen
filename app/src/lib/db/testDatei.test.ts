@@ -36,7 +36,7 @@ describe('migriereDatei (nur Tests)', () => {
     } };
     such(wurzel);
     const mitDatei = dateien.filter(p => /os\.tmpdir\(\)/.test(fs.readFileSync(p, 'utf8')) && /new DatabaseSync\(\s*[a-z]/i.test(fs.readFileSync(p, 'utf8')));
-    expect(mitDatei.map(p => path.basename(p)).sort()).toEqual(['abgleich.test.ts', 'testDatei.test.ts', 'users.test.ts']);
+    expect(mitDatei.map(p => path.basename(p)).sort()).toEqual(['abgleich.test.ts', 'hofinfo.test.ts', 'testDatei.test.ts', 'users.test.ts']);
     for (const p of mitDatei) {
       const src = fs.readFileSync(p, 'utf8');
       // Variable, die auf eine Datei zeigt → danach kein „for (const m of MIGRATIONS) <variable>.exec(m)“

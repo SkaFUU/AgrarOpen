@@ -6,7 +6,7 @@ AgrarOpen ist die Schlagkartei und das Arbeitstagebuch für landwirtschaftliche 
 • Pflanzenschutz mit dem amtlichen Pflanzenschutzmittelregister (BAES): Zulassung, Aufwandmengen, Wartezeiten, Abstandsauflagen
 • Düngung nach Nitrat-Aktionsprogramm: Stickstoff-Bilanz, 170-kg-Grenze, Wirtschaftsdünger-Übernahme
 • Feldmodus: zeigt am Feld, auf welchem Schlag du stehst, mit Fotos und Notizen direkt zum Schlag
-• Aufzeichnungen und Berichte für Kontrolle und Behörde
+• Aufzeichnungen und Berichte für Kontrollen
 • Module nach Bedarf: Bio (Umstellung, Bio-Prüfungen), Tiere und Wirtschaftsdünger-Lager, Pacht, Wetter mit Spritz-Ampel und Regenradar (GeoSphere Austria, MET Norway), Satellitenbilder (über den Hof-Server)
 
 <b>Mehrere Geräte, ein Hof</b>
@@ -21,7 +21,20 @@ Der „Musterhof“ zeigt alle Funktionen mit erfundenen Beispieldaten – ohne 
 • Kamera nur für QR-Codes und Fotos vom Feld, Standort nur für Karte und Feldmodus
 • Open Source (AGPL-3.0), Quellcode auf GitHub
 
-Die App ist auf Deutsch und auf die Regeln in Österreich ausgerichtet. Sie ersetzt keine Rechtsberatung – maßgeblich sind die amtlichen Vorgaben.
+Die App ist auf Deutsch und auf die Regeln in Österreich ausgerichtet.
+
+<b>Quellen</b>
+Die App nutzt öffentlich zugängliche amtliche Informationen. Maßgeblich ist immer die Originalquelle:
+• Pflanzenschutzmittelregister: Bundesamt für Ernährungssicherheit (BAES), https://www.baes.gv.at/zulassung/pflanzenschutzmittel/pflanzenschutzmittelregister
+• Nitrat-Aktionsprogramm-Verordnung (NAPV): Rechtsinformationssystem des Bundes (RIS), https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20012132
+• GAP-Strategieplan-Anwendungsverordnung: RIS, https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20012055
+• eAMA, INVEKOS, ÖPUL und GLÖZ: Agrarmarkt Austria (AMA), https://www.ama.at/
+• ÖPUL und GLÖZ: Landwirtschaftsministerium (BMLUK), https://www.bmluk.gv.at/
+• Wetter: GeoSphere Austria, https://data.hub.geosphere.at, und MET Norway, https://api.met.no/
+• Karte: basemap.at, https://basemap.at
+
+<b>Hinweis</b>
+AgrarOpen ist keine App einer Behörde und steht in keiner Verbindung zu AMA, BAES, dem Ministerium oder einer anderen staatlichen Stelle. Die App vertritt keine Behörde. Alle Prüfungen ohne Gewähr; maßgeblich sind die amtlichen Vorgaben. Die App ersetzt keine Rechtsberatung.
 
 Anleitung: https://www.mt-automation.at/agraropen/anleitung/
 Von Michael Thallmayer (MT-Automation) – aus der Landwirtschaft für die Landwirtschaft.

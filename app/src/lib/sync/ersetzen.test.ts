@@ -9,8 +9,8 @@ const devices = [
 
 describe('Anfrage zulassen: ersetzt bestehendes Gerät', () => {
   it('aktives Gerät gewählt → Hinweis', () => {
-    expect(replaceWarning(devices, 'a')).toBe('Das alte Gerät gleicht danach nicht mehr ab.');
-    expect(replaceWarning(devices, 'c')).toBe('Das alte Gerät gleicht danach nicht mehr ab.');
+    expect(replaceWarning(devices, 'a')).toMatch(/^Das alte Gerät gleicht danach nicht mehr ab\. .*neu verbunden/);
+    expect(replaceWarning(devices, 'c')).toBe(replaceWarning(devices, 'a'));
   });
   it('gesperrtes Gerät gewählt → kein Hinweis', () => {
     expect(replaceWarning(devices, 'b')).toBe('');

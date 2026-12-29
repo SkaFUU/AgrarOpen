@@ -178,6 +178,10 @@ describe('nach der Bestätigung: übernehmen oder hinaufschicken (wie der Knopf 
   it('leerer Hof-Server → eigene Daten hinauf, ohne Daten neuer Betrieb', () => {
     expect(serverHatDaten({ fields:0, measures:0, name:'' })).toBe(false);
     expect(serverHatDaten(null)).toBe(false);
+  });
+  it('Server ab 0.1.35 zu fremden Geräten: nur „daten“, ohne Namen', () => {
+    expect(serverHatDaten({ fields:1, measures:1, daten:true })).toBe(true);
+    expect(serverHatDaten({ fields:0, measures:0, daten:false })).toBe(false);
     expect(wieVerbinden(false, true)).toBe('give');
     expect(wieVerbinden(false, false)).toBe('new');
   });

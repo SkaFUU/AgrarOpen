@@ -5,6 +5,7 @@
   import { data, startFresh, isDemo } from '../data.svelte';
   import { sync, serverInfo, connect, pairing, codeWhere, requestAccess, setupServer, wege, hauptWeg, sofortVerbinden, type Info } from '../sync/sync.svelte';
   import { serverHatDaten } from '../sync/anfrage';
+  import { behaltenText } from '../sync/behalten';
   import { zugang, zugangLauf, TEXT_ABGELEHNT, TEXT_ABGELAUFEN } from '../sync/zugang.svelte';
   import { tick, untrack } from 'svelte';
   import { say } from '../nav.svelte';
@@ -96,8 +97,8 @@
     err = ''; busy = how;
     try {
       if (how === 'new') await startFresh(false);
-      await connect(url, code, how === 'take' ? 'take' : 'give', who, joined);
-      say(how === 'take' ? 'Verbunden – Daten vom Hof-Server übernommen' : 'Verbunden – Daten liegen jetzt auch am Hof-Server');
+      const n = await connect(url, code, how === 'take' ? 'take' : 'give', who, joined);
+      say(how === 'take' ? 'Verbunden – Daten vom Hof-Server übernommen' + behaltenText(n) : 'Verbunden – Daten liegen jetzt auch am Hof-Server');
     } catch (e: any) { err = e.message; }
     busy = '';
   }
@@ -174,9 +175,9 @@
     {#if info?.einrichten}
       <div class="note"><Icon name="cloud" cls="s" /><span>Diese Seite kommt direkt vom Hof-Server ({url.replace(/^https:\/\//, '')}). Er ist neu – unten mit diesem Gerät den Hof einrichten.</span></div>
     {:else if here?.zugang}
-      <div class="note"><Icon name="cloud" cls="s" /><span>Diese Seite kommt direkt vom Hof-Server <b>{here.name || ''}</b> ({url.replace(/^https:\/\//, '')}). Der Browser ist trotzdem ein eigenes Gerät mit eigener Kopie der Daten – darum einmal verbinden: mit dem Code aus einer Einladung oder mit „Zugang anfragen“.</span></div>
+      <div class="note"><Icon name="cloud" cls="s" /><span>Diese Seite kommt direkt vom Hof-Server{#if here.name}{' '}<b>{here.name}</b>{/if} ({url.replace(/^https:\/\//, '')}). Der Browser ist trotzdem ein eigenes Gerät mit eigener Kopie der Daten – darum einmal verbinden: mit dem Code aus einer Einladung oder mit „Zugang anfragen“.</span></div>
     {:else}
-      <div class="note"><Icon name="cloud" cls="s" /><span>Diese Seite kommt direkt vom Hof-Server <b>{here!.name || ''}</b> ({url.replace(/^https:\/\//, '')}). Der Browser ist trotzdem ein eigenes Gerät mit eigener Kopie der Daten – darum einmal mit dem Hof-Code anmelden.
+      <div class="note"><Icon name="cloud" cls="s" /><span>Diese Seite kommt direkt vom Hof-Server{#if here!.name}{' '}<b>{here!.name}</b>{/if} ({url.replace(/^https:\/\//, '')}). Der Browser ist trotzdem ein eigenes Gerät mit eigener Kopie der Daten – darum einmal mit dem Hof-Code anmelden.
         Der Hof-Code steht {codeWhere(here)}.</span></div>
     {/if}
   {:else if !onServer}
@@ -199,7 +200,10 @@
       Ein neuer Hof-Server nennt seine Adresse nach der Installation.</Erkl>{/if}
     <div class="btnrow"><button class="cta sm" onclick={check} disabled={!url.trim() || !!busy}><Icon name="cloud" /> {busy ? 'Sucht …' : 'Hof-Server suchen'}</button></div>
   {:else}
-    {#if !onServer || info.fields || info.measures}<div class="note"><Icon name="check" cls="s" /><span>{onServer ? 'Am Hof-Server:' : 'Gefunden:'} <b>{info.name || 'Hof-Server'}</b> · {info.fields} Schläge · {info.measures} Arbeiten</span></div>{/if}
+    {#if info.verdeckt}
+      <!-- Fremden Geräten nennt der Hof-Server weder Hofnamen noch Anzahlen – nur ob schon ein Betrieb da ist -->
+      {#if !onServer || serverData}<div class="note"><Icon name="check" cls="s" /><span>{serverData ? 'Hof-Server mit Daten gefunden' : 'Hof-Server gefunden, noch leer'}</span></div>{/if}
+    {:else if !onServer || info.fields || info.measures}<div class="note"><Icon name="check" cls="s" /><span>{onServer ? 'Am Hof-Server:' : 'Gefunden:'} <b>{info.name || 'Hof-Server'}</b> · {info.fields} Schläge · {info.measures} Arbeiten</span></div>{/if}
     <div class="crow"><label for="sc-who">Wer benutzt dieses Gerät?</label>
       <input id="sc-who" bind:value={who} placeholder="z. B. Andreas Handy" maxlength="40" style="max-width:220px"></div>
     {#if w?.einrichten}
@@ -236,7 +240,7 @@
       {/if}
       <button onclick={() => { info = null; if (onServer) url = ''; }} disabled={!!busy}>Anderer Hof-Server</button>
     </div>
-    {#if serverData && localData}<p class="muted" style="font-size:12.5px">Was jetzt auf diesem Gerät ist, wird durch den Stand vom Hof-Server ersetzt. Vorher bei Bedarf eine Sicherung herunterladen.</p>{/if}
+    {#if serverData && localData}<p class="muted" style="font-size:12.5px">Was jetzt auf diesem Gerät ist, wird durch den Stand vom Hof-Server ersetzt. Ausnahme: War dieses Gerät schon mit diesem Hof verbunden, schickt es noch nicht abgeglichene Einträge nach. Vorher bei Bedarf eine Sicherung herunterladen.</p>{/if}
     {#if !serverData && localData && !welcome}<p class="muted" style="font-size:12.5px">Der Hof-Server ist noch leer. Deine Daten werden hinaufgeschickt, danach gleichen alle Geräte damit ab.</p>{/if}
     {#if w?.anfragen}
       <!-- Weg 2: ohne Code, ein Betriebsführer lässt das Gerät zu und wählt die Rolle (Prüfzahl wie beim Bluetooth-Koppeln) -->

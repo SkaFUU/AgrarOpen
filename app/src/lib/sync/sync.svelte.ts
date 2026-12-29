@@ -8,6 +8,8 @@ import { hofAdresse } from './adresse';
 import { farbUmstellung, farbUmstellungStmts } from '../kulturFarben';
 import { hofFetch, hasPin, discover, probePin, PIN_FREMD } from '../native';
 import { umzugSucher, gleicherServer } from './umzug';
+import { behalten, behaltenBeiTake, einspielen } from './behalten';
+import { beweisMac, beweisNonce, beweisUrteil, beweisAdresse } from './beweis';
 import { say } from '../nav.svelte';
 
 /** Rolle dieses Geräts am Hof-Server (siehe server/users.ts). Ohne Server: alles erlaubt. */
@@ -17,7 +19,9 @@ export const ROLE_NAMES: Record<Role, string> = { chef:'Betriebsführer', mitarb
  *  pin = Fingerabdruck seines Zertifikats (ab A16 gemerkt, für „Hof-Server unter neuer Adresse“) */
 export type Conf = { url: string; code: string; server: string; name: string; dev: string; since: number; token?: string; me?: string; meId?: string; role?: Role; pin?: string };
 /** code/local/addrs nur, wenn die App am Server-PC selbst läuft (http://127.0.0.1); pin = Fingerabdruck des Server-Zertifikats */
-export type Info = { app: string; id: string; name: string; fields: number; measures: number; code?: string; local?: boolean; release?: string; pin?: string; addrs?: string[];
+export type Info = { app: string; id: string; name?: string; fields: number; measures: number; code?: string;
+  /** ab 0.1.35: liegt schon ein Betrieb am Server; verdeckt = fremdes Gerät, ohne Hofnamen, fields/measures nur 1/0 */
+  daten?: boolean; verdeckt?: boolean; local?: boolean; release?: string; pin?: string; addrs?: string[];
   /** Datenbank-Stufe des Servers (ab 0.1.18) */
   schema?: number;
   /** wie der Server läuft (ab 0.1.11) – für den Hinweis, wo der Hof-Code steht */
@@ -115,11 +119,16 @@ export const TEXT_PIN_FREMD = 'Hof-Server meldet sich mit einem anderen Zertifik
 export const hofNichtDa = (e: unknown, url: string) =>
   (e as { code?: string } | null)?.code === PIN_FREMD ? Object.assign(new Error(TEXT_PIN_FREMD), { fremd:true }) : away(unreachable(url));
 
-/** Was ist unter dieser Adresse? */
-export async function serverInfo(url: string): Promise<Info> {
-  const u = clean(url);
+const authOf = (c: { code?: string; token?: string }): Record<string, string> => c.token ? { 'x-hof-token':c.token } : c.code ? { 'x-hof-code':c.code } : {};
+/**
+ * Was ist unter dieser Adresse? Hofname und Anzahlen nennt der Hof-Server (ab 0.1.35) nur verbundenen Geräten –
+ * darum unter der eigenen Adresse den Schlüssel mitschicken (sonst nur „hat Daten“, siehe Info.verdeckt).
+ */
+export async function serverInfo(url: string, als?: { code?: string; token?: string }): Promise<Info> {
+  const u = clean(url), c = sync.conf;
+  const auth = als ? authOf(als) : c && c.url === u ? authOf(c) : {};
   let r: Response;
-  try { r = await hofFetch(u + '/api/info', { timeout:6000 }); } catch (e) { throw hofNichtDa(e, u); }
+  try { r = await hofFetch(u + '/api/info', { headers:auth, timeout:6000 }); } catch (e) { throw hofNichtDa(e, u); }
   const j = await r.json().catch(() => null);
   if (!j || j.app !== 'AgrarOpen') throw new Error('Unter dieser Adresse läuft kein AgrarOpen Hof-Server.');
   return j;
@@ -127,14 +136,14 @@ export async function serverInfo(url: string): Promise<Info> {
 
 async function api(c: Pick<Conf, 'url' | 'code' | 'token'>, path: string, body: unknown) {
   let r: Response;
-  const auth: Record<string, string> = c.token ? { 'x-hof-token':c.token } : c.code ? { 'x-hof-code':c.code } : {};
+  const auth = authOf(c);
   try {
     r = await hofFetch(c.url + path, { method:'POST', headers:{ 'content-type':'application/json', ...auth }, body:JSON.stringify(body), timeout:60000 });
   } catch (e) { throw hofNichtDa(e, c.url); }
   const j = await r.json().catch(() => null);
   if (r.status === 403) throw new Error(c.token ? (j?.error === 'Gerät gesperrt' ? 'Dieses Gerät ist am Hof-Server gesperrt. Der Betriebsführer kann es wieder freigeben.'
       // entfernt oder durch ein neues Gerät ersetzt: Freigeben geht nicht mehr, nur neu verbinden
-      : j?.error === 'Gerät unbekannt' ? 'Dieses Gerät ist am Hof-Server nicht mehr eingetragen (entfernt oder durch ein neues Gerät ersetzt). Zum Weiterarbeiten „Verbindung lösen“ und neu verbinden.'
+      : j?.error === 'Gerät unbekannt' ? 'Dieses Gerät ist am Hof-Server nicht mehr eingetragen (entfernt oder durch ein neues Gerät ersetzt). Zum Weiterarbeiten „Verbindung lösen“ und neu verbinden – noch nicht abgeglichene Einträge bleiben dabei erhalten.'
       : j?.error ?? 'Nicht erlaubt.')
     : path === '/api/join' ? TEXT_CODE_FALSCH : 'Der Hof-Code stimmt nicht.');
   if (!r.ok) throw new Error(j?.error ? 'Hof-Server: ' + j.error : 'Hof-Server meldet einen Fehler (' + r.status + ').');
@@ -275,19 +284,30 @@ export async function connect(url: string, code: string, how: 'take' | 'give', p
     // sonst würde der eigene Abgleich unten übersprungen und die App bliebe leer (Willkommen-Seite)
     sync.conf = null; clearTimeout(timer);
     await running;
+    // O8: wieder mit demselben Hof (z. B. nach „Gerät unbekannt“, ersetzt oder entfernt): Nicht Abgeglichenes nicht mitlöschen
+    const st = await readState();
+    const offen = behaltenBeiTake(how, st.server || st.vorher, info.id) ? behalten(await db.syncTake(Infinity), j.role) : null;
     if (how === 'take') await db.wipe(); else await db.run(markAllSql());
     // Hof-Code nur beim Betriebsführer merken (für „Weiteres Gerät verbinden“); Mitarbeiter haben nur ihren Schlüssel
-    const conf: Conf = { url:u, code:j.role === 'chef' && !joined ? c : '', server:info.id, name:info.name, dev:uid('d'), since:0, ...j, ...(info.pin ? { pin:info.pin } : {}) };
+    // Hofname erst mit dem neuen Schlüssel (fremden Geräten nennt ihn der Hof-Server nicht)
+    const name = info.name || (await serverInfo(u, j).catch(() => null))?.name || '';
+    const conf: Conf = { url:u, code:j.role === 'chef' && !joined ? c : '', server:info.id, name, dev:uid('d'), since:0, ...j, ...(info.pin ? { pin:info.pin } : {}) };
     await writeState({ ...conf });
     // Stufe des Servers gleich übernehmen (sonst bleiben Bio/Zukauf bis zum nächsten App-Start gesperrt)
     sync.conf = conf; await setSchema(info.schema ?? 0); checked = true;
     await syncNow();
+    // erst nach dem Holen einspielen (Verweise auf Schläge usw. sind dann da); die jüngere Fassung gilt, dann gleich schicken
+    let n = 0;
+    if (offen?.rows.length) { n = await einspielen(db, offen); await syncNow(); }
     await load();
+    return n;
   } finally { connecting = false; }
 }
 
 /** Verbindung lösen – die Daten bleiben auf dem Gerät */
 export async function disconnect() {
+  // Hof merken: verbindet das Gerät wieder mit demselben, bleibt Nicht-Abgeglichenes erhalten (connect, O8)
+  if (sync.conf?.server) await writeState({ vorher:sync.conf.server });
   await db.run("DELETE FROM sync_state WHERE k IN ('url', 'code', 'server', 'name', 'since', 'token', 'me', 'meId', 'role', 'schema', 'pin')");
   sync.conf = null; sync.error = ''; sync.schema = -1;
 }
@@ -314,9 +334,29 @@ export async function adresseAendern(url: string) {
     throw e;
   }
   if (!gleicherServer(c, info)) throw new Error('Das ist ein anderer Hof-Server.');
+  // Browser: kein Fingerabdruck, die Kennung ist öffentlich – erst ausweisen lassen, bevor der Schlüssel dorthin geht (O6)
+  if (!hasPin) await ausweisen(clean(url), c);
   await changeUrl(url);
   sync.error = '';
   await syncNow();
+}
+
+export const TEXT_NICHT_AUSGEWIESEN = 'Der Server unter dieser Adresse konnte nicht beweisen, dass er dein Hof-Server ist. Adresse nicht übernommen.';
+export const TEXT_BEWEIS_ALT = 'Der Hof-Server unter dieser Adresse ist zu alt, um sich auszuweisen. Zuerst den Hof-Server aktualisieren (am Server-PC), dann die Adresse nochmal ändern.';
+export const TEXT_BEWEIS_ADRESSE = 'Der Hof-Server kennt diese Adresse nicht als seine eigene. Adresse nicht übernommen. Die Adresse aus „Andere Geräte verbinden“ am Server-PC verwenden oder dort in AGRAROPEN_NAMES eintragen.';
+async function ausweisen(u: string, c: Conf) {
+  // Verbindung von vor 0.1.7 ohne eigenen Schlüssel (sehr alt): dann nur neu verbinden
+  if (!c.token || !c.meId) throw new Error('Dieses Gerät hat noch keinen eigenen Schlüssel am Hof-Server – „Verbindung lösen“ und neu verbinden.');
+  if (!globalThis.crypto?.subtle) throw new Error(TEXT_NICHT_AUSGEWIESEN);   // nur über https/localhost – sonst lieber nicht übernehmen
+  const nonce = beweisNonce(), adresse = beweisAdresse(u);
+  let r: Response;
+  try { r = await hofFetch(u + '/api/beweis', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ id:c.meId, nonce, adresse }), timeout:15000 }); }
+  catch (e) { throw hofNichtDa(e, u); }
+  const j = await r.json().catch(() => null);
+  const urteil = beweisUrteil(r.status, j?.mac, await beweisMac(c.token, c.meId, nonce, adresse));
+  if (urteil === 'alt') throw new Error(TEXT_BEWEIS_ALT);
+  if (urteil === 'adresse') throw new Error(TEXT_BEWEIS_ADRESSE);
+  if (urteil !== 'ok') throw new Error(TEXT_NICHT_AUSGEWIESEN);
 }
 
 // Hof-Server nicht erreichbar: höchstens einmal je Minute im WLAN nach demselben Server (ID, Pin) unter neuer Adresse suchen

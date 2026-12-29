@@ -64,7 +64,7 @@
     {#if same}
       <div class="note w"><Icon name="warn" cls="s" /><span>Das ist der Hof-Server, mit dem dieses Gerät schon verbunden ist.</span></div>
     {:else if info && !empty}
-      <div class="note w"><Icon name="warn" cls="s" /><span>Auf <b>{info.name || 'diesem Hof-Server'}</b> liegt schon ein Betrieb ({info.fields} Schläge, {info.measures} Arbeiten). Umziehen geht nur auf einen leeren Hof-Server – sonst würden zwei Betriebe vermischt.</span></div>
+      <div class="note w"><Icon name="warn" cls="s" /><span>Auf <b>{info.name || 'diesem Hof-Server'}</b> liegt schon ein Betrieb{info.verdeckt ? '' : ` (${info.fields} Schläge, ${info.measures} Arbeiten)`}. Umziehen geht nur auf einen leeren Hof-Server – sonst würden zwei Betriebe vermischt.</span></div>
     {:else if info}
       <div class="note"><Icon name="check" cls="s" /><span>Neuer Hof-Server gefunden, noch leer{info.release ? ` · Version ${info.release}` : ''}.{info.einrichten ? ' Dieses Gerät richtet ihn ein und wird dort Betriebsführer.' : ''}</span></div>
     {/if}

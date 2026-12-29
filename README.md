@@ -5,6 +5,7 @@ am Handy, am PC und mit einem eigenen Hof-Server im Betrieb. Deine Daten bleiben
 
 **Open Source (AGPL-3.0)** · © 2026 Michael Thallmayer (MT-Automation)
 
+- **Android:** [AgrarOpen bei Google Play](https://play.google.com/store/apps/details?id=io.github.skafuu.agraropen)
 - **Herunterladen:** [Releases](https://github.com/SkaFUU/AgrarOpen/releases/latest) (Windows, Linux, Android, Hof-Server, Proxmox, Docker)
 - **Anleitung:** [www.mt-automation.at/agraropen/anleitung/](https://www.mt-automation.at/agraropen/anleitung/)
 - **Nutzungsbedingungen und Datenschutz:** [Nutzungsbedingungen](https://www.mt-automation.at/agraropen/nutzungsbedingungen) · [Datenschutz](https://www.mt-automation.at/agraropen/datenschutz)
@@ -18,7 +19,7 @@ Kurz, Einzelheiten in der [Anleitung](https://www.mt-automation.at/agraropen/anl
   `bash -c "$(curl -fsSL https://raw.githubusercontent.com/SkaFUU/AgrarOpen/main/proxmox.sh)"`
 - **Windows:** `AgrarOpen-<Version>-Setup.exe` aus dem neuesten Release.
 - **Linux (Ubuntu 24.04, Debian 13):** `AgrarOpen-<Version>-amd64.deb`; nur Hof-Server: `agraropen-<Version>-linux-x64.tar.gz`.
-- **Android:** `AgrarOpen-<Version>.apk`.
+- **Android:** [Google Play](https://play.google.com/store/apps/details?id=io.github.skafuu.agraropen) oder `AgrarOpen-<Version>.apk`.
 - **Hof-Server mit Docker:** siehe unten.
 
 Updates sind signiert. Hof-Server und Programme prüfen die Signatur vor jedem Update.

@@ -1,0 +1,14 @@
+<en-US>
+• Devices not yet connected no longer see the farm name or record counts.
+• Sync waits up to 5 seconds if the database is briefly busy.
+• "Change address" in the browser: the farm server must prove itself first.
+• A replaced device keeps entries it has not synced yet.
+Best update the farm server first.
+</en-US>
+<de-DE>
+• Noch nicht verbundene Geräte sehen weder Hofnamen noch Anzahlen.
+• Der Abgleich wartet bis zu 5 Sekunden, wenn die Datenbank kurz belegt ist.
+• „Adresse ändern“ im Browser: Der Hof-Server muss sich zuerst ausweisen.
+• Ein ersetztes Gerät behält noch nicht abgeglichene Einträge.
+Am besten zuerst den Hof-Server aktualisieren.
+</de-DE>
